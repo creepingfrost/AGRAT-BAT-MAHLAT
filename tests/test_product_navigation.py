@@ -1,8 +1,17 @@
+import pytest
 from PySide6.QtWidgets import QApplication, QLabel, QPushButton
 
 from agrat.application import RuntimeStatus
 from agrat.desktop import MainWindow
 from agrat.product_catalog import MODULES
+
+
+@pytest.fixture
+def qt_app() -> QApplication:
+    application = QApplication.instance()
+    if application is None:
+        application = QApplication([])
+    return application
 
 
 def test_navigation_exposes_all_product_areas(qt_app: QApplication) -> None:
