@@ -350,6 +350,57 @@ Barva role podkladu nesmí přepsat barvu ani význam úrovně vztahu. Napříkl
 
 Tento vizuální směr uživatel schválil dne 2026-12-29. Schválení se vztahuje na sémantické rozlišení a uvedenou výchozí paletu; neznamená schválení kompletního design systému, finálních kontrastních tokenů, konkrétního GUI widgetu ani implementace.
 
+## Historie analytických závěrů a snapshoty podkladů – uživatelem zvolený směr
+
+Pro zachování vývoje analytického názoru byla zvolena kombinace **neměnných revizí závěrů a samostatných snapshotů důkazních podkladů**.
+
+Revize závěru a snapshot podkladů jsou dvě související, ale odlišné části záznamu:
+
+- **Revize závěru** zachycuje přesné znění tvrzení, úroveň hodnocení, odůvodnění, autora nebo analytický běh a čas vytvoření.
+- **Snapshot podkladů** zachycuje přesnou množinu podkladů a jejich analytických vazeb, ze kterých daná revize vycházela.
+
+### Pravidla revizí
+
+- Každá změna znění tvrzení, úrovně hodnocení, odůvodnění nebo množiny podkladů, která ovlivňuje závěr, vytvoří novou revizi.
+- Již vytvořená revize se nepřepisuje ani nemaže. Nová revize na ni navazuje a zachovává historii předchozího hodnocení.
+- Revize musí zaznamenat autora nebo identifikovatelný analytický proces, čas vytvoření, důvod změny a použitou verzi analytické metody.
+- Automaticky vytvořená revize musí být označena jako výstup konkrétního analytického běhu. Automatický běh nesmí sám provést přechod do stavu CONFIRMED.
+- Aktuální zobrazení závěru je odvozeno z poslední platné revize; nesmí nahrazovat ani skrývat starší revize.
+
+### Obsah snapshotu podkladů
+
+Snapshot musí umožnit zjistit, jaké informace měl analytik k dispozici při vytvoření konkrétní revize. Musí proto zachovat alespoň:
+
+- identifikátor revize závěru a identifikátor snapshotu;
+- odkazy na konkrétní důkazní artefakty, události a zdroje;
+- roli každého podkladu (SUPPORTING, CONTRADICTING, CONTEXTUAL, INCONCLUSIVE);
+- přesný rozsah podkladu, například odkaz na záznam, část artefaktu, rozsah bajtů nebo časový úsek, pokud je dostupný;
+- tehdy známou provenienci, vazbu na akvizici a dostupné informace o původu či závislosti zdrojů;
+- odůvodnění relevance podkladu a jeho omezení;
+- verze parserů, schémat a analytických metod, které se na daném podkladu podílely, pokud jsou relevantní;
+- čas vytvoření snapshotu a informaci, zda byly některé podklady nedostupné, neúplné nebo nevyhodnocené.
+
+Snapshot zachycuje stav analytických vazeb v okamžiku vytvoření revize. Pozdější přidání, odebrání nebo změna role podkladu nesmí zpětně změnit starší snapshot; musí se projevit v nové revizi a novém snapshotu.
+
+### Vztah k originálním důkazům
+
+- Snapshot neukládá druhou kopii důkazního BLOB. Odkazuje na již evidovaný originální důkaz a jeho stabilní identifikátor.
+- Odkazy musí umožnit dohledat konkrétní důkaz a jeho provenienci. Pokud má podklad vlastní verzované analytické metadata nebo extrakci, snapshot musí odkazovat na příslušnou konkrétní verzi, nikoli pouze na proměnlivý aktuální stav.
+- Pozdější analytické zpracování, nové parsování nebo změna metadat nesmí změnit obsah již vytvořeného snapshotu.
+- Snapshot není samostatným důkazem ani potvrzením správnosti interpretace. Dokládá, které podklady a jejich tehdy evidované vazby byly použity pro konkrétní analytický závěr.
+- Způsob retence a případného odstranění důkazních dat musí být vyřešen samostatně. Odstranění nebo nedostupnost odkazovaného důkazu nesmí být prezentována tak, jako by snapshot stále umožňoval jeho přezkoumání.
+
+### Příklad životního cyklu
+
+1. První revize vyhodnotí vztah jako PROBABLE a vytvoří snapshot tehdy dostupných podpůrných i rozporných podkladů.
+2. Později je přidán nový rozporný důkaz. Původní snapshot zůstane beze změny.
+3. Analytik vytvoří novou revizi s hodnocením WEAK a novým snapshotem, který zahrnuje nový podklad.
+4. Po dalším ověření vznikne další revize s novým hodnocením a vlastním snapshotem.
+
+Tím lze rekonstruovat nejen současný závěr, ale také to, z jaké množiny podkladů a na základě jakého odůvodnění vycházela každá předchozí revize.
+
+Tento směr uživatel zvolil dne 2026-12-29. Volba schvaluje princip neměnných revizí a samostatných snapshotů podkladů; **neschvaluje konkrétní fyzické tabulky, databázové schéma, algoritmus verzování ani pravidla retence a mazání důkazů.**
+
 ## Zásady, které musí konečný návrh zachovat
 
 - Každá událost musí být dohledatelná ke konkrétnímu zdroji a důkaznímu artefaktu, pokud existuje.
@@ -373,4 +424,4 @@ Tento návrh zatím neurčuje:
 
 ## Stav
 
-**PROPOSED** – hybridní relačně-událostní model je doporučen k projednání. Uživatel zvolil hybridní reprezentaci atributů událostí, hybridní identifikaci interním ID a externím UUID a grafovou vrstvu vztahů nad SQLite. Celkový datový model a konečné schéma zatím nejsou schváleny.
+**PROPOSED** – hybridní relačně-událostní model je doporučen k projednání. Uživatel zvolil hybridní reprezentaci atributů událostí, hybridní identifikaci interním ID a externím UUID, grafovou vrstvu vztahů nad SQLite a neměnné revize se samostatnými snapshoty podkladů. Celkový datový model a konečné schéma zatím nejsou schváleny.

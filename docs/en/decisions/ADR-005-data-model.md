@@ -350,6 +350,57 @@ A material-role color must not override the color or meaning of the relationship
 
 The user approved this visual direction on 2026-12-29. Approval covers the semantic distinctions and the default palette above; it does not approve the complete design system, final contrast tokens, a specific GUI widget, or implementation.
 
+## Analytical Conclusion History and Evidence Snapshots – User-Selected Direction
+
+To preserve the development of an analytical conclusion, the user selected a combination of **immutable conclusion revisions and separate evidence snapshots**.
+
+A conclusion revision and its evidence snapshot are related but distinct records:
+
+- A **conclusion revision** captures the exact claim wording, assessment level, rationale, author or analysis run, and creation time.
+- An **evidence snapshot** captures the exact set of material and its analytical associations used by that revision.
+
+### Revision Rules
+
+- Any change to the claim wording, assessment level, rationale, or set of material that affects the conclusion creates a new revision.
+- An existing revision is never overwritten or deleted. A new revision follows it while preserving the history of the previous assessment.
+- Each revision must record its author or identifiable analytical process, creation time, reason for the change, and the analytical-method version used.
+- An automatically created revision must be identified as the output of a specific analysis run. An automated run must not transition a claim to CONFIRMED on its own.
+- The current view of a conclusion is derived from the latest valid revision; it must not replace or conceal earlier revisions.
+
+### Evidence Snapshot Contents
+
+A snapshot must make it possible to determine what information was available to the analyst when a particular revision was created. It must therefore preserve at least:
+
+- the conclusion revision identifier and snapshot identifier;
+- references to the specific evidence artifacts, events, and sources;
+- the role of each item (SUPPORTING, CONTRADICTING, CONTEXTUAL, INCONCLUSIVE);
+- the precise scope of the material, such as a record reference, artifact section, byte range, or time interval, where available;
+- provenance known at the time, acquisition references, and available information about source origin or dependency;
+- the rationale for the material's relevance and its limitations;
+- parser, schema, and analytical-method versions involved in producing the material, where relevant;
+- snapshot creation time and whether any material was unavailable, incomplete, or unevaluated.
+
+The snapshot captures the state of analytical associations at the time the revision is created. A later addition, removal, or change of a material role must not retroactively alter an earlier snapshot; it must be reflected in a new revision and a new snapshot.
+
+### Relationship to Original Evidence
+
+- A snapshot does not store a second copy of an evidence BLOB. It references the already recorded original evidence using its stable identifier.
+- References must make the specific evidence and its provenance traceable. If material has versioned analytical metadata or extraction results, the snapshot must reference the relevant specific version rather than only a mutable current state.
+- Later analysis, re-parsing, or metadata changes must not change the contents of an existing snapshot.
+- A snapshot is not independent evidence and does not confirm that an interpretation is correct. It records which material and then-recorded associations were used for a particular analytical conclusion.
+- Retention and possible deletion of evidence data must be addressed separately. Removal or unavailability of referenced evidence must not be presented as if the snapshot still allowed that evidence to be reviewed.
+
+### Example Lifecycle
+
+1. The first revision assesses a relationship as PROBABLE and creates a snapshot of the supporting and contradictory material then available.
+2. A new contradictory item of evidence is added later. The original snapshot remains unchanged.
+3. The analyst creates a new revision with a WEAK assessment and a new snapshot that includes the new material.
+4. After further verification, another revision is created with an updated assessment and its own snapshot.
+
+This makes it possible to reconstruct not only the current conclusion, but also the set of material and rationale behind each earlier revision.
+
+The user selected this direction on 2026-12-29. The selection approves the principle of immutable revisions and separate evidence snapshots; **it does not approve specific physical tables, the database schema, a versioning algorithm, or evidence retention and deletion rules.**
+
 ## Principles the Final Design Must Preserve
 
 - Every event must be traceable to a specific source and evidence artifact, where one exists.
@@ -373,4 +424,4 @@ This proposal does not yet determine:
 
 ## Status
 
-**PROPOSED** – the hybrid relational-event model is recommended for discussion. The user selected hybrid event attribute representation, a hybrid integer-ID/UUID identity strategy, and a graph relationship layer over SQLite. The complete data model and final schema have not yet been approved.
+**PROPOSED** – the hybrid relational-event model is recommended for discussion. The user selected hybrid event attribute representation, a hybrid integer-ID/UUID identity strategy, a graph relationship layer over SQLite, and immutable revisions with separate evidence snapshots. The complete data model and final schema have not yet been approved.
