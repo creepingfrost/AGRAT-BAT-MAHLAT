@@ -302,6 +302,11 @@ class MainWindow(QMainWindow):
         refresh_button.clicked.connect(self._refresh_cases)
         toolbar.addWidget(refresh_button)
         toolbar.addWidget(create_button)
+        layout.addWidget(_label(
+            "TESTOVACÍ BETA: ukládají se pouze metadata. Databáze není šifrovaná. "
+            "Nepoužívej skutečné osobní údaje ani ostré důkazní materiály.",
+            "muted",
+        ))
         layout.addLayout(toolbar)
 
         self.case_table = QTableWidget(0, 4)
