@@ -2,7 +2,7 @@
 
 **Verze:** 0.2  
 **Stav:** DRAFT – logický návrh s technologickým základem schváleným v ADR-003  
-**Navazuje na:** Product Scope 0.1, ADR-001, ADR-002, ADR-003
+**Navazuje na:** Product Scope 0.2, ADR-001, ADR-002, ADR-003, ADR-004
 
 ## 1. Účel
 
@@ -97,7 +97,13 @@ Normalizuje události do společné časové osy. Zachovává původní časovou
 
 ### 4.9 Evidence Management
 
-Spravuje originální data, pracovní kopie, kryptografické hashe, manifesty, historii přístupu a chain of custody. Analytické moduly pracují s řízenými pracovními kopiemi, nikoli s nekontrolovaně měněným originálem.
+Spravuje originální data, pracovní kopie, kryptografické hashe, provenienci, auditní události a chain of custody. Podle ADR-004 jsou metadata i binární obsah originálních důkazů a pracovních kopií ukládány jako záznamy v lokální databázi SQLite; samostatné externí souborové úložiště důkazů není primárním úložištěm AGRAT.
+
+Originální důkazní obsah je po přijetí neměnný z pohledu běžných analytických operací. Analytické moduly pracují pouze s oddělenými, evidovanými pracovními kopiemi. Každá pracovní kopie musí být dohledatelně svázána se zdrojovým důkazem a musí mít zaznamenanou metodu a čas vytvoření.
+
+Při ukládání binárního obsahu musí Evidence Management koordinovat zápis BLOB dat a souvisejících metadat v transakci SQLite. Pro velké soubory musí používat streamované nebo inkrementální zpracování; nesmí bezdůvodně načítat celý obsah do paměti. Chyba nebo přerušení akvizice nesmí vytvořit záznam, který by vypadal jako úplně přijatý důkaz.
+
+Konkrétní schéma tabulek, rozdělení originálů a pracovních kopií, BLOB API, limity velikosti a strategie zálohování/obnovy zůstávají otevřené.
 
 ### 4.10 Reporting Engine
 
@@ -109,11 +115,11 @@ Oddělené prostředí pro autorizovaný výzkum zranitelností. Musí mít vlas
 
 ## 5. Datová vrstva
 
-SQLite je schválená lokální databáze pro strukturovaná provozní a analytická data. Pydantic zajišťuje validaci datových struktur na hranicích modulů a při importu/exportu.
+SQLite je schválená lokální databáze pro strukturovaná provozní a analytická data i pro binární obsah důkazních souborů. Podle ADR-004 se originální důkazy a pracovní kopie ukládají jako BLOB přímo v SQLite; databáze je primárním datovým kontejnerem případu. Pydantic zajišťuje validaci datových struktur na hranicích modulů a při importu/exportu.
 
-Toto rozhodnutí samo o sobě neurčuje databázové schéma, migrace, indexaci, umístění datových adresářů ani způsob ukládání velkých důkazních souborů. Tyto otázky budou řešeny samostatně.
+Schválená volba BLOB v SQLite neznamená, že je již navrženo konkrétní schéma. Tabulky, vazby, indexace, migrace, pravidla velikosti a životní cyklus BLOB záznamů budou řešeny samostatně. Pro velké důkazy je nutné navrhnout inkrementální čtení a zápis a ověřit dopady na paměť, výkon, WAL, checkpointing, zálohování a obnovu.
 
-Originální důkazní soubory a pracovní analytická data musí zůstat logicky oddělené. Kryptografické operace využívají knihovnu Cryptography, ale konkrétní algoritmická politika a správa klíčů vyžadují samostatné rozhodnutí.
+Originální důkazní obsah a pracovní kopie musí zůstat logicky a oprávněními oddělené. Kryptografické operace využívají knihovnu Cryptography, ale konkrétní algoritmická politika a správa klíčů vyžadují samostatné rozhodnutí.
 
 ## 6. Logický tok práce
 
@@ -121,7 +127,7 @@ Originální důkazní soubory a pracovní analytická data musí zůstat logick
 2. Application Core a Policy Enforcement ověří oprávnění a rozsah.
 3. Device Intelligence zjistí dostupné technické informace.
 4. Acquisition Engine vyhodnotí podporované a oprávněné metody.
-5. Získaná data jsou předána do Evidence Management a je ověřena jejich integrita.
+5. Získaná data jsou předána do Evidence Management; binární obsah a související metadata jsou uloženy transakčně v SQLite a je ověřena jejich integrita.
 6. Analytické moduly zpracují pracovní kopie.
 7. Correlation Engine propojí relevantní nálezy.
 8. Timeline Engine vytvoří časovou rekonstrukci.
@@ -132,7 +138,8 @@ Originální důkazní soubory a pracovní analytická data musí zůstat logick
 
 - GUI a CLI přistupují k funkcím přes společné aplikační rozhraní.
 - Akviziční a analytické operace podléhají Policy Enforcement.
-- Originální důkazní data jsou oddělena od pracovních kopií.
+- Originální důkazní data jsou v SQLite oddělena od pracovních kopií na úrovni datového modelu a oprávnění.
+- Metadata a binární obsah důkazů jsou ukládány v SQLite v souladu s ADR-004.
 - Výstup každého modulu musí být dohledatelný a verzovaný.
 - Neznámý nebo nedostupný stav se nesmí automaticky považovat za bezpečný.
 - Laboratorní výzkum je oddělen od vyšetřovacích případů.
@@ -140,7 +147,8 @@ Originální důkazní soubory a pracovní analytická data musí zůstat logick
 
 ## 8. Otevřená technická rozhodnutí
 
-- Databázové schéma, migrace, indexace a retence.
+- Databázové schéma, migrace, indexace, retence a životní cyklus BLOB záznamů.
+- Strategie inkrementálního BLOB I/O, zálohování, obnovy, WAL a práce s velkými databázemi.
 - Interní API a komunikační model mezi aplikačním jádrem a mobilními adaptéry.
 - Izolace a spouštění analytických modulů.
 - Šifrování, správa klíčů, zálohování a obnova.
@@ -150,4 +158,4 @@ Originální důkazní soubory a pracovní analytická data musí zůstat logick
 
 ## 9. Stav
 
-DRAFT 0.2. Logický návrh respektuje schválený technologický základ ADR-003. Neuzavřené implementační detaily zůstávají předmětem samostatných rozhodnutí.
+DRAFT 0.3. Logický návrh respektuje schválený technologický základ ADR-003 a rozhodnutí o ukládání důkazů v ADR-004. Neuzavřené implementační detaily zůstávají předmětem samostatných rozhodnutí.
