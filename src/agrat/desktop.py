@@ -21,7 +21,7 @@ from PySide6.QtWidgets import (
 )
 
 from agrat.application import RuntimeStatus, get_runtime_status
-from agrat.product_catalog import MODULES, MODULE_BY_KEY
+from agrat.product_catalog import MODULE_BY_KEY
 
 _STYLESHEET = """
 QMainWindow, QWidget#root { background: #080d13; color: #e6edf5; }
@@ -230,7 +230,7 @@ class MainWindow(QMainWindow):
         metrics = QHBoxLayout()
         metrics.setSpacing(12)
         for value, label in (
-            ("16", "NAVIGAČNÍ OBLASTI"),
+            ("14", "FUNKČNÍ OBLASTI"),
             ("0", "IMPLEMENTOVANÉ MODULY"),
             ("0", "AKTIVNÍ PŘÍPADY"),
         ):
