@@ -43,7 +43,7 @@ class CaseDraftApplicationTests(unittest.TestCase):
             purpose="Review supplied diagnostic exports.",
             authorization=authorization,
             responsible_analyst="Forensics analyst",
-            created_at=datetime(2026, 12, 29, 12, 5, tzinfo=timezone.utc),
+            created_at=datetime(2026, 12, 29, 12, 5, tzinfo=UTC),
         )
 
     def test_case_draft_validation_returns_the_domain_contract(self) -> None:
