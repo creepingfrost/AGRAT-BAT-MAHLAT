@@ -11,7 +11,82 @@ class ModuleDefinition:
     status: str = "PLANNED"
 
 
-MODULES: tuple[ModuleDefinition, ...] = (
+# Product Scope 0.2 defines fourteen functional areas. Overview and case
+# workspace are application navigation entries, not additional product modules.
+PRODUCT_MODULES: tuple[ModuleDefinition, ...] = (
+    ModuleDefinition(
+        "device",
+        "Device Intelligence",
+        "Technický profil zařízení a dostupné schopnosti.",
+    ),
+    ModuleDefinition(
+        "acquisition",
+        "Mobile Acquisition",
+        "Oprávněné získávání dostupných dat.",
+    ),
+    ModuleDefinition(
+        "bluetooth",
+        "Bluetooth Intelligence",
+        "Analýza oprávněně získaných Bluetooth událostí a metadat.",
+    ),
+    ModuleDefinition(
+        "location",
+        "Location Intelligence",
+        "Analýza dostupných lokalizačních artefaktů a záznamů.",
+    ),
+    ModuleDefinition(
+        "telecom",
+        "Telecom Metadata Analysis",
+        "Analýza oprávněně získaných provozních metadat.",
+    ),
+    ModuleDefinition(
+        "artifacts",
+        "Artifact Analysis",
+        "Analýza souborů, databází, logů a aplikačních artefaktů.",
+    ),
+    ModuleDefinition(
+        "vulnerability",
+        "Vulnerability Intelligence",
+        "Korelace CVE, bezpečnostních bulletinů a technických informací.",
+    ),
+    ModuleDefinition(
+        "spyware",
+        "Spyware Detection",
+        "Detekce známých indikátorů a podezřelých artefaktů.",
+    ),
+    ModuleDefinition(
+        "correlation",
+        "Intelligence Correlation",
+        "Korelace nálezů z více zdrojů.",
+    ),
+    ModuleDefinition(
+        "timeline",
+        "Timeline Reconstruction",
+        "Časová rekonstrukce událostí.",
+    ),
+    ModuleDefinition(
+        "evidence",
+        "Evidence Management",
+        "Správa důkazů, integrity a chain of custody.",
+    ),
+    ModuleDefinition(
+        "reporting",
+        "Forensic Reporting",
+        "Tvorba přezkoumatelných reportů.",
+    ),
+    ModuleDefinition(
+        "policy",
+        "Policy Enforcement",
+        "Vynucení bezpečnostních a oprávňovacích pravidel.",
+    ),
+    ModuleDefinition(
+        "laboratory",
+        "Research Laboratory",
+        "Oddělené prostředí pro autorizovaný výzkum zranitelností.",
+    ),
+)
+
+WORKSPACE_MODULES: tuple[ModuleDefinition, ...] = (
     ModuleDefinition(
         "overview",
         "Přehled",
@@ -21,78 +96,10 @@ MODULES: tuple[ModuleDefinition, ...] = (
     ModuleDefinition(
         "cases",
         "Správa případů",
-        "Založení, evidence a organizace lokálních forenzních případů.",
-    ),
-    ModuleDefinition(
-        "device",
-        "Device Intelligence",
-        "Technický profil zařízení, OS, bezpečnostní vlastnosti a dostupné schopnosti.",
-    ),
-    ModuleDefinition(
-        "acquisition",
-        "Mobile Acquisition",
-        "Řízená akvizice dostupných dat přes autorizované platformní adaptéry.",
-    ),
-    ModuleDefinition(
-        "bluetooth",
-        "Bluetooth Intelligence",
-        "Analýza Bluetooth artefaktů, zařízení, identifikátorů a časových souvislostí.",
-    ),
-    ModuleDefinition(
-        "location",
-        "Location Intelligence",
-        "Analýza lokalizačních artefaktů s evidencí přesnosti a původu.",
-    ),
-    ModuleDefinition(
-        "telecom",
-        "Telecom Metadata",
-        "Analýza dostupných telekomunikačních metadat a jejich omezení.",
-    ),
-    ModuleDefinition(
-        "artifacts",
-        "Artifact Analysis",
-        "Parsování, normalizace a interpretace digitálních artefaktů.",
-    ),
-    ModuleDefinition(
-        "vulnerability",
-        "Vulnerability Intelligence",
-        "Lokální CVE a CTI data, pravidla a technické bezpečnostní nálezy.",
-    ),
-    ModuleDefinition(
-        "spyware",
-        "Spyware Detection",
-        "Kontrola indikátorů spyware a podezřelých artefaktů bez automatických závěrů.",
-    ),
-    ModuleDefinition(
-        "correlation",
-        "Intelligence Correlation",
-        "Korelace entit, událostí a nálezů včetně provenience a míry jistoty.",
-    ),
-    ModuleDefinition(
-        "timeline",
-        "Timeline Reconstruction",
-        "Rekonstrukce událostí při zachování původního času, pásma a nejistoty.",
-    ),
-    ModuleDefinition(
-        "evidence",
-        "Evidence Management",
-        "Integrita originálů, pracovní kopie, hashe a chain of custody.",
-    ),
-    ModuleDefinition(
-        "reporting",
-        "Forensic Reporting",
-        "Reprodukovatelné reporty oddělující fakta, interpretace a závěry.",
-    ),
-    ModuleDefinition(
-        "policy",
-        "Policy Enforcement",
-        "Ověření oprávnění, rozsahu operací, schopností a auditních pravidel.",
-    ),
-    ModuleDefinition(
-        "laboratory",
-        "Research Laboratory",
-        "Oddělené a autorizované laboratorní bezpečnostní testování.",
+        "Identita, účel, oprávnění a životní cyklus případu.",
+        "FOUNDATION",
     ),
 )
 
+MODULES: tuple[ModuleDefinition, ...] = WORKSPACE_MODULES + PRODUCT_MODULES
 MODULE_BY_KEY = {module.key: module for module in MODULES}
