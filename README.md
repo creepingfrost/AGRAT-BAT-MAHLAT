@@ -2,12 +2,22 @@
 
 # AGRAT – BAT MAHLAT
 
-**Mobilní intelligence a digitální forenzní platforma**  
-*Mobile Intelligence & Digital Forensics Platform*
+### Mobilní intelligence · Digitální forenzika · Bezpečnostní výzkum
 
-<img src="docs/assets/h5n1-research-mark.svg" alt="H5N1 Research" width="172">
+<p><em>Modulární, lokálně provozovaná platforma pro získávání, uchovávání, analýzu a korelaci digitálních stop.</em></p>
 
-<img alt="Project: Architecture phase" src="https://img.shields.io/badge/Project-Architecture_phase-172554?style=flat-square"> <img alt="Documentation: Bilingual CS + EN" src="https://img.shields.io/badge/Documentation-Bilingual_CS_%2B_EN-2563eb?style=flat-square"> <img alt="Core: Python 3.13+" src="https://img.shields.io/badge/Core-Python_3.13%2B-3776ab?style=flat-square"> <img alt="Desktop: Windows" src="https://img.shields.io/badge/Desktop-Windows-0078d4?style=flat-square"> <img alt="Mobile targets: Android + iOS" src="https://img.shields.io/badge/Mobile_targets-Android_%2B_iOS-3a7d44?style=flat-square"> <img alt="Deployment: Local-first" src="https://img.shields.io/badge/Deployment-Local-first-0e8a70?style=flat-square"> <img alt="Database: SQLite" src="https://img.shields.io/badge/Database-SQLite-003b57?style=flat-square"> <img alt="AI collaboration: ChatGPT" src="https://img.shields.io/badge/AI_collaboration-ChatGPT-10a37f?style=flat-square">
+<img src="docs/assets/h5n1-research-mark.svg" alt="H5N1 Research" width="184">
+
+<p>
+<img alt="Project: Architecture phase" src="https://img.shields.io/badge/Project-Architecture_phase-172554?style=flat-square">
+<img alt="Documentation: Bilingual CS + EN" src="https://img.shields.io/badge/Documentation-Bilingual_CS_%2B_EN-2563eb?style=flat-square">
+<img alt="Core: Python 3.13+" src="https://img.shields.io/badge/Core-Python_3.13%2B-3776ab?style=flat-square">
+<img alt="Desktop: Windows" src="https://img.shields.io/badge/Desktop-Windows-0078d4?style=flat-square">
+<img alt="Mobile targets: Android + iOS" src="https://img.shields.io/badge/Mobile_targets-Android_%2B_iOS-3a7d44?style=flat-square">
+<img alt="Deployment: Local-first" src="https://img.shields.io/badge/Deployment-Local--first-0e8a70?style=flat-square">
+<img alt="Database: SQLite" src="https://img.shields.io/badge/Database-SQLite-003b57?style=flat-square">
+<img alt="AI collaboration: ChatGPT" src="https://img.shields.io/badge/AI_collaboration-ChatGPT-10a37f?style=flat-square">
+</p>
 
 **Česká dokumentace** · [English documentation](README.en.md)
 
@@ -15,20 +25,119 @@
 
 ---
 
-## Přehled
-
-AGRAT je navrhovaná modulární platforma pro mobilní digitální forenziku, oprávněné získávání digitálních dat, bezpečnostní výzkum, threat intelligence a korelaci digitálních stop. Cílem je vytvářet dohledatelné, reprodukovatelné a technicky podložené analytické výstupy.
-
 > [!IMPORTANT]
-> AGRAT je v dokumentační a architektonické fázi. Uvedené technologie a rozhodnutí popisují schválený návrhový základ, nikoli hotovou nebo vydanou aplikaci. Implementační úspěchy, testovací výsledky ani bezpečnostní certifikace se neprezentují bez ověřitelných důkazů.
+> **Aktuální stav:** AGRAT je ve fázi dokumentace a architektonického návrhu. Schválený technologický základ a ADR popisují návrh, nikoli hotovou aplikaci. Implementace, testy ani bezpečnostní certifikace se deklarují pouze na základě ověřitelných výsledků.
 
-> [!TIP]
-> **Princip AGRAT:** každý nález musí být dohledatelný ke zdroji, metodě získání a analytickému postupu. Neznámý nebo nedostupný údaj není potvrzením bezpečného stavu.
+## O projektu
 
+AGRAT je navrhovaná modulární platforma pro mobilní digitální forenziku, oprávněné získávání digitálních dat, bezpečnostní výzkum, threat intelligence a korelaci digitálních stop. Jejím cílem je vytvářet dohledatelné, reprodukovatelné a technicky podložené analytické výstupy.
 
-> **AI spolupráce:** Na návrhu, technické analýze a dokumentaci AGRAT autor spolupracuje s ChatGPT (OpenAI) jako AI asistentem. Odpovědnost za cíle projektu, schválení technických rozhodnutí a výslednou podobu zůstává na autorovi.
+<div align="center">
+
+| **ZÍSKAT** | **UCHOVAT** | **PROPOJIT** | **VYSVĚTLIT** |
+|:---:|:---:|:---:|:---:|
+| Oprávněné zdroje a akvizice | Originální důkazy a provenience | Události, entity a vztahy | Časové osy a analytické závěry |
+
+</div>
+
+> **Základní princip:** každý nález musí být dohledatelný ke zdroji, metodě získání a analytickému postupu. Neznámý nebo nedostupný údaj není potvrzením bezpečného stavu.
+
+## Architektura v kostce
+
+```mermaid
+flowchart LR
+    A["Windows GUI<br/>PySide6"] --> C["Aplikační jádro<br/>Python"]
+    B["CLI<br/>Typer + Rich"] --> C
+    C --> D["Policy & Authorization"]
+    C --> E["Acquisition"]
+    C --> F["Intelligence"]
+    C --> G["Correlation"]
+    C --> H["Evidence Management"]
+    E --> I["Android adapter<br/>Kotlin"]
+    E --> J["iOS adapter<br/>Swift"]
+    D --> K[("SQLite<br/>lokální případ")]
+    F --> K
+    G --> K
+    H --> K
+```
+
+<p align="center"><sub>Logický přehled schváleného směru. Nejde o implementační diagram ani tvrzení, že jsou komponenty již hotové.</sub></p>
+
+## Rychlá navigace
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🧭 Začít návrhem
+- [Rozsah produktu](docs/cs/product-scope.md)
+- [Architektura systému](docs/cs/architecture.md)
+- [Systémové komponenty](docs/cs/system-components.md)
+- [Implementační plán](docs/cs/implementation-roadmap.md)
+
+</td>
+<td width="50%" valign="top">
+
+### 🔬 Analytické jádro
+- [Akviziční engine](docs/cs/acquisition-engine.md)
+- [Intelligence Engine](docs/cs/intelligence-engine.md)
+- [Korelační engine](docs/cs/correlation-engine.md)
+- [Datový model](docs/cs/data-model.md)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🛡️ Důkazy a bezpečnost
+- [Bezpečnostní model](docs/cs/security.md)
+- [Autorizace a izolace modulů](docs/cs/authorization-and-isolation.md)
+- [Správa důkazů](docs/cs/evidence-management.md)
+- [Integrita důkazů a kryptografie](docs/cs/evidence-integrity.md)
+
+</td>
+<td width="50%" valign="top">
+
+### ⚙️ Provoz a kvalita
+- [Aplikační služby](docs/cs/application-services.md)
+- [Zálohování a obnova](docs/cs/backup-recovery.md)
+- [Platformní adaptéry](docs/cs/platform-adapters.md)
+- [Testování a validace](docs/cs/testing-validation.md)
+- [Release engineering](docs/cs/release-engineering.md)
+
+</td>
+</tr>
+</table>
+
+## Schválený technologický základ
+
+| Vrstva | Technologie |
+|---|---|
+| Aplikační a analytické jádro | **Python 3.13+** |
+| Windows GUI | PySide6 / Qt |
+| CLI | Typer + Rich |
+| Lokální databáze a důkazní BLOB | SQLite |
+| Validace dat | Pydantic |
+| Kryptografické operace | Cryptography |
+| Android adaptér | Kotlin |
+| iOS adaptér | Swift |
+
+Podrobnosti a hranice jednotlivých technologií jsou uvedeny v [ADR-003](docs/cs/decisions/ADR-003-technology-foundation.md).
+
+## Zásady projektu
+
+- **Lokální provoz:** běžné pracovní postupy nevyžadují cloud ani vzdálený server.
+- **Oprávněná akvizice:** data se získávají pouze zákonnými a zdokumentovanými metodami.
+- **Zero-root forenzika:** běžná analýza nevyžaduje root, jailbreak ani odemykání bootloaderu.
+- **Integrita důkazů:** originální důkazní obsah je oddělen od pracovních kopií a analytických interpretací.
+- **Provenience:** analytické vztahy a závěry musí mít dohledatelný původ.
+- **Bezpečnostní hranice:** aktivní výzkum zranitelností je oddělen od akvizice a povolen pouze v autorizované laboratoři.
+- **Nejistota se přiznává:** nedostupná data ani absence indikátoru nejsou důkazem, že ke kompromitaci nedošlo.
 
 ## Dokumentace
+
+Česká a anglická dokumentace jsou obsahově i technicky rovnocenné. Kompletní katalog kapitol je dostupný níže.
+
 
 | Oblast | Čeština | English |
 |---|---|---|
