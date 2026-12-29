@@ -117,4 +117,4 @@ Every major technical decision will be discussed and recorded in an ADR.
 
 ## 10. Document Status
 
-DRAFT 0.1. This document is pending joint technical review and approval. Changes to the English version must be synchronized with the corresponding Czech version.
+DRAFT 0.2. This document is pending joint technical review and approval. Changes to the English version must be synchronized with the corresponding Czech version.
