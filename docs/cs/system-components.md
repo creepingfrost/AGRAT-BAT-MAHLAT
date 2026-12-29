@@ -111,7 +111,7 @@ Oddělené prostředí pro autorizovaný výzkum zranitelností. Musí mít vlas
 
 ## 6. Otevřená technická rozhodnutí
 
-- Lokální, serverový nebo hybridní provoz.
+- Konkrétní podoba lokálního úložiště, databáze a správy dat.
 - Programovací jazyk a technologický stack.
 - Databáze, indexace a úložiště důkazů.
 - Komunikační rozhraní a model interních API.
