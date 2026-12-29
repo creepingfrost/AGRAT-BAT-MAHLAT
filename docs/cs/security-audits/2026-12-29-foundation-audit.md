@@ -11,7 +11,7 @@
 
 Audit se zaměřil na skutečně existující implementaci, nikoli na budoucí produktovou vizi. Aktuální aplikace je malý základ: runtime status, CLI, parser UUID a první PySide6 desktop shell. Neobsahuje akvizici mobilních dat, práci s případy, síťové skenování, vzdálené spojení, parser importovaných důkazů ani laboratorní executor.
 
-V aktuálním rozsahu nebyla potvrzena vzdáleně zneužitelná aplikační zranitelnost. Byly však nalezeny problémy kvality a supply-chain hardeningu, které mají bezpečnostní dopad na budoucí distribuci a údržbu. Čtyři nálezy byly opraveny nebo mitigovány v kódu/CI; tři zůstávají jako otevřené procesní nebo distribuční úkoly. Jeden nález popisuje hranici současné implementace.
+V aktuálním rozsahu nebyla potvrzena vzdáleně zneužitelná aplikační zranitelnost. Byly však nalezeny problémy kvality a supply-chain hardeningu, které mají bezpečnostní dopad na budoucí distribuci a údržbu. Pět technických nálezů bylo opraveno nebo mitigováno v kódu/CI; tři procesní/distribuční nálezy zůstávají otevřené a jeden nález popisuje hranici současné implementace.
 
 **Důležité:** „Nebylo nalezeno“ neznamená „neexistuje“. Tento audit nepředstavuje penetrační test hotového produktu ani bezpečnostní certifikaci.
 
@@ -134,7 +134,7 @@ Komentář uvádí odpovídající verzi. Při aktualizaci musí být ověřeno,
 
 CI je součástí softwarového dodavatelského řetězce. Pinning omezuje možnost tiché změny spouštěného kódu.
 
-### AUD-004 – Chybějící automatický audit Python závislostí
+### AUD-004 – Audit závislostí odhalil zranitelný pytest
 
 **Závažnost:** MEDIUM  
 **Kategorie:** dependency vulnerability management  
@@ -290,7 +290,7 @@ Je to nepřítomná budoucí schopnost, nikoli chyba existujícího kódu. Musí
 
 | Priorita | Úkol | Stav |
 |---|---|---|
-| P0 | Ověřit CI po type fixu, dependency audit a GUI testy | čeká na poslední run |
+| P0 | Ověřit CI po type fixu, dependency audit a GUI testy | hotovo – run 52577866403 SUCCESS |
 | P1 | Zřídit private vulnerability reporting a SECURITY.md | otevřeno |
 | P1 | Zvolit lockfile a reprodukovatelné buildy | otevřeno |
 | P1 | Threat model desktopu, parserů a importních hranic | doporučeno před ingestem |

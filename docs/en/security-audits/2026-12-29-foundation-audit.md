@@ -11,7 +11,7 @@
 
 The audit focused on code that actually exists, not the future product vision. The current application is a small foundation: runtime status, CLI, UUID parser, and the first PySide6 desktop shell. It does not contain mobile data acquisition, case management, network scanning, remote connectivity, forensic evidence parsers, or a laboratory executor.
 
-No remotely exploitable application vulnerability was confirmed within the current scope. However, quality and supply-chain hardening issues were identified that affect the security of future distribution and maintenance. Four findings were fixed or mitigated in code/CI; three remain open process or distribution tasks. One finding records the boundary of the current implementation.
+No remotely exploitable application vulnerability was confirmed within the current scope. However, quality and supply-chain hardening issues were identified that affect the security of future distribution and maintenance. Five technical findings were fixed or mitigated in code/CI; three process/distribution findings remain open, and one finding records the boundary of the current implementation.
 
 **Important:** “Not found” does not mean “does not exist.” This audit is not a penetration test of a finished product or a security certification.
 
@@ -134,7 +134,7 @@ Comments identify the corresponding versions. Updates must verify that the SHA b
 
 CI is part of the software supply chain. Pinning reduces the possibility of silent changes to executed code.
 
-### AUD-004 – No automated Python dependency audit
+### AUD-004 – Dependency audit detected vulnerable pytest
 
 **Severity:** MEDIUM  
 **Category:** dependency vulnerability management  
@@ -290,7 +290,7 @@ This is a missing future capability, not a defect in existing code. It must be i
 
 | Priority | Task | Status |
 |---|---|---|
-| P0 | Verify CI after the type fix, dependency audit, and GUI tests | awaiting latest run |
+| P0 | Verify CI after the type fix, dependency audit, and GUI tests | complete – run 52577866403 SUCCESS |
 | P1 | Establish private vulnerability reporting and SECURITY.md | open |
 | P1 | Select a lockfile and reproducible builds | open |
 | P1 | Threat-model desktop, parsers, and import boundaries | recommended before ingestion |
