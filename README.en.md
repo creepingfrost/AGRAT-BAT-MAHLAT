@@ -2,12 +2,22 @@
 
 # AGRAT – BAT MAHLAT
 
-**Mobile Intelligence & Digital Forensics Platform**  
-*Mobilní intelligence a digitální forenzní platforma*
+### Mobile Intelligence · Digital Forensics · Security Research
 
-<img src="docs/assets/h5n1-research-mark.svg" alt="H5N1 Research" width="172">
+<p><em>A modular, locally operated platform for acquiring, preserving, analyzing, and correlating digital traces.</em></p>
 
-<img alt="Project: Architecture phase" src="https://img.shields.io/badge/Project-Architecture_phase-172554?style=flat-square"> <img alt="Documentation: Bilingual CS + EN" src="https://img.shields.io/badge/Documentation-Bilingual_CS_%2B_EN-2563eb?style=flat-square"> <img alt="Core: Python 3.13+" src="https://img.shields.io/badge/Core-Python_3.13%2B-3776ab?style=flat-square"> <img alt="Desktop: Windows" src="https://img.shields.io/badge/Desktop-Windows-0078d4?style=flat-square"> <img alt="Mobile targets: Android + iOS" src="https://img.shields.io/badge/Mobile_targets-Android_%2B_iOS-3a7d44?style=flat-square"> <img alt="Deployment: Local-first" src="https://img.shields.io/badge/Deployment-Local-first-0e8a70?style=flat-square"> <img alt="Database: SQLite" src="https://img.shields.io/badge/Database-SQLite-003b57?style=flat-square"> <img alt="AI collaboration: ChatGPT" src="https://img.shields.io/badge/AI_collaboration-ChatGPT-10a37f?style=flat-square">
+<img src="docs/assets/h5n1-research-mark.svg" alt="H5N1 Research" width="184">
+
+<p>
+<img alt="Project: Architecture phase" src="https://img.shields.io/badge/Project-Architecture_phase-172554?style=flat-square">
+<img alt="Documentation: Bilingual CS + EN" src="https://img.shields.io/badge/Documentation-Bilingual_CS_%2B_EN-2563eb?style=flat-square">
+<img alt="Core: Python 3.13+" src="https://img.shields.io/badge/Core-Python_3.13%2B-3776ab?style=flat-square">
+<img alt="Desktop: Windows" src="https://img.shields.io/badge/Desktop-Windows-0078d4?style=flat-square">
+<img alt="Mobile targets: Android + iOS" src="https://img.shields.io/badge/Mobile_targets-Android_%2B_iOS-3a7d44?style=flat-square">
+<img alt="Deployment: Local-first" src="https://img.shields.io/badge/Deployment-Local--first-0e8a70?style=flat-square">
+<img alt="Database: SQLite" src="https://img.shields.io/badge/Database-SQLite-003b57?style=flat-square">
+<img alt="AI collaboration: ChatGPT" src="https://img.shields.io/badge/AI_collaboration-ChatGPT-10a37f?style=flat-square">
+</p>
 
 [Česká dokumentace](README.md) · **English documentation**
 
@@ -15,20 +25,119 @@
 
 ---
 
-## Overview
+> [!IMPORTANT]
+> **Current status:** AGRAT is in its documentation and architecture-design phase. The approved technology foundation and ADRs describe the design, not a completed application. Implementation, tests, and security certifications are claimed only when supported by verifiable results.
+
+## About the project
 
 AGRAT is a proposed modular platform for mobile digital forensics, authorized digital data acquisition, security research, threat intelligence, and correlation of digital traces. Its purpose is to produce traceable, reproducible, and technically supported analytical outputs.
 
-> [!IMPORTANT]
-> AGRAT is in its documentation and architecture phase. The technologies and decisions listed here describe the approved design foundation, not a completed or released application. Implementation achievements, test results, and security certifications must not be claimed without verifiable evidence.
+<div align="center">
 
-> [!TIP]
-> **AGRAT principle:** every finding must be traceable to its source, acquisition method, and analytical procedure. An unknown or inaccessible value is not confirmation of a secure state.
+| **ACQUIRE** | **PRESERVE** | **CORRELATE** | **EXPLAIN** |
+|:---:|:---:|:---:|:---:|
+| Authorized sources and acquisition | Original evidence and provenance | Events, entities, and relationships | Timelines and analytical conclusions |
 
+</div>
 
-> **AI collaboration:** The author works with ChatGPT (OpenAI) as an AI assistant on AGRAT's design, technical analysis, and documentation. Responsibility for project goals, approval of technical decisions, and the final direction remains with the author.
+> **Core principle:** every finding must be traceable to its source, acquisition method, and analytical procedure. An unknown or inaccessible value is not confirmation of a secure state.
+
+## Architecture at a glance
+
+```mermaid
+flowchart LR
+    A["Windows GUI<br/>PySide6"] --> C["Application core<br/>Python"]
+    B["CLI<br/>Typer + Rich"] --> C
+    C --> D["Policy & Authorization"]
+    C --> E["Acquisition"]
+    C --> F["Intelligence"]
+    C --> G["Correlation"]
+    C --> H["Evidence Management"]
+    E --> I["Android adapter<br/>Kotlin"]
+    E --> J["iOS adapter<br/>Swift"]
+    D --> K[("SQLite<br/>local case")]
+    F --> K
+    G --> K
+    H --> K
+```
+
+<p align="center"><sub>Logical view of the approved direction. This is not an implementation diagram or a claim that the components are already complete.</sub></p>
+
+## Quick navigation
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🧭 Start with the design
+- [Product scope](docs/en/product-scope.md)
+- [System architecture](docs/en/architecture.md)
+- [System components](docs/en/system-components.md)
+- [Implementation roadmap](docs/en/implementation-roadmap.md)
+
+</td>
+<td width="50%" valign="top">
+
+### 🔬 Analytical core
+- [Acquisition engine](docs/en/acquisition-engine.md)
+- [Intelligence Engine](docs/en/intelligence-engine.md)
+- [Correlation Engine](docs/en/correlation-engine.md)
+- [Data model](docs/en/data-model.md)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🛡️ Evidence and security
+- [Security model](docs/en/security.md)
+- [Authorization and module isolation](docs/en/authorization-and-isolation.md)
+- [Evidence management](docs/en/evidence-management.md)
+- [Evidence integrity and cryptography](docs/en/evidence-integrity.md)
+
+</td>
+<td width="50%" valign="top">
+
+### ⚙️ Operations and quality
+- [Application services](docs/en/application-services.md)
+- [Backup and recovery](docs/en/backup-recovery.md)
+- [Platform adapters](docs/en/platform-adapters.md)
+- [Testing and validation](docs/en/testing-validation.md)
+- [Release engineering](docs/en/release-engineering.md)
+
+</td>
+</tr>
+</table>
+
+## Approved technology foundation
+
+| Layer | Technology |
+|---|---|
+| Application and analytical core | **Python 3.13+** |
+| Windows GUI | PySide6 / Qt |
+| CLI | Typer + Rich |
+| Local database and evidence BLOBs | SQLite |
+| Data validation | Pydantic |
+| Cryptographic operations | Cryptography |
+| Android adapter | Kotlin |
+| iOS adapter | Swift |
+
+See [ADR-003](docs/en/decisions/ADR-003-technology-foundation.md) for technology responsibilities and boundaries.
+
+## Project principles
+
+- **Local operation:** normal workflows do not require a cloud service or remote server.
+- **Authorized acquisition:** data is acquired only through lawful and documented methods.
+- **Zero-root forensics:** normal analysis does not require root, jailbreak, or bootloader unlocking.
+- **Evidence integrity:** original evidence is separated from working copies and analytical interpretations.
+- **Provenance:** analytical relationships and conclusions must have traceable origins.
+- **Security boundaries:** active vulnerability research is isolated from acquisition and permitted only in an authorized laboratory.
+- **Explicit uncertainty:** inaccessible data and the absence of an indicator do not prove that compromise did not occur.
 
 ## Documentation
+
+The Czech and English documentation are equivalent in scope and technical detail. The complete chapter catalogue follows below.
+
 
 | Area | Czech | English |
 |---|---|---|
