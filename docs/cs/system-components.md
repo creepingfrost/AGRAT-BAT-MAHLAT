@@ -1,8 +1,8 @@
 # AGRAT – Systémové komponenty
 
-**Verze:** 0.3  
+**Verze:** 0.4  
 **Stav:** DRAFT – logický návrh s technologickým základem schváleným v ADR-003  
-**Navazuje na:** Product Scope 0.2, ADR-001, ADR-002, ADR-003, ADR-004
+**Navazuje na:** Product Scope 0.2, ADR-001, ADR-002, ADR-003, ADR-004, ADR-005
 
 ## 1. Účel
 
