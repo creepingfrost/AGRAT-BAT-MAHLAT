@@ -51,7 +51,7 @@ def test_unimplemented_product_module_is_explicitly_non_operational(
 
 
 def test_navigation_keeps_runtime_status_truthful(qt_app: QApplication) -> None:
-    status = RuntimeStatus(version="test-version")
+    status = RuntimeStatus(version="test-version", case_storage_available=False)
     window = MainWindow(status)
     window.findChildren(QPushButton, "navButton")[1].click()
 
