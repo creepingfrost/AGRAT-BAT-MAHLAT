@@ -117,4 +117,4 @@ Každé zásadní technické rozhodnutí bude projednáno a evidováno v ADR.
 
 ## 10. Stav dokumentu
 
-DRAFT 0.1. Dokument čeká na společné technické projednání a schválení. Změny české verze musí být synchronizovány s odpovídající anglickou verzí.
+DRAFT 0.2. Dokument čeká na společné technické projednání a schválení. Změny české verze musí být synchronizovány s odpovídající anglickou verzí.
