@@ -1,6 +1,6 @@
 # AGRAT – Product Scope
 
-**Version:** 0.1  
+**Version:** 0.2  
 **Status:** DRAFT – pending discussion and approval  
 **Language:** English  
 **Requirement:** R-007 – complete Czech and English documentation
@@ -29,11 +29,11 @@ The platform is intended to consolidate data from mobile devices and other lawfu
 
 Windows is the primary desktop platform. AGRAT will be delivered as a desktop application with a graphical user interface (GUI) and a command-line interface (CLI).
 
-The GUI and CLI will use a shared application and analytical core. The specific framework, language, packaging, and distribution method remain open technical decisions.
+The GUI and CLI will use a shared application and analytical core. The approved technology foundation is Python 3.13+; the Windows GUI uses PySide6 / Qt and the CLI uses Typer + Rich. The remaining approved technologies and mobile adapter boundaries are defined in ADR-003. Application packaging, signing, and distribution remain open technical decisions.
 
 ### 3.2 Analyzed Mobile Platforms
 
-The target mobile platforms are Android and iOS. Support will be implemented through platform-specific adapters.
+The target mobile platforms are Android and iOS. Support will be implemented through platform-specific adapters in Kotlin for Android and Swift for iOS, only where required native APIs or permissions are not available from Python.
 
 Supporting both platforms does not imply identical acquisition capabilities. Data availability depends on OS version, manufacturer, device configuration, permissions, available interfaces, and the legal authority for data acquisition.
 
@@ -94,11 +94,12 @@ The following activities are outside the permitted scope of AGRAT:
 
 ## 9. Open Questions
 
-- Local, server-based, or hybrid operation.
-- Supported Android and iOS versions.
-- Scope of supported acquisition methods for each platform.
+- Exact supported Android and iOS versions.
+- Scope of supported and authorized acquisition methods for each platform.
 - Module priorities and implementation sequence.
-- Technology stack and distribution method.
+- Data schema, migrations, and storage method for original evidence files.
+- Encryption, key management, backup, and recovery.
+- Application packaging, signing, updates, and distribution.
 
 Every major technical decision will be discussed and recorded in an ADR.
 
