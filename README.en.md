@@ -10,7 +10,7 @@ AGRAT is a proposed modular platform for mobile digital forensics, security arti
 
 - Czech documentation: [docs/cs/](docs/cs/)
 - English documentation: [docs/en/](docs/en/)
-- Architecture decisions: [docs/decisions/](docs/decisions/)
+- Architecture decisions: [docs/cs/decisions/](docs/cs/decisions/) and [docs/en/decisions/](docs/en/decisions/)
 
 ## Documentation principles
 
