@@ -109,7 +109,7 @@ Následující činnosti jsou mimo přípustný rozsah AGRAT:
 - Přesné podporované verze Androidu a iOS.
 - Rozsah podporovaných a oprávněných akvizičních metod pro jednotlivé platformy.
 - Priorita modulů a jejich pořadí ve vývojových etapách.
-- Datové schéma, migrace a způsob ukládání originálních důkazních souborů.
+- Datové schéma, migrace, indexace a limity práce s BLOB podle ADR-004 a ADR-005.
 - Šifrování, správa klíčů, zálohování a obnova.
 - Balení, podepisování, aktualizace a distribuce aplikace.
 
