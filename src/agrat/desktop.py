@@ -299,17 +299,17 @@ class MainWindow(QMainWindow):
         refresh_button.clicked.connect(self._refresh_cases)
         toolbar.addWidget(refresh_button)
         toolbar.addWidget(create_button)
-        layout.addWidget(_label(
-            "TESTOVACÍ BETA: ukládají se pouze metadata. Databáze není šifrovaná. "
-            "Nepoužívej skutečné osobní údaje ani ostré důkazní materiály.",
-            "muted",
-        ))
+        layout.addWidget(
+            _label(
+                "TESTOVACÍ BETA: ukládají se pouze metadata. Databáze není šifrovaná. "
+                "Nepoužívej skutečné osobní údaje ani ostré důkazní materiály.",
+                "muted",
+            )
+        )
         layout.addLayout(toolbar)
 
         self.case_table = QTableWidget(0, 4)
-        self.case_table.setHorizontalHeaderLabels(
-            ["UUID", "Název", "Stav", "Vytvořeno (UTC)"]
-        )
+        self.case_table.setHorizontalHeaderLabels(["UUID", "Název", "Stav", "Vytvořeno (UTC)"])
         self.case_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         self.case_table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
         self.case_table.setAlternatingRowColors(True)
@@ -334,9 +334,7 @@ class MainWindow(QMainWindow):
                 record["created_at"],
             )
             for column, value in enumerate(values):
-                self.case_table.setItem(
-                    row_index, column, QTableWidgetItem(value)
-                )
+                self.case_table.setItem(row_index, column, QTableWidgetItem(value))
 
     def _create_case(self) -> None:
         dialog = QDialog(self)
@@ -359,8 +357,7 @@ class MainWindow(QMainWindow):
             form.addRow(label, field)
 
         buttons = QDialogButtonBox(
-            QDialogButtonBox.StandardButton.Save
-            | QDialogButtonBox.StandardButton.Cancel
+            QDialogButtonBox.StandardButton.Save | QDialogButtonBox.StandardButton.Cancel
         )
         buttons.accepted.connect(dialog.accept)
         buttons.rejected.connect(dialog.reject)
