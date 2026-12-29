@@ -16,9 +16,9 @@ class RuntimeStatusTests(unittest.TestCase):
     def test_status_is_explicitly_non_production(self) -> None:
         status = get_runtime_status()
 
-        self.assertEqual(status.phase, "FOUNDATION")
-        self.assertFalse(status.implementation_ready)
-        self.assertFalse(status.case_storage_available)
+        self.assertEqual(status.phase, "BETA")
+        self.assertTrue(status.implementation_ready)
+        self.assertTrue(status.case_storage_available)
         self.assertFalse(status.evidence_acquisition_available)
 
     def test_status_model_is_immutable(self) -> None:
