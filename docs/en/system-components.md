@@ -1,6 +1,6 @@
 # AGRAT – System Components
 
-**Version:** 0.2  
+**Version:** 0.3  
 **Status:** DRAFT – logical design with the technology foundation approved in ADR-003  
 **Based on:** Product Scope 0.2, ADR-001, ADR-002, ADR-003, ADR-004
 
@@ -91,6 +91,14 @@ Links findings from multiple sources. Every correlation must preserve references
 
 Correlation alone is not proof of a person's identity, device ownership, or physical presence at a location.
 
+### 4.7a Graph Relationship Layer
+
+### Graph Relationship Layer
+
+The Intelligence Correlation Engine will support a graph representation of relationships over authoritative records in SQLite. Nodes reference entities, events, evidence, and analytical findings through their stable UUIDs. Typed edges preserve relationship semantics, provenance, temporal validity, derivation method, and verification state. The graph layer is not a separate database and does not duplicate binary evidence content.
+
+The GUI will provide an interactive relationship explorer inspired by Obsidian: expanding neighboring nodes, filtering, and navigation between the graph, timeline, and evidence detail. The graph is an analytical projection; visual proximity alone is not proof of causation or identity. The exact node and edge schema and rendering technology remain open.
+
 ### 4.8 Timeline Engine
 
 Normalizes events into a common timeline. It preserves the original timestamp, original time zone, normalized value, precision, source, and any temporal uncertainty.
@@ -158,4 +166,4 @@ Original evidence content and working copies must remain logically and access-co
 
 ## 9. Status
 
-DRAFT 0.3. The logical design is aligned with the technology foundation approved in ADR-003 and the evidence storage decision in ADR-004. Remaining implementation details are subject to separate decisions.
+DRAFT 0.4. The logical design is aligned with the technology foundation approved in ADR-003 and the evidence storage decision in ADR-004. Remaining implementation details are subject to separate decisions.
