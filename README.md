@@ -40,6 +40,13 @@ AGRAT je navrhovaná modulární platforma pro mobilní digitální forenziku, o
 | Akviziční engine | [Akvizice](docs/cs/acquisition-engine.md) | [Acquisition engine](docs/en/acquisition-engine.md) |
 | Správa důkazů | [Správa důkazů](docs/cs/evidence-management.md) | [Evidence management](docs/en/evidence-management.md) |
 | Systémové komponenty | [Systémové komponenty](docs/cs/system-components.md) | [System components](docs/en/system-components.md) |
+| Aplikační služby a interní kontrakty | [Aplikační služby](docs/cs/application-services.md) | [Application services](docs/en/application-services.md) |
+| Autorizace a izolace modulů | [Autorizace a izolace](docs/cs/authorization-and-isolation.md) | [Authorization & isolation](docs/en/authorization-and-isolation.md) |
+| Integrita důkazů a kryptografie | [Integrita důkazů](docs/cs/evidence-integrity.md) | [Evidence integrity](docs/en/evidence-integrity.md) |
+| Zálohování a obnova | [Zálohování](docs/cs/backup-recovery.md) | [Backup & recovery](docs/en/backup-recovery.md) |
+| Mobilní adaptéry | [Platformní adaptéry](docs/cs/platform-adapters.md) | [Platform adapters](docs/en/platform-adapters.md) |
+| Build a distribuce | [Release engineering](docs/cs/release-engineering.md) | [Release engineering](docs/en/release-engineering.md) |
+| Implementační plán | [Roadmapa](docs/cs/implementation-roadmap.md) | [Implementation roadmap](docs/en/implementation-roadmap.md) |
 | Architektonická rozhodnutí | [ADR index](docs/cs/decisions/) | [ADR index](docs/en/decisions/) |
 
 ### Architektonická rozhodnutí
