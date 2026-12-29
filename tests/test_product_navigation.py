@@ -34,16 +34,15 @@ def test_unimplemented_product_module_is_explicitly_non_operational(
 ) -> None:
     window = MainWindow()
     button = next(
-        item for item in window.findChildren(QPushButton, "navButton")
-        if item.text() == "Spyware Detection"
+        item
+        for item in window.findChildren(QPushButton, "navButton")
+          if item.text() == "Spyware Detection"
     )
 
     button.click()
     qt_app.processEvents()
 
-    notice = " ".join(
-        label.text() for label in window.findChildren(QLabel, "sectionTitle")
-    )
+    notice = " ".join(label.text() for label in window.findChildren(QLabel, "sectionTitle"))
     assert window.current_page_title == "Spyware Detection"
     assert "ZATÍM NENÍ IMPLEMENTOVÁNA" in notice
     assert window._current_page == "spyware"
@@ -63,8 +62,9 @@ def test_navigation_keeps_runtime_status_truthful(qt_app: QApplication) -> None:
 def test_copy_status_action_contains_current_page(qt_app: QApplication) -> None:
     window = MainWindow()
     next(
-        button for button in window.findChildren(QPushButton, "navButton")
-        if button.text() == "Forensic Reporting"
+        button
+        for button in window.findChildren(QPushButton, "navButton")
+          if button.text() == "Forensic Reporting"
     ).click()
 
     window._copy_status()
