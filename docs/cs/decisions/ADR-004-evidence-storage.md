@@ -1,6 +1,6 @@
 # ADR-004 – Databázová vrstva a ukládání důkazních souborů
 
-**Stav:** PROPOSED  
+**Stav:** APPROVED  
 **Datum návrhu:** 2026-12-29  
 **Rozsah:** vztah mezi lokální databází SQLite a úložištěm originálních důkazních souborů a pracovních kopií
 
@@ -64,13 +64,28 @@ AGRAT musí zachovat oddělení originálních důkazních dat od pracovních ko
 - práce s velkými binárními soubory může zhoršit provozní vlastnosti databáze;
 - přímý přístup k originálním souborům mimo databázi je méně přirozený.
 
-## Předběžné doporučení
+## Schválené rozhodnutí
 
-Doporučenou variantou k projednání je **B – SQLite + případově oddělené content-addressed úložiště**.
+Je schválena **varianta C – ukládání důkazních souborů jako BLOB přímo v SQLite**.
 
-Tato varianta nejlépe odpovídá požadavkům na oddělení originálních důkazů a pracovních kopií, kontrolu integrity a práci s velkými soubory. Zároveň omezení deduplikace na jeden případ snižuje riziko nechtěného odhalování vztahů mezi různými případy.
+SQLite bude jediným primárním datovým kontejnerem případu pro strukturovaná metadata i binární obsah důkazních souborů. Záznamy o důkazech, jejich provenience, metadata, auditní události a binární obsah budou spravovány v rámci databázového modelu AGRAT. Konkrétní tabulky, vazby a schéma zůstávají předmětem samostatného návrhu.
 
-Implementace by musela bezpečně řešit zápis objektu a databázového záznamu jako koordinovaný proces. Návrh musí počítat s dočasným souborem, ověřením obsahu, atomickým dokončením zápisu, kontrolou konzistence a obnovou po pádu aplikace. Samotný souborový systém a SQLite nesdílejí jednu společnou transakci.
+Originální důkazní obsah musí být logicky a oprávněními oddělen od pracovních kopií. Originál se po přijetí nesmí běžnými analytickými operacemi měnit; analýza probíhá nad samostatně evidovanou pracovní kopií. Každá kopie musí zachovat vazbu na zdrojový důkaz a historii svého vytvoření.
+
+**Důvody rozhodnutí**
+- metadata a binární obsah mohou být zapsány a potvrzeny v rámci transakčního mechanismu SQLite;
+- jeden databázový kontejner zjednodušuje přenos, správu a koordinaci záloh případu;
+- odpadá samostatná synchronizace databázových odkazů s externím souborovým úložištěm;
+- centralizované řízení přístupu k důkazům je jednodušší než kombinace databáze a volně přístupných souborů.
+
+**Přijaté kompromisy a provozní důsledky**
+- databáze může být velmi velká a její růst musí být sledován;
+- zálohování, obnova, export a údržba musí být navrženy s ohledem na objem BLOB dat;
+- práce s velkými objekty musí používat streamované nebo inkrementální čtení a zápis, aby se zbytečně nenačítaly celé soubory do paměti;
+- transakční zápis musí atomicky koordinovat metadata a binární obsah; neúspěšná akvizice nesmí zanechat zdánlivě kompletní důkaz;
+- provozní návrh musí vyhodnotit dopady zvoleného režimu SQLite, zejména WAL, checkpointing, limity souborového systému a souběžné čtení/zápis.
+
+Toto rozhodnutí neurčuje konkrétní SQLite schéma ani implementační API pro BLOB. Tyto detaily budou navrženy a ověřeny samostatně.
 
 ## Otázky mimo rozsah tohoto ADR
 
@@ -86,4 +101,4 @@ Tyto oblasti budou řešeny samostatně.
 
 ## Stav
 
-Návrh čeká na rozhodnutí uživatele. Žádná z variant A, B ani C zatím není schválena.
+**APPROVED** – varianta C byla výslovně vybrána uživatelem dne 2026-12-29. Varianty A a B nebyly zvoleny.
