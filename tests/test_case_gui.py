@@ -3,7 +3,6 @@ from pathlib import Path
 import pytest
 from PySide6.QtWidgets import QApplication, QTableWidget
 
-from agrat.application import get_case_service
 from agrat.case_service import CaseService
 from agrat.desktop import MainWindow
 from agrat.storage import CaseDatabase
