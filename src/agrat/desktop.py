@@ -247,9 +247,7 @@ class MainWindow(QMainWindow):
         metrics = QHBoxLayout()
         metrics.setSpacing(12)
         cases = get_case_service().list_cases()
-        active_cases = sum(
-            record["status"] in {"OPEN", "SUSPENDED"} for record in cases
-        )
+        active_cases = sum(record["status"] in {"OPEN", "SUSPENDED"} for record in cases)
         for value, label in (
             ("14", "FUNKČNÍ OBLASTI"),
             ("0", "IMPLEMENTOVANÉ ANALYTICKÉ MODULY"),
