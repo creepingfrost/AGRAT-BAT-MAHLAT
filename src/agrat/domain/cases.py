@@ -33,6 +33,13 @@ class CaseAuthorization(BaseModel):
     authorized_by: Annotated[str, Field(min_length=2, max_length=200)]
     verified_at: datetime
 
+    @field_validator("basis", "reference", "scope", "authorized_by", mode="before")
+    @classmethod
+    def normalize_text(cls, value: str) -> str:
+        if isinstance(value, str):
+            return value.strip()
+        return value
+
     @field_validator("verified_at")
     @classmethod
     def require_timezone(cls, value: datetime) -> datetime:
@@ -57,6 +64,13 @@ class CaseRecord(BaseModel):
     authorization: CaseAuthorization
     responsible_analyst: Annotated[str, Field(min_length=2, max_length=200)]
     created_at: datetime
+
+    @field_validator("title", "purpose", "responsible_analyst", mode="before")
+    @classmethod
+    def normalize_text(cls, value: str) -> str:
+        if isinstance(value, str):
+            return value.strip()
+        return value
 
     @field_validator("created_at")
     @classmethod
