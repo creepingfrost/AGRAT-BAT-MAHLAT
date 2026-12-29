@@ -109,7 +109,7 @@ The following activities are outside the permitted scope of AGRAT:
 - Exact supported Android and iOS versions.
 - Scope of supported and authorized acquisition methods for each platform.
 - Module priorities and implementation sequence.
-- Data schema, migrations, and storage method for original evidence files.
+- Data schema, migrations, indexing, and BLOB handling limits under ADR-004 and ADR-005.
 - Encryption, key management, backup, and recovery.
 - Application packaging, signing, updates, and distribution.
 
