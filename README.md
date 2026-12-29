@@ -1,20 +1,218 @@
+<div align="center">
+
 # AGRAT – BAT MAHLAT
 
-**Stav projektu:** dokumentační a architektonická fáze  
-**Aktivní pracovní větev dokumentace:** `docs/foundation-draft`  
-**Jazyky:** čeština a angličtina
+### Mobilní intelligence · Digitální forenzika · Bezpečnostní výzkum
 
-AGRAT je navrhovaná modulární platforma pro mobilní digitální forenziku, analýzu bezpečnostních artefaktů, threat intelligence a korelaci digitálních stop.
+<p><em>Modulární, lokálně provozovaná platforma pro získávání, uchovávání, analýzu a korelaci digitálních stop.</em></p>
 
-## Pracovní dokumentace
+<img src="https://raw.githubusercontent.com/creepingfrost/AGRAT-BAT-MAHLAT/docs/foundation-draft/docs/assets/h5n1-research-mark.svg" alt="H5N1 Research" width="184">
 
-Dokumentace se připravuje ve větvi [`docs/foundation-draft`](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/tree/docs/foundation-draft). Obsahuje českou i anglickou verzi produktového rozsahu, systémových komponent a ADR-001.
+<p>
+<img alt="Project: Architecture phase" src="https://img.shields.io/badge/Project-Architecture_phase-172554?style=flat-square">
+<img alt="Documentation: Bilingual CS + EN" src="https://img.shields.io/badge/Documentation-Bilingual_CS_%2B_EN-2563eb?style=flat-square">
+<img alt="Core: Python 3.13+" src="https://img.shields.io/badge/Core-Python_3.13%2B-3776ab?style=flat-square">
+<img alt="Desktop: Windows" src="https://img.shields.io/badge/Desktop-Windows-0078d4?style=flat-square">
+<img alt="Mobile targets: Android + iOS" src="https://img.shields.io/badge/Mobile_targets-Android_%2B_iOS-3a7d44?style=flat-square">
+<img alt="Deployment: Local-first" src="https://img.shields.io/badge/Deployment-Local--first-0e8a70?style=flat-square">
+<img alt="Database: SQLite" src="https://img.shields.io/badge/Database-SQLite-003b57?style=flat-square">
+<img alt="AI collaboration: ChatGPT" src="https://img.shields.io/badge/AI_collaboration-ChatGPT-10a37f?style=flat-square">
+</p>
+
+**Česká dokumentace** · [English documentation](README.en.md)
+
+</div>
+
+---
+
+> [!IMPORTANT]
+> **Aktuální stav:** AGRAT je ve fázi dokumentace a architektonického návrhu. Schválený technologický základ a ADR popisují návrh, nikoli hotovou aplikaci. Implementace, testy ani bezpečnostní certifikace se deklarují pouze na základě ověřitelných výsledků.
+
+## O projektu
+
+AGRAT je navrhovaná modulární platforma pro mobilní digitální forenziku, oprávněné získávání digitálních dat, bezpečnostní výzkum, threat intelligence a korelaci digitálních stop. Jejím cílem je vytvářet dohledatelné, reprodukovatelné a technicky podložené analytické výstupy.
+
+<div align="center">
+
+| **ZÍSKAT** | **UCHOVAT** | **PROPOJIT** | **VYSVĚTLIT** |
+|:---:|:---:|:---:|:---:|
+| Oprávněné zdroje a akvizice | Originální důkazy a provenience | Události, entity a vztahy | Časové osy a analytické závěry |
+
+</div>
+
+> **Základní princip:** každý nález musí být dohledatelný ke zdroji, metodě získání a analytickému postupu. Neznámý nebo nedostupný údaj není potvrzením bezpečného stavu.
+
+## Architektura v kostce
+
+```mermaid
+flowchart LR
+    A["Windows GUI<br/>PySide6"] --> C["Aplikační jádro<br/>Python"]
+    B["CLI<br/>Typer + Rich"] --> C
+    C --> D["Policy & Authorization"]
+    C --> E["Acquisition"]
+    C --> F["Intelligence"]
+    C --> G["Correlation"]
+    C --> H["Evidence Management"]
+    E --> I["Android adapter<br/>Kotlin"]
+    E --> J["iOS adapter<br/>Swift"]
+    D --> K[("SQLite<br/>lokální případ")]
+    F --> K
+    G --> K
+    H --> K
+```
+
+<p align="center"><sub>Logický přehled schváleného směru. Nejde o implementační diagram ani tvrzení, že jsou komponenty již hotové.</sub></p>
+
+## Rychlá navigace
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🧭 Začít návrhem
+- [Rozsah produktu](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/product-scope.md)
+- [Architektura systému](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/architecture.md)
+- [Systémové komponenty](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/system-components.md)
+- [Implementační plán](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/implementation-roadmap.md)
+
+</td>
+<td width="50%" valign="top">
+
+### 🔬 Analytické jádro
+- [Akviziční engine](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/acquisition-engine.md)
+- [Intelligence Engine](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/intelligence-engine.md)
+- [Korelační engine](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/correlation-engine.md)
+- [Datový model](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/data-model.md)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🛡️ Důkazy a bezpečnost
+- [Bezpečnostní model](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/security.md)
+- [Autorizace a izolace modulů](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/authorization-and-isolation.md)
+- [Správa důkazů](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/evidence-management.md)
+- [Integrita důkazů a kryptografie](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/evidence-integrity.md)
+
+</td>
+<td width="50%" valign="top">
+
+### ⚙️ Provoz a kvalita
+- [Aplikační služby](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/application-services.md)
+- [Zálohování a obnova](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/backup-recovery.md)
+- [Platformní adaptéry](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/platform-adapters.md)
+- [Testování a validace](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/testing-validation.md)
+- [Release engineering](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/release-engineering.md)
+
+</td>
+</tr>
+</table>
+
+## Schválený technologický základ
+
+| Vrstva | Technologie |
+|---|---|
+| Aplikační a analytické jádro | **Python 3.13+** |
+| Windows GUI | PySide6 / Qt |
+| CLI | Typer + Rich |
+| Lokální databáze a důkazní BLOB | SQLite |
+| Validace dat | Pydantic |
+| Kryptografické operace | Cryptography |
+| Android adaptér | Kotlin |
+| iOS adaptér | Swift |
+
+Podrobnosti a hranice jednotlivých technologií jsou uvedeny v [ADR-003](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/decisions/ADR-003-technology-foundation.md).
 
 ## Zásady projektu
 
-- Česká a anglická dokumentace musí být obsahově rovnocenné.
+- **Lokální provoz:** běžné pracovní postupy nevyžadují cloud ani vzdálený server.
+- **Oprávněná akvizice:** data se získávají pouze zákonnými a zdokumentovanými metodami.
+- **Zero-root forenzika:** běžná analýza nevyžaduje root, jailbreak ani odemykání bootloaderu.
+- **Integrita důkazů:** originální důkazní obsah je oddělen od pracovních kopií a analytických interpretací.
+- **Provenience:** analytické vztahy a závěry musí mít dohledatelný původ.
+- **Bezpečnostní hranice:** aktivní výzkum zranitelností je oddělen od akvizice a povolen pouze v autorizované laboratoři.
+- **Nejistota se přiznává:** nedostupná data ani absence indikátoru nejsou důkazem, že ke kompromitaci nedošlo.
+
+## Dokumentace
+
+Česká a anglická dokumentace jsou obsahově i technicky rovnocenné. Kompletní katalog kapitol je dostupný níže.
+
+
+| Oblast | Čeština | English |
+|---|---|---|
+| Rozsah produktu | [Rozsah produktu](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/product-scope.md) | [Product scope](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/en/product-scope.md) |
+| Architektura | [Architektura](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/architecture.md) | [Architecture](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/en/architecture.md) |
+| Bezpečnostní model | [Bezpečnost](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/security.md) | [Security](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/en/security.md) |
+| Datový model | [Datový model](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/data-model.md) | [Data model](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/en/data-model.md) |
+| Testování a validace | [Testování](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/testing-validation.md) | [Testing & validation](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/en/testing-validation.md) |
+| Lokální provoz a nasazení | [Nasazení](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/deployment.md) | [Deployment](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/en/deployment.md) |
+| Intelligence Engine | [Intelligence Engine](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/intelligence-engine.md) | [Intelligence Engine](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/en/intelligence-engine.md) |
+| Correlation Engine | [Korelační engine](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/correlation-engine.md) | [Correlation Engine](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/en/correlation-engine.md) |
+| Akviziční engine | [Akvizice](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/acquisition-engine.md) | [Acquisition engine](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/en/acquisition-engine.md) |
+| Správa důkazů | [Správa důkazů](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/evidence-management.md) | [Evidence management](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/en/evidence-management.md) |
+| Systémové komponenty | [Systémové komponenty](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/system-components.md) | [System components](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/en/system-components.md) |
+| Aplikační služby a interní kontrakty | [Aplikační služby](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/application-services.md) | [Application services](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/en/application-services.md) |
+| Autorizace a izolace modulů | [Autorizace a izolace](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/authorization-and-isolation.md) | [Authorization & isolation](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/en/authorization-and-isolation.md) |
+| Integrita důkazů a kryptografie | [Integrita důkazů](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/evidence-integrity.md) | [Evidence integrity](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/en/evidence-integrity.md) |
+| Zálohování a obnova | [Zálohování](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/backup-recovery.md) | [Backup & recovery](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/en/backup-recovery.md) |
+| Mobilní adaptéry | [Platformní adaptéry](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/platform-adapters.md) | [Platform adapters](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/en/platform-adapters.md) |
+| Build a distribuce | [Release engineering](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/release-engineering.md) | [Release engineering](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/en/release-engineering.md) |
+| Implementační plán | [Roadmapa](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/implementation-roadmap.md) | [Implementation roadmap](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/en/implementation-roadmap.md) |
+| Architektonická rozhodnutí | [ADR index](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/decisions/) | [ADR index](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/en/decisions/) |
+| Otevřená technická rozhodnutí | [Registr rozhodnutí](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/decision-backlog.md) | [Open decision register](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/en/decision-backlog.md) |
+
+### Architektonická rozhodnutí
+
+| ADR | Téma | Stav |
+|---|---|---|
+| [ADR-001](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/decisions/ADR-001-platform-strategy.md) | Cílové platformy | <img alt="Status: Approved" src="https://img.shields.io/badge/Status-Approved-2ea44f?style=flat-square"> |
+| [ADR-002](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/decisions/ADR-002-deployment-model.md) | Plně lokální provoz | <img alt="Status: Approved" src="https://img.shields.io/badge/Status-Approved-2ea44f?style=flat-square"> |
+| [ADR-003](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/decisions/ADR-003-technology-foundation.md) | Technologický základ | <img alt="Status: Approved" src="https://img.shields.io/badge/Status-Approved-2ea44f?style=flat-square"> |
+| [ADR-004](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/decisions/ADR-004-evidence-storage.md) | Ukládání důkazů v SQLite BLOB | <img alt="Status: Approved" src="https://img.shields.io/badge/Status-Approved-2ea44f?style=flat-square"> |
+| [ADR-005](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/decisions/ADR-005-data-model.md) | Datový model a graf vztahů | <img alt="Status: Proposed" src="https://img.shields.io/badge/Status-Proposed-8957e5?style=flat-square"> |
+
+## Schválený technologický základ
+
+| Vrstva | Technologie |
+|---|---|
+| Aplikační a analytické jádro | Python 3.13+ |
+| Windows GUI | PySide6 / Qt |
+| CLI | Typer + Rich |
+| Lokální databáze a důkazní BLOB | SQLite |
+| Validace dat | Pydantic |
+| Kryptografické operace | Cryptography |
+| Android adaptér | Kotlin |
+| iOS adaptér | Swift |
+
+Podrobnosti a hranice jednotlivých technologií jsou uvedeny v [ADR-003](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/decisions/ADR-003-technology-foundation.md).
+
+## Zásady projektu
+
+- **Lokální provoz:** běžné pracovní postupy nevyžadují cloud ani vzdálený server.
+- **Oprávněná akvizice:** data se získávají pouze zákonnými a zdokumentovanými metodami.
+- **Zero-root forenzika:** běžná analýza nevyžaduje root, jailbreak ani odemykání bootloaderu.
+- **Integrita důkazů:** originální důkazní obsah je oddělen od pracovních kopií a analytických interpretací.
+- **Provenience:** analytické vztahy a závěry musí mít dohledatelný původ.
+- **Bezpečnostní hranice:** aktivní výzkum zranitelností je oddělen od akvizice a povolen pouze v autorizované laboratoři.
+- **Nejistota se přiznává:** nedostupná data ani absence indikátoru nejsou důkazem, že ke kompromitaci nedošlo.
+
+## Pravidla dokumentace
+
+- Česká a anglická verze jsou obsahově i technicky rovnocenné.
 - Technická rozhodnutí se nejprve projednávají a evidují v ADR.
-- Návrhy nejsou automaticky schválenou implementační specifikací.
-- Každý analytický závěr musí být dohledatelný ke zdroji a metodě.
-- Akvizice dat musí být oprávněná a respektovat bezpečnostní model zařízení.
-- Aktivní výzkum zranitelností je oddělený a omezený na autorizované laboratorní prostředí.
+- Stav `PROPOSED` není schválením; implementační specifikace vzniká až po příslušném rozhodnutí.
+- Změna jedné jazykové verze vyžaduje kontrolu odpovídající verze druhé.
+- Badge a stavové údaje vyjadřují skutečný stav repozitáře; nepoužívají se neověřená tvrzení.
+
+## Aktuální fáze
+
+**Dokumentace a architektura.** Implementace není předmětem této fáze. ADR-005 zůstává otevřené a jeho další části se schvalují postupně.
+
+---
+
+<div align="center">
+
+**AGRAT – BAT MAHLAT** · H5N1 Research Identity
+
+</div>
