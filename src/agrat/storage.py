@@ -79,9 +79,7 @@ class CaseDatabase:
     def rows(self) -> Iterator[sqlite3.Row]:
         self.initialize()
         with self.session() as connection:
-            yield from connection.execute(
-                "SELECT * FROM cases ORDER BY created_at DESC, case_uuid"
-            )
+            yield from connection.execute("SELECT * FROM cases ORDER BY created_at DESC, case_uuid")
 
     def get(self, case_uuid: str) -> sqlite3.Row | None:
         self.initialize()
