@@ -18,6 +18,8 @@ jobs:
   checks:
     name: Python 3.13 · lint, types, tests
     runs-on: ubuntu-latest
+    env:
+      QT_QPA_PLATFORM: offscreen
     steps:
       - name: Check out source
         uses: actions/checkout@v4

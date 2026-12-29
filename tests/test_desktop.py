@@ -1,0 +1,28 @@
+from PySide6.QtWidgets import QApplication
+
+from agrat.application import RuntimeStatus
+from agrat.desktop import MainWindow
+
+
+def test_window_uses_runtime_status_and_branding(qt_app: QApplication) -> None:
+    status = RuntimeStatus(version="test-version")
+    window = MainWindow(status)
+
+    assert window.windowTitle() == "AGRAT – BAT MAHLAT"
+    assert window.runtime_status.version == "test-version"
+    assert window.minimumWidth() >= 800
+    window.close()
+
+
+def test_copy_status_action_writes_real_diagnostics(qt_app: QApplication) -> None:
+    status = RuntimeStatus(
+        version="test-version",
+        case_storage_available=True,
+    )
+    window = MainWindow(status)
+    window._copy_status()
+
+    copied = qt_app.clipboard().text()
+    assert "test-version" in copied
+    assert "Case storage: DOSTUPNÉ" in copied
+    window.close()
