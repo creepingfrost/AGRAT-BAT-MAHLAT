@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agrat-bat-mahlat"
-version = "0.1.0.dev0"
-description = "Local digital-forensics and defensive research foundation."
+version = "0.2.0b1"
+description = "Local-first digital-forensics test beta."
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
