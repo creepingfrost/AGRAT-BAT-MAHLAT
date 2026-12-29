@@ -380,7 +380,15 @@ class MainWindow(QMainWindow):
             )
             return
         try:
-            record = get_case_service().create(**values)
+            record = get_case_service().create(
+                title=values["title"],
+                purpose=values["purpose"],
+                authorization_basis=values["authorization_basis"],
+                authorization_reference=values["authorization_reference"],
+                authorization_scope=values["authorization_scope"],
+                authorized_by=values["authorized_by"],
+                responsible_analyst=values["responsible_analyst"],
+            )
         except (ValueError, RuntimeError) as error:
             QMessageBox.warning(self, "Případ nelze vytvořit", str(error))
             return
