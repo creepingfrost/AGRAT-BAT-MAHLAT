@@ -6,7 +6,7 @@
 
 <p><em>Modulární, lokálně provozovaná platforma pro získávání, uchovávání, analýzu a korelaci digitálních stop.</em></p>
 
-<img src="https://raw.githubusercontent.com/creepingfrost/AGRAT-BAT-MAHLAT/docs/foundation-draft/docs/assets/h5n1-research-mark.svg" alt="H5N1 Research" width="184">
+<img src="assets/branding/agrat-logo.svg" alt="AGRAT – BAT MAHLAT" width="220">
 
 <p>
 <img alt="Project: Foundation build" src="https://img.shields.io/badge/Project-Foundation_build-172554?style=flat-square">
@@ -279,6 +279,6 @@ Podrobnosti a hranice jednotlivých technologií jsou uvedeny v [ADR-003](https:
 
 <div align="center">
 
-**AGRAT – BAT MAHLAT** · H5N1 Research Identity
+**AGRAT – BAT MAHLAT** · Civilian Mobile Intelligence & Digital Forensics
 
 </div>

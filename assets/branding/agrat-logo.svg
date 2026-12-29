@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960" role="img" aria-labelledby="title desc">
+  <title id="title">AGRAT – BAT MAHLAT</title>
+  <desc id="desc">A metallic geometric A monogram with a red orbital line and a digital globe, on a dark background.</desc>
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f7fb"/><stop offset=".48" stop-color="#8f9aa8"/><stop offset="1" stop-color="#e7edf4"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8f1018"/><stop offset=".52" stop-color="#ff2634"/><stop offset="1" stop-color="#a90d18"/>
+    </linearGradient>
+    <radialGradient id="bg"><stop offset="0" stop-color="#101c2a"/><stop offset="1" stop-color="#05080d"/></radialGradient>
+    <clipPath id="disc"><circle cx="480" cy="405" r="280"/></clipPath>
+  </defs>
+  <rect x="18" y="18" width="924" height="924" rx="112" fill="url(#bg)" stroke="#687381" stroke-width="8"/>
+  <rect x="38" y="38" width="884" height="884" rx="94" fill="none" stroke="#a90d18" stroke-width="3" opacity=".9"/>
+  <g clip-path="url(#disc)" fill="none" stroke="#55a9d8" opacity=".34">
+    <circle cx="480" cy="405" r="280" stroke-width="2"/>
+    <ellipse cx="480" cy="405" rx="130" ry="280" stroke-width="2"/>
+    <ellipse cx="480" cy="405" rx="225" ry="280" stroke-width="1.5"/>
+    <path d="M200 405h560M225 310h510M225 500h510M280 220h400M280 590h400" stroke-width="1.5"/>
+    <path d="M250 245l460 320M250 565l460-320" stroke-width="1" opacity=".45"/>
+  </g>
+  <circle cx="480" cy="405" r="280" fill="none" stroke="#4d94c1" stroke-width="3" opacity=".55"/>
+  <path d="M480 180L240 650h115l125-245 125 245h115L480 180Z" fill="#080d14" stroke="url(#metal)" stroke-width="24" stroke-linejoin="miter"/>
+  <path d="M416 515h128" stroke="url(#metal)" stroke-width="23" stroke-linecap="square"/>
+  <path d="M185 570C300 720 630 690 770 400C810 320 760 280 690 285" fill="none" stroke="url(#metal)" stroke-width="24" stroke-linecap="round"/>
+  <path d="M180 570C340 650 620 560 785 400" fill="none" stroke="url(#red)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M770 400l-28-4 18-21 10 25Z" fill="#ff2634"/>
+  <g stroke="#dfe7ef" stroke-width="8" fill="#05080d">
+    <path d="M590 500v-65l35-35v-45M650 555v-58l-35-32v-35" fill="none"/>
+    <circle cx="625" cy="355" r="10"/><circle cx="590" cy="500" r="10"/><circle cx="650" cy="555" r="10"/>
+  </g>
+  <path d="M330 745h300" stroke="#a90d18" stroke-width="3"/>
+  <text x="480" y="815" fill="url(#metal)" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="800" letter-spacing="9" text-anchor="middle">AGRAT</text>
+  <text x="480" y="866" fill="#ff3945" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700" letter-spacing="14" text-anchor="middle">BAT MAHLAT</text>
+</svg>
