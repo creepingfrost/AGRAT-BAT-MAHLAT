@@ -31,7 +31,6 @@ from agrat.application import (
     get_case_service,
     get_runtime_status,
 )
-from agrat.domain import CaseStatus
 from agrat.product_catalog import MODULE_BY_KEY
 
 _STYLESHEET = """
