@@ -33,7 +33,7 @@ def valid_case(**overrides) -> CaseRecord:
         "status": CaseStatus.DRAFT,
         "authorization": valid_authorization(),
         "responsible_analyst": "Forensics analyst",
-        "created_at": datetime(2026, 12, 29, 12, 5, tzinfo=timezone.utc),
+        "created_at": datetime(2026, 12, 29, 12, 5, tzinfo=UTC),
     }
     values.update(overrides)
     return CaseRecord(**values)
