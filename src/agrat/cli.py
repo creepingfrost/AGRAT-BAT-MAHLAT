@@ -32,14 +32,23 @@ def status() -> None:
     table.add_column()
     table.add_row("Version", runtime.version)
     table.add_row("Phase", runtime.phase)
-    table.add_row("Application core", "available")
-    table.add_row("Local case storage", "available")
-    table.add_row("Evidence acquisition", "NOT IMPLEMENTED")
+    table.add_row(
+        "Application core",
+        "available" if runtime.implementation_ready else "not implemented",
+    )
+    table.add_row(
+        "Local case storage",
+        "available" if runtime.case_storage_available else "not implemented",
+    )
+    table.add_row(
+        "Evidence acquisition",
+        "available" if runtime.evidence_acquisition_available else "not implemented",
+    )
     console.print(
         Panel(
             table,
             title=f"[bold cyan]{runtime.application}[/bold cyan]",
-            subtitle="TEST BETA · synthetic/test data only · no device access",
+            subtitle="TEST BETA · no device access · synthetic data only",
             border_style="blue",
         )
     )
