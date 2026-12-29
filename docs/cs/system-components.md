@@ -1,6 +1,6 @@
 # AGRAT – Systémové komponenty
 
-**Verze:** 0.2  
+**Verze:** 0.3  
 **Stav:** DRAFT – logický návrh s technologickým základem schváleným v ADR-003  
 **Navazuje na:** Product Scope 0.2, ADR-001, ADR-002, ADR-003, ADR-004
 
@@ -91,6 +91,14 @@ Propojuje nálezy z více zdrojů. Každá korelace musí uchovávat odkazy na v
 
 Korelace sama o sobě není důkazem totožnosti osoby, vlastnictví zařízení ani fyzické přítomnosti na místě.
 
+### 4.7a Grafová vrstva vztahů
+
+### Grafová vrstva vztahů
+
+Intelligence Correlation Engine bude podporovat grafovou reprezentaci vztahů nad autoritativními záznamy v SQLite. Uzly odkazují na entity, události, důkazy a analytické nálezy pomocí jejich stabilních UUID. Typované hrany uchovávají význam vztahu, provenienci, časovou platnost, metodu odvození a stav ověření. Grafová vrstva nepředstavuje samostatnou databázi a neduplikuje binární důkazní obsah.
+
+GUI nabídne interaktivní průzkumník vztahů inspirovaný Obsidianem: rozbalování sousedních uzlů, filtrování, navigaci mezi grafem, časovou osou a detailem důkazu. Graf je analytickou projekcí; samotná vizuální blízkost uzlů není důkazem příčinnosti ani identity. Přesné schéma uzlů a hran i technologie vykreslení zůstávají otevřené.
+
 ### 4.8 Timeline Engine
 
 Normalizuje události do společné časové osy. Zachovává původní časovou hodnotu, původní časové pásmo, normalizovanou hodnotu, přesnost, zdroj a případnou časovou nejistotu.
@@ -158,4 +166,4 @@ Originální důkazní obsah a pracovní kopie musí zůstat logicky a oprávně
 
 ## 9. Stav
 
-DRAFT 0.3. Logický návrh respektuje schválený technologický základ ADR-003 a rozhodnutí o ukládání důkazů v ADR-004. Neuzavřené implementační detaily zůstávají předmětem samostatných rozhodnutí.
+DRAFT 0.4. Logický návrh respektuje schválený technologický základ ADR-003 a rozhodnutí o ukládání důkazů v ADR-004. Neuzavřené implementační detaily zůstávají předmětem samostatných rozhodnutí.
