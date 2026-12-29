@@ -9,7 +9,7 @@
 <img src="https://raw.githubusercontent.com/creepingfrost/AGRAT-BAT-MAHLAT/docs/foundation-draft/docs/assets/h5n1-research-mark.svg" alt="H5N1 Research" width="184">
 
 <p>
-<img alt="Project: Architecture phase" src="https://img.shields.io/badge/Project-Architecture_phase-172554?style=flat-square">
+<img alt="Project: Foundation build" src="https://img.shields.io/badge/Project-Foundation_build-172554?style=flat-square">
 <img alt="Documentation: Bilingual CS + EN" src="https://img.shields.io/badge/Documentation-Bilingual_CS_%2B_EN-2563eb?style=flat-square">
 <img alt="Core: Python 3.13+" src="https://img.shields.io/badge/Core-Python_3.13%2B-3776ab?style=flat-square">
 <img alt="Desktop: Windows" src="https://img.shields.io/badge/Desktop-Windows-0078d4?style=flat-square">
@@ -26,7 +26,73 @@
 ---
 
 > [!IMPORTANT]
-> **Current status:** AGRAT is in its documentation and architecture-design phase. The approved technology foundation and ADRs describe the design, not a completed application. Implementation, tests, and security certifications are claimed only when supported by verifiable results.
+> **Current status:** AGRAT is in the FOUNDATION phase. The current implementation includes an installable Python package and a basic CLI. The graphical interface, case management, evidence acquisition, and mobile analysis have not been implemented yet.
+
+## Run from GitHub (Windows PowerShell)
+
+### Requirements
+
+- Windows 10/11
+- Git
+- Python 3.13 or newer
+- Python Launcher for Windows (`py`)
+
+### Install and run
+
+Run the following commands in PowerShell:
+
+```powershell
+git clone https://github.com/creepingfrost/AGRAT-BAT-MAHLAT.git
+Set-Location AGRAT-BAT-MAHLAT
+
+py -3.13 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+
+agrat --help
+agrat status
+agrat version
+```
+
+If PowerShell blocks virtual-environment activation, allow it only for the current session:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+```
+
+### Run without activating the virtual environment
+
+After installation, the CLI can be invoked directly:
+
+```powershell
+.\.venv\Scripts\agrat.exe status
+.\.venv\Scripts\python.exe -m agrat status
+```
+
+### Development installation and tests
+
+The optional `dev` dependency group also installs Ruff, mypy, and pytest. Run the tests with:
+
+```powershell
+pytest
+```
+
+For a regular installation without development tools, use this command instead:
+
+```powershell
+python -m pip install -e .
+```
+
+### Available commands
+
+- `agrat --help` – list available commands.
+- `agrat status` – show implementation status and available capabilities.
+- `agrat version` – show the package version.
+
+**Important:** the current CLI is an early development build. It does not analyze devices, create cases, or acquire evidence. These capabilities will be added in later stages.
 
 ## About the project
 
@@ -207,7 +273,7 @@ See [ADR-003](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/founda
 
 ## Current phase
 
-**Documentation and architecture.** Implementation is outside the scope of this phase. ADR-005 remains open, with its remaining topics subject to staged review and approval.
+**Foundation.** The initial Python package and CLI are implemented. The broader capabilities described in the product vision and ADRs will be delivered incrementally. ADR-005 remains open, with its remaining topics subject to staged review and approval.
 
 ---
 
