@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import sqlite3
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Iterator
 
@@ -35,8 +36,17 @@ class CaseDatabase:
         connection.execute("PRAGMA busy_timeout = 10000")
         return connection
 
+    @contextmanager
+    def session(self) -> Iterator[sqlite3.Connection]:
+        connection = self.connect()
+        try:
+            with connection:
+                yield connection
+        finally:
+            connection.close()
+
     def initialize(self) -> None:
-        with self.connect() as connection:
+        with self.session() as connection:
             connection.execute("PRAGMA journal_mode = WAL")
             version = connection.execute("PRAGMA user_version").fetchone()[0]
             if version > SCHEMA_VERSION:
@@ -68,7 +78,7 @@ class CaseDatabase:
 
     def rows(self) -> Iterator[sqlite3.Row]:
         self.initialize()
-        with self.connect() as connection:
+        with self.session() as connection:
             yield from connection.execute(
                 "SELECT * FROM cases ORDER BY created_at DESC, case_uuid"
             )
