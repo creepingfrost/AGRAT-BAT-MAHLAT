@@ -6,12 +6,12 @@ from agrat.application import RuntimeStatus
 runner = CliRunner()
 
 
-def test_status_command_reports_foundation_limits() -> None:
+def test_status_command_reports_beta_limits() -> None:
     result = runner.invoke(cli.app, ["status"])
 
     assert result.exit_code == 0
-    assert "FOUNDATION" in result.output
-    assert result.output.count("not implemented") == 3
+    assert "BETA" in result.output
+    assert result.output.count("not implemented") == 1
     assert "no device access" in result.output
 
 
