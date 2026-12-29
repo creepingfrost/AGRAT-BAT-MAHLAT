@@ -158,9 +158,7 @@ class MainWindow(QMainWindow):
         outer.addLayout(actions)
 
         outer.addStretch(1)
-        footer = QLabel(
-            "AGRAT – BAT MAHLAT  ·  Lokální provoz  ·  Bez automatického odesílání dat"
-        )
+        footer = QLabel("AGRAT – BAT MAHLAT  ·  Lokální provoz  ·  Bez automatického odesílání dat")
         footer.setObjectName("footer")
         footer.setAlignment(Qt.AlignmentFlag.AlignCenter)
         outer.addWidget(footer)
