@@ -1,6 +1,6 @@
 # ADR-004 – Database Layer and Evidence File Storage
 
-**Status:** PROPOSED  
+**Status:** APPROVED  
 **Proposal date:** 2026-12-29  
 **Scope:** relationship between the SQLite database and storage for original evidence files and working copies
 
@@ -64,13 +64,28 @@ AGRAT must preserve the separation between original evidence and working copies,
 - handling large binary files may degrade database operational characteristics;
 - direct access to original files outside the database is less natural.
 
-## Preliminary Recommendation
+## Approved Decision
 
-The recommended option for discussion is **B – SQLite + case-scoped content-addressed evidence store**.
+**Option C – storing evidence files as BLOBs directly in SQLite – is approved.**
 
-This option best matches the requirements for separating original evidence from working copies, integrity verification, and handling large files. Limiting deduplication to a single case also reduces the risk of unintentionally revealing relationships between different cases.
+SQLite will be the single primary case data container for both structured metadata and binary evidence file contents. Evidence records, provenance, metadata, audit events, and binary content will be managed within AGRAT's database model. The specific tables, relationships, and schema remain subject to a separate design.
 
-Implementation would need to safely coordinate the object write and the database record. The design must account for a temporary file, content verification, atomic completion of the file write, consistency checks, and recovery after an application crash. The filesystem and SQLite do not share a single transaction.
+Original evidence content must be logically and access-control separated from working copies. Once ingested, an original must not be modified by ordinary analytical operations; analysis operates on a separately recorded working copy. Each copy must retain its relationship to the source evidence and its creation history.
+
+**Rationale**
+- metadata and binary content can be committed through SQLite's transaction mechanism;
+- a single database container simplifies case transfer, management, and coordinated backups;
+- there is no separate synchronization problem between database references and an external file store;
+- centralized access control for evidence is simpler than combining a database with freely accessible files.
+
+**Accepted trade-offs and operational implications**
+- the database may become very large, and its growth must be monitored;
+- backup, recovery, export, and maintenance must account for the volume of BLOB data;
+- large objects must use streamed or incremental reads and writes to avoid loading entire files into memory unnecessarily;
+- transactional writes must atomically coordinate metadata and binary content; a failed acquisition must not leave evidence appearing complete;
+- the operational design must evaluate the effects of the selected SQLite mode, especially WAL, checkpointing, filesystem limits, and concurrent reads/writes.
+
+This decision does not define the specific SQLite schema or BLOB implementation API. Those details will be designed and validated separately.
 
 ## Questions Outside the Scope of This ADR
 
@@ -86,4 +101,4 @@ These areas will be addressed separately.
 
 ## Status
 
-This proposal is awaiting the user's decision. None of options A, B, or C has been approved yet.
+**APPROVED** – option C was explicitly selected by the user on 2026-12-29. Options A and B were not selected.
