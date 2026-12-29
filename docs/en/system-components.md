@@ -1,51 +1,71 @@
 # AGRAT – System Components
 
-**Version:** 0.1  
-**Status:** DRAFT – logical design, not an implementation specification  
-**Based on:** Product Scope 0.1, ADR-001
+**Version:** 0.2  
+**Status:** DRAFT – logical design with the technology foundation approved in ADR-003  
+**Based on:** Product Scope 0.1, ADR-001, ADR-002, ADR-003
 
 ## 1. Purpose
 
-This document describes AGRAT's logical components, responsibilities, boundaries, and relationships. Specific technologies, frameworks, databases, and protocols remain open decisions.
+This document describes AGRAT's logical components, responsibilities, boundaries, and relationships. The approved technology foundation is defined in ADR-003. Specific internal APIs, database schema, protocols, and implementation details remain subject to subsequent decisions.
 
 ## 2. Target Environments
 
 ### 2.1 Windows Desktop Application
 
-AGRAT will be a Windows desktop application with two interfaces:
+AGRAT will be a fully local Windows desktop application with two interfaces:
 
-- **GUI:** case management, workflow configuration, findings visualization, timelines, evidence management, and reports.
-- **CLI:** automation, batch operations, scripting, exports, and reproducible tasks.
+- **GUI:** PySide6 / Qt – case management, workflow configuration, findings visualization, timelines, evidence management, and reports.
+- **CLI:** Typer + Rich – automation, batch operations, scripting, exports, and reproducible tasks.
 
-Both interfaces must use the same application services and analytical core. Neither the GUI nor the CLI may contain a separate copy of analytical logic.
+Both interfaces will use shared application services and an analytical core implemented primarily in Python. Neither the GUI nor the CLI may contain a separate copy of analytical logic.
 
 ### 2.2 Mobile Adapters
 
-Android and iOS will be served by separate platform adapters. An adapter may expose only capabilities that are available and authorized on the specific device and OS version.
+Android and iOS will be served by separate platform adapters:
 
-The system must not assume identical capabilities across all devices.
+- **Android:** Kotlin.
+- **iOS:** Swift.
 
-## 3. Logical Components
+Native languages will be used only where required APIs, permissions, or system capabilities are not available from Python. An adapter may expose only capabilities that are available and authorized on the specific device and OS version.
 
-### 3.1 Presentation Layer
+The system must not assume identical capabilities across all devices. Mobile adapters must not take over general analytical logic that belongs in the shared core.
+
+## 3. Approved Technology Foundation
+
+As defined by ADR-003:
+
+- **Python 3.13+:** primary language of the application and analytical core.
+- **PySide6 / Qt:** Windows GUI.
+- **Typer + Rich:** CLI.
+- **SQLite:** local database for cases, metadata, events, and correlation relationships.
+- **Pydantic:** validation of data structures, configurations, and exchange formats.
+- **Cryptography:** cryptographic operations required for integrity and data protection.
+- **Kotlin:** purpose-specific native adapter for Android.
+- **Swift:** purpose-specific native adapter for iOS.
+
+C, C#, .NET, TypeScript, Mojo, and Nim are not part of the approved technology foundation. Library and version selection is subject to review of provenance, maintenance, licensing, vulnerabilities, and compatibility.
+
+## 4. Logical Components
+
+### 4.1 Presentation Layer
 
 Provides the GUI and CLI entry points. It displays task status, cases, and analytical outputs. It does not perform direct acquisition or independent analysis.
 
-### 3.2 Application Core
+### 4.2 Application Core
 
 Coordinates cases, tasks, and communication between modules. It provides input and output validation, configuration management, task lifecycle management, and consistent error states.
 
-### 3.3 Policy Enforcement Core
+### 4.3 Policy Enforcement Core
 
 Enforces permissions, permitted operation scope, approved acquisition methods, and separation between investigative operations and laboratory research. Security rules must be enforced in the core, not only in the GUI.
 
-### 3.4 Device Intelligence Engine
+### 4.4 Device Intelligence Engine
 
 Builds a technical device profile from available information, such as manufacturer, model, OS, security update version, security properties, available interfaces, and acquisition capabilities.
 
 Each data point must include its source, acquisition method, observation time, and availability state.
 
-### 3.5 Mobile Acquisition Engine
+### 4.5 Mobile Acquisition Engine
 
 Coordinates authorized data acquisition through Android and iOS adapters. It must record the method, permissions, time, outcome, limitations, and errors.
 
@@ -53,7 +73,7 @@ Acquisition outcomes must distinguish at least complete, partial, failed, and un
 
 Standard workflows do not assume rooting, jailbreaking, bootloader unlocking, or modification of protected system components.
 
-### 3.6 Intelligence Engines
+### 4.6 Intelligence Engines
 
 Specialized modules for:
 - Bluetooth Intelligence;
@@ -65,29 +85,37 @@ Specialized modules for:
 
 Each module must define data inputs, outputs, supported formats, required capabilities, limitations, analytical rule version, and result reproducibility method.
 
-### 3.7 Intelligence Correlation Engine
+### 4.7 Intelligence Correlation Engine
 
 Links findings from multiple sources. Every correlation must preserve references to input artifacts, the linking rule or method, confidence level, and relevant alternative explanations.
 
 Correlation alone is not proof of a person's identity, device ownership, or physical presence at a location.
 
-### 3.8 Timeline Engine
+### 4.8 Timeline Engine
 
 Normalizes events into a common timeline. It preserves the original timestamp, original time zone, normalized value, precision, source, and any temporal uncertainty.
 
-### 3.9 Evidence Management
+### 4.9 Evidence Management
 
 Manages original data, working copies, cryptographic hashes, manifests, access history, and chain of custody. Analytical modules operate on controlled working copies, not on an uncontrolled mutable original.
 
-### 3.10 Reporting Engine
+### 4.10 Reporting Engine
 
 Produces reports that separate facts, analytical interpretations, and conclusions. Reports identify sources, methods, timestamps, confidence, limitations, and unavailable data.
 
-### 3.11 Research Laboratory
+### 4.11 Research Laboratory
 
 A separate environment for authorized vulnerability research. It must have its own authorization, target-scope restrictions, execution isolation, and audit trail. It must not provide a path for running exploits against devices under investigation.
 
-## 4. Logical Workflow
+## 5. Data Layer
+
+SQLite is the approved local database for structured operational and analytical data. Pydantic validates data structures at module boundaries and during import/export.
+
+This decision does not, by itself, specify the database schema, migrations, indexing, data directory locations, or storage method for large evidence files. These matters will be addressed separately.
+
+Original evidence files and working analytical data must remain logically separated. Cryptographic operations use the Cryptography library, but the specific algorithm policy and key management require a separate decision.
+
+## 6. Logical Workflow
 
 1. The user creates a case.
 2. The Application Core and Policy Enforcement validate authorization and scope.
@@ -100,7 +128,7 @@ A separate environment for authorized vulnerability research. It must have its o
 9. The Reporting Engine prepares the output.
 10. Audit and evidence records remain part of the case.
 
-## 5. Fundamental Boundaries
+## 7. Fundamental Boundaries
 
 - The GUI and CLI access functionality through a shared application interface.
 - Acquisition and analytical operations are subject to Policy Enforcement.
@@ -108,20 +136,18 @@ A separate environment for authorized vulnerability research. It must have its o
 - Every module output must be traceable and versioned.
 - An unknown or unavailable state must not automatically be treated as secure.
 - Laboratory research is separated from investigative cases.
+- Mobile adapters expose only approved native capabilities and do not take over general analytical logic.
 
-## 6. Open Technical Decisions
+## 8. Open Technical Decisions
 
-- Specific local storage, database, and data management design.
-- Programming language and technology stack.
-- Database, indexing, and evidence storage.
-- Communication interfaces and internal API model.
+- Database schema, migrations, indexing, and retention.
+- Internal APIs and communication model between the application core and mobile adapters.
 - Analytical module isolation and execution.
-- Backup, encryption, and key management.
+- Encryption, key management, backup, and recovery.
 - Application distribution, updates, and signing.
-- Specific Android and iOS acquisition adapters.
+- Specific Android and iOS acquisition adapters and their capabilities.
+- Runtime and dependency pinning, build, and release process.
 
-Each decision will be discussed separately and recorded in an ADR.
+## 9. Status
 
-## 7. Status
-
-DRAFT 0.1. This document describes a logical design and does not authorize specific implementation choices.
+DRAFT 0.2. The logical design is aligned with the technology foundation approved in ADR-003. Remaining implementation details are subject to separate decisions.
