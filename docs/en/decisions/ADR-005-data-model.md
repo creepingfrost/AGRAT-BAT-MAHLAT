@@ -109,35 +109,35 @@ This approach is intended for core domain and analytical records that require st
 
 The user selected this option on 2026-12-29. This establishes the selected identification direction; it does not approve the complete database schema or ADR-005 as a whole.
 
-## Grafový model vztahů – uživatelem zvolený směr
+## Graph Relationship Model – User-Selected Direction
 
-Pro mapování vztahů mezi entitami, událostmi, důkazy a analytickými nálezy byla zvolena **varianta 3 – grafový model nad SQLite**.
+The user selected **option 3 – a graph model on top of SQLite** for mapping relationships among entities, events, evidence, and analytical findings.
 
-Graf bude první třídou logickou vrstvou AGRAT, ale nebude vyžadovat samostatnou grafovou databázi. SQLite zůstává jediným primárním datovým kontejnerem podle ADR-002 a ADR-004. Relační entity a události zůstávají autoritativními záznamy; grafová vrstva nad nimi reprezentuje a zpřístupňuje vztahy.
+The graph will be a first-class logical layer in AGRAT, but it will not require a separate graph database. SQLite remains the single primary data container under ADR-002 and ADR-004. Relational entities and events remain the authoritative records; the graph layer represents and exposes relationships across them.
 
-### Logický princip
+### Logical Principle
 
-- **Uzly (nodes):** odkazují na existující entity a záznamy, například osoby, zařízení, účty, lokality, události, důkazy, zdroje, akvizice a analytické nálezy.
-- **Hrany (edges):** vyjadřují typovaný vztah mezi dvěma uzly, například „pozorováno společně“, „odvozeno z“, „časově souvisí“, „používá zařízení“ nebo „je podloženo důkazem“.
-- **Vlastnosti vztahu:** mohou nést časovou platnost, směr, zdroj, metodu odvození, míru jistoty, stav ověření a odkaz na důkazní podklad.
-- **Provenience:** každá analyticky vytvořená hrana musí být dohledatelná k podkladovým artefaktům, pravidlu nebo analytickému běhu, který ji vytvořil.
-- **Identita:** uzly odkazují na stabilní UUID příslušných záznamů; interní číselná ID zůstávají lokální implementační identifikátory.
+- **Nodes:** reference existing entities and records, such as persons, devices, accounts, locations, events, evidence, sources, acquisitions, and analytical findings.
+- **Edges:** express typed relationships between two nodes, such as "observed together", "derived from", "temporally related", "uses device", or "supported by evidence".
+- **Relationship properties:** may carry temporal validity, direction, source, derivation method, confidence, verification state, and a reference to supporting evidence.
+- **Provenance:** every analytically created edge must be traceable to its supporting artifacts, rule, or analysis run.
+- **Identity:** nodes reference stable UUIDs of their underlying records; internal integer IDs remain local implementation identifiers.
 
-Konkrétní fyzické tabulky a normalizace uzlů a hran zatím nejsou schváleny. Grafová vrstva nesmí vytvářet druhou, nekontrolovanou kopii důkazních dat ani nahrazovat relační integritu klíčových entit.
+The specific physical tables and normalization of nodes and edges have not yet been approved. The graph layer must not create an uncontrolled second copy of evidence data or replace relational integrity for core entities.
 
-### Analytická a vizualizační vrstva
+### Analytical and Visualization Layer
 
-GUI má nabídnout interaktivní průzkumník vztahů inspirovaný způsobem mapování v aplikaci Obsidian:
+The GUI is intended to provide an interactive relationship explorer inspired by the mapping approach used by Obsidian:
 
-- uzly a hrany budou vizuálně odlišeny podle typu;
-- uživatel bude moci vybrat uzel a rozbalit jeho přímé nebo vícestupňové sousedy;
-- graf bude možné filtrovat podle typu vztahu, zdroje, času, případu a stavu ověření;
-- výběr uzlu zobrazí jeho původ, související důkazy a analytické vysvětlení;
-- uživatel bude moci přecházet mezi grafem, časovou osou a detailem důkazu.
+- nodes and edges will be visually distinguished by type;
+- users will be able to select a node and expand its direct or multi-hop neighbors;
+- the graph will support filtering by relationship type, source, time, case, and verification state;
+- selecting a node will reveal its provenance, related evidence, and analytical explanation;
+- users will be able to move between the graph, timeline, and evidence detail.
 
-Graf je analytickou projekcí nad evidovanými daty, nikoli samostatným důkazem. Vizuální blízkost uzlů nesmí být interpretována jako důkaz příčinnosti, totožnosti, vlastnictví nebo fyzické přítomnosti. Hypotézy a nepotvrzené vztahy musí být odlišitelné od potvrzených faktických vazeb.
+The graph is an analytical projection over recorded data, not independent evidence. Visual proximity between nodes must not be interpreted as proof of causation, identity, ownership, or physical presence. Hypotheses and unconfirmed relationships must be distinguishable from verified factual links.
 
-Tuto variantu uživatel zvolil dne 2026-12-29. Jde o zvolený architektonický směr; konkrétní databázové schéma, algoritmy průchodu grafem a technologie vizualizace zůstávají otevřené.
+The user selected this option on 2026-12-29. This establishes the architectural direction; the specific database schema, graph traversal algorithms, and visualization technology remain open.
 
 ## Principles the Final Design Must Preserve
 
