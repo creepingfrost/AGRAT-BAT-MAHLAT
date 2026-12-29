@@ -6,7 +6,7 @@
 ![AGRAT: BAT MAHLAT](https://img.shields.io/badge/AGRAT-BAT_MAHLAT-172554?style=flat-square) ![Document: Draft](https://img.shields.io/badge/Document-Draft-d97706?style=flat-square) ![Docs: CS + EN](https://img.shields.io/badge/Docs-CS_%2B_EN-2563eb?style=flat-square) ![Core: Python 3.13+](https://img.shields.io/badge/Core-Python_3.13%2B-3776ab?style=flat-square) ![Database: SQLite](https://img.shields.io/badge/Database-SQLite-003b57?style=flat-square) ![Desktop: Windows](https://img.shields.io/badge/Desktop-Windows-0078d4?style=flat-square) ![Mobile targets: Android + iOS](https://img.shields.io/badge/Mobile_targets-Android_%2B_iOS-3a7d44?style=flat-square)
 </p>
 
-<p align="center">[← Domů projektu](../../README.md) · [Rozsah produktu](../product-scope.md) · [Systémové komponenty](../system-components.md) · [🇬🇧 English](../en/product-scope.md)
+<p align="center">[← Domů projektu](../../README.md) · [Rozsah produktu](product-scope.md) · [Systémové komponenty](system-components.md) · [🇬🇧 English](../en/product-scope.md)
 
 **Architektonická rozhodnutí:** [ADR-001](decisions/ADR-001-platform-strategy.md) · [ADR-002](decisions/ADR-002-deployment-model.md) · [ADR-003](decisions/ADR-003-technology-foundation.md) · [ADR-004](decisions/ADR-004-evidence-storage.md) · [ADR-005](decisions/ADR-005-data-model.md)</p>
 
