@@ -7,7 +7,7 @@
 
 <img src="docs/assets/h5n1-research-mark.svg" alt="H5N1 Research" width="172">
 
-![Project: Architecture phase](https://img.shields.io/badge/Project-Architecture_phase-172554?style=flat-square) ![Documentation: Bilingual CS + EN](https://img.shields.io/badge/Documentation-Bilingual_CS_%2B_EN-2563eb?style=flat-square) ![Core: Python 3.13+](https://img.shields.io/badge/Core-Python_3.13%2B-3776ab?style=flat-square) ![Desktop: Windows](https://img.shields.io/badge/Desktop-Windows-0078d4?style=flat-square) ![Mobile targets: Android + iOS](https://img.shields.io/badge/Mobile_targets-Android_%2B_iOS-3a7d44?style=flat-square) ![Deployment: Local-first](https://img.shields.io/badge/Deployment-Local-first-0e8a70?style=flat-square) ![Database: SQLite](https://img.shields.io/badge/Database-SQLite-003b57?style=flat-square)
+<img alt="Project: Architecture phase" src="https://img.shields.io/badge/Project-Architecture_phase-172554?style=flat-square"> <img alt="Documentation: Bilingual CS + EN" src="https://img.shields.io/badge/Documentation-Bilingual_CS_%2B_EN-2563eb?style=flat-square"> <img alt="Core: Python 3.13+" src="https://img.shields.io/badge/Core-Python_3.13%2B-3776ab?style=flat-square"> <img alt="Desktop: Windows" src="https://img.shields.io/badge/Desktop-Windows-0078d4?style=flat-square"> <img alt="Mobile targets: Android + iOS" src="https://img.shields.io/badge/Mobile_targets-Android_%2B_iOS-3a7d44?style=flat-square"> <img alt="Deployment: Local-first" src="https://img.shields.io/badge/Deployment-Local-first-0e8a70?style=flat-square"> <img alt="Database: SQLite" src="https://img.shields.io/badge/Database-SQLite-003b57?style=flat-square">
 
 [Česká dokumentace](README.md) · **English documentation**
 
@@ -41,11 +41,11 @@ AGRAT is a proposed modular platform for mobile digital forensics, authorized di
 
 | ADR | Topic | Status |
 |---|---|---|
-| [ADR-001](docs/en/decisions/ADR-001-platform-strategy.md) | Target platforms | ![Status: Approved](https://img.shields.io/badge/Status-Approved-2ea44f?style=flat-square) |
-| [ADR-002](docs/en/decisions/ADR-002-deployment-model.md) | Fully local operation | ![Status: Approved](https://img.shields.io/badge/Status-Approved-2ea44f?style=flat-square) |
-| [ADR-003](docs/en/decisions/ADR-003-technology-foundation.md) | Technology foundation | ![Status: Approved](https://img.shields.io/badge/Status-Approved-2ea44f?style=flat-square) |
-| [ADR-004](docs/en/decisions/ADR-004-evidence-storage.md) | Evidence storage in SQLite BLOBs | ![Status: Approved](https://img.shields.io/badge/Status-Approved-2ea44f?style=flat-square) |
-| [ADR-005](docs/en/decisions/ADR-005-data-model.md) | Data model and relationship graph | ![Status: Proposed](https://img.shields.io/badge/Status-Proposed-8957e5?style=flat-square) |
+| [ADR-001](docs/en/decisions/ADR-001-platform-strategy.md) | Target platforms | <img alt="Status: Approved" src="https://img.shields.io/badge/Status-Approved-2ea44f?style=flat-square"> |
+| [ADR-002](docs/en/decisions/ADR-002-deployment-model.md) | Fully local operation | <img alt="Status: Approved" src="https://img.shields.io/badge/Status-Approved-2ea44f?style=flat-square"> |
+| [ADR-003](docs/en/decisions/ADR-003-technology-foundation.md) | Technology foundation | <img alt="Status: Approved" src="https://img.shields.io/badge/Status-Approved-2ea44f?style=flat-square"> |
+| [ADR-004](docs/en/decisions/ADR-004-evidence-storage.md) | Evidence storage in SQLite BLOBs | <img alt="Status: Approved" src="https://img.shields.io/badge/Status-Approved-2ea44f?style=flat-square"> |
+| [ADR-005](docs/en/decisions/ADR-005-data-model.md) | Data model and relationship graph | <img alt="Status: Proposed" src="https://img.shields.io/badge/Status-Proposed-8957e5?style=flat-square"> |
 
 ## Approved technology foundation
 
