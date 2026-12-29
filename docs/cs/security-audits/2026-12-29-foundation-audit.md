@@ -5,7 +5,7 @@
 **Rozsah:** aktuální implementační základ na větvi `main`  
 **Typ:** interní bezpečnostní review ve stylu bug bounty  
 **Metoda:** statická kontrola zdrojového kódu, konfigurace, testů a CI; kontrola návrhového bezpečnostního modelu  
-**Stav:** dílčí opravy publikovány; konečné CI ověření závisí na běhu pro poslední commit.
+**Stav:** dílčí opravy publikovány; finální CI běh pro commit `2cdfd5cf43431a6a2da95b6ca998d1475281a72c` probíhá / čeká na ověření.
 
 ## 1. Shrnutí
 
@@ -51,7 +51,7 @@ V aktuálním rozsahu nebyla potvrzena vzdáleně zneužitelná aplikační zran
 - nebyla testována akvizice Android/iOS, protože není implementována;
 - nebyla provedena analýza runtime chování na fyzickém zařízení;
 - nebyl ověřen podpis nebo distribuce EXE, protože release balíček neexistuje;
-- CI pro nejnovější commit musí být vyhodnoceno samostatně.
+- CI pro commit `2cdfd5cf43431a6a2da95b6ca998d1475281a72c` musí být vyhodnoceno samostatně. Předchozí běhy prokázaly: strict mypy po opravě prošlo; pip-audit našel pytest 8.4.2; GUI testy se zastavily na chybějící `libEGL.so.1`. Opravy verze pytest a systémových knihoven byly publikovány, ale jejich účinnost zatím není potvrzena.
 
 ## 3. Nálezy
 
@@ -140,7 +140,7 @@ CI je součástí softwarového dodavatelského řetězce. Pinning omezuje možn
 
 **Popis**
 
-Původní CI prováděla formátování, lint, typovou kontrolu a testy, ale nekontrolovala instalované závislosti proti známým zranitelnostem.
+Původní CI prováděla formátování, lint, typovou kontrolu a testy, ale nekontrolovala instalované závislosti proti známým zranitelnostem. Po přidání `pip-audit` byl v instalovaném testovacím prostředí zjištěn `pytest 8.4.2`, který je zasažen advisorem `PYSEC-2026-1845` / `CVE-2025-71176` / `GHSA-6w46-j5rx-g56g`. Zranitelnost se týká práce s dočasnými adresáři `/tmp/pytest-of-{user}` na Unixu a může umožnit lokální DoS nebo potenciální zvýšení oprávnění. Opravená verze je `9.0.3`. Viz [OSV advisory](https://osv.dev/vulnerability/PYSEC-2026-1845).
 
 **Dopad**
 
@@ -149,12 +149,32 @@ Známá zranitelnost přímé nebo tranzitivní závislosti mohla zůstat bez au
 **Oprava**
 
 - přidán `pip-audit>=2.7,<3` do dev závislostí;
-- CI spouští `pip-audit`;
+- CI spouští `pip-audit --skip-editable`;
+- pytest minimum zvýšeno na `9.0.3`, protože verze do 9.0.2 jsou zasaženy CVE-2025-71176;
+- pytest-cov minimum zvýšeno na 7 a rozsah rozšířen do 8;
 - Dependabot kontroluje týdenní aktualizace Python balíčků.
 
 **Omezení mitigace**
 
 pip-audit porovnává známé advisories s nainstalovanými verzemi. Neprokazuje absenci zero-day zranitelností, škodlivého balíčku, kompromitovaného maintainer účtu ani chyb v našem kódu.
+
+### AUD-009 – Chybějící systémové EGL knihovny v headless CI
+
+**Závažnost:** LOW / build environment  
+**Kategorie:** test environment reliability  
+**Stav:** OPRAVENO V CI KONFIGURACI; čeká na finální ověření.
+
+**Popis**
+
+Po přechodu GUI testů na PySide6-Essentials se pytest kolekce v Ubuntu runneru zastavila na `ImportError: libEGL.so.1: cannot open shared object file`. Nastavení `QT_QPA_PLATFORM=offscreen` samo o sobě nezajišťuje instalaci systémových dynamických knihoven Qt.
+
+**Dopad**
+
+GUI testy se vůbec nespustily, takže CI neposkytovalo žádný důkaz o jejich funkčnosti.
+
+**Oprava**
+
+Workflow nyní před instalací Python balíčků doinstaluje `libegl1`, `libgl1` a `libxkbcommon0`. Je nutné potvrdit, že instalace i následné Qt testy projdou na runneru.
 
 ### AUD-005 – Chybí veřejný postup pro bezpečnostní hlášení
 

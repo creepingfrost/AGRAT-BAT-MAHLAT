@@ -166,11 +166,11 @@ Before writes, branch HEAD and file SHAs are fetched. Changes are published with
 
 ## 7. Verification status
 
-Commit `fd4b1e21dd6bbe5de09e321364ae500e7b0ce349` introduced the QApplication fix, PySide6-Essentials, pinned Actions, and pip-audit. Commit `5b20f7154db6c8db00826a974222c46cd52a51b4` added Dependabot and an icon package-resource test. The test formatting was then corrected.
+Commit `fd4b1e21dd6bbe5de09e321364ae500e7b0ce349` introduced the QApplication fix, PySide6-Essentials, pinned Actions, and pip-audit. Commit `5b20f7154db6c8db00826a974222c46cd52a51b4` added Dependabot and an icon package-resource test. The test formatting was then corrected. CI subsequently detected a vulnerability in pytest 8.4.2 and a missing EGL system library on headless Ubuntu. Commit `2cdfd5cf43431a6a2da95b6ca998d1475281a72c` raised the minimum pytest version to 9.0.3, updated pytest-cov/mypy/Rich ranges, installed Qt runtime libraries, and excluded the local editable package from pip-audit.
 
-Implementation HEAD when these notes were written: `d10a92619afec2a71528172db6723cd36814247e`.
+Implementation HEAD at the latest notes update: `2cdfd5cf43431a6a2da95b6ca998d1475281a72c`.
 
-CI for the latest HEAD must be checked separately. Until then, do not claim that type checking, dependency auditing, or GUI tests passed. The GUI has not been visually verified on Windows in this work session.
+CI for this commit must be checked separately. Until then, do not claim that dependency auditing or GUI tests passed. The GUI has not been visually verified on Windows in this work session.
 
 ## 8. Recommended next steps
 

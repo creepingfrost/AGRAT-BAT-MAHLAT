@@ -5,7 +5,7 @@
 **Scope:** current implementation foundation on the `main` branch  
 **Type:** internal bug-bounty-style security review  
 **Method:** static review of source code, configuration, tests, and CI; review of the security architecture design  
-**Status:** partial fixes published; final CI verification depends on the run for the latest commit.
+**Status:** partial fixes published; final CI run for commit `2cdfd5cf43431a6a2da95b6ca998d1475281a72c` is pending verification.
 
 ## 1. Executive summary
 
@@ -51,7 +51,7 @@ No remotely exploitable application vulnerability was confirmed within the curre
 - Android/iOS acquisition was not tested because it is not implemented;
 - runtime behavior on a physical device was not tested;
 - EXE signing or distribution was not tested because no release package exists;
-- CI for the latest commit must be evaluated separately.
+- CI for commit `2cdfd5cf43431a6a2da95b6ca998d1475281a72c` must be evaluated separately. Previous runs established: strict mypy passed after its fix; pip-audit found pytest 8.4.2; GUI test collection stopped because `libEGL.so.1` was missing. The pytest and system-library fixes have been published, but their effectiveness is not yet confirmed.
 
 ## 3. Findings
 
@@ -140,7 +140,7 @@ CI is part of the software supply chain. Pinning reduces the possibility of sile
 
 **Description**
 
-The original CI ran formatting, lint, type checks, and tests, but did not check installed dependencies against known vulnerabilities.
+The original CI ran formatting, lint, type checks, and tests, but did not check installed dependencies against known vulnerabilities. After adding `pip-audit`, the installed test environment was found to contain `pytest 8.4.2`, affected by `PYSEC-2026-1845` / `CVE-2025-71176` / `GHSA-6w46-j5rx-g56g`. The issue concerns temporary directory handling using `/tmp/pytest-of-{user}` on Unix and may allow local denial of service or potential privilege escalation. The fixed version is `9.0.3`. See the [OSV advisory](https://osv.dev/vulnerability/PYSEC-2026-1845).
 
 **Impact**
 
@@ -149,12 +149,32 @@ A known vulnerability in a direct or transitive dependency could remain undetect
 **Fix**
 
 - added `pip-audit>=2.7,<3` to development dependencies;
-- CI runs `pip-audit`;
+- CI runs `pip-audit --skip-editable`;
+- pytest minimum raised to `9.0.3`, because versions through 9.0.2 are affected by CVE-2025-71176;
+- pytest-cov minimum raised to 7 and its upper bound widened to 8;
 - Dependabot checks for weekly Python package updates.
 
 **Mitigation limits**
 
 pip-audit compares installed versions with known advisories. It does not prove the absence of zero-days, malicious packages, compromised maintainer accounts, or vulnerabilities in our own code.
+
+### AUD-009 – Missing system EGL libraries in headless CI
+
+**Severity:** LOW / build environment  
+**Category:** test environment reliability  
+**Status:** FIXED IN CI CONFIGURATION; pending final verification.
+
+**Description**
+
+After switching GUI tests to PySide6-Essentials, pytest collection on the Ubuntu runner stopped with `ImportError: libEGL.so.1: cannot open shared object file`. Setting `QT_QPA_PLATFORM=offscreen` does not itself install Qt's required system dynamic libraries.
+
+**Impact**
+
+GUI tests did not start, so CI provided no evidence of their functionality.
+
+**Fix**
+
+The workflow now installs `libegl1`, `libgl1`, and `libxkbcommon0` before Python packages. The installation and subsequent Qt tests must be confirmed on the runner.
 
 ### AUD-005 – No public security reporting process
 

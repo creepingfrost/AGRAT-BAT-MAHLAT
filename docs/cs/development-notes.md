@@ -166,11 +166,11 @@ Před zápisem se načítá HEAD a SHA souborů. Změny se publikují přes oče
 
 ## 7. Stav ověření
 
-Commit `fd4b1e21dd6bbe5de09e321364ae500e7b0ce349` přinesl opravu QApplication, PySide6-Essentials, připnutí Actions a pip-audit. Další commit `5b20f7154db6c8db00826a974222c46cd52a51b4` přidal Dependabot a test package ikony. Následně byl upraven formát testu.
+Commit `fd4b1e21dd6bbe5de09e321364ae500e7b0ce349` přinesl opravu QApplication, PySide6-Essentials, připnutí Actions a pip-audit. Commit `5b20f7154db6c8db00826a974222c46cd52a51b4` přidal Dependabot a test package ikony. Následně byl upraven formát testu. CI následně odhalilo zranitelnost pytest 8.4.2 a chybějící systémovou knihovnu EGL v headless Ubuntu. Commit `2cdfd5cf43431a6a2da95b6ca998d1475281a72c` zvýšil minimální verzi pytest na 9.0.3, aktualizoval rozsahy pytest-cov/mypy/Rich, přidal Qt runtime knihovny a přeskočil vlastní editable balíček v pip-audit.
 
-Aktuální implementační HEAD při sepsání těchto poznámek: `d10a92619afec2a71528172db6723cd36814247e`.
+Aktuální implementační HEAD při poslední aktualizaci poznámek: `2cdfd5cf43431a6a2da95b6ca998d1475281a72c`.
 
-CI pro nejnovější HEAD musí být ověřeno samostatně. Do té doby nelze tvrdit, že typová kontrola, audit závislostí nebo GUI testy prošly. GUI nebylo v této práci vizuálně ověřeno na Windows.
+CI pro tento commit musí být ověřeno samostatně. Do té doby nelze tvrdit, že dependency audit nebo GUI testy prošly. GUI nebylo v této práci vizuálně ověřeno na Windows.
 
 ## 8. Další doporučené kroky
 
