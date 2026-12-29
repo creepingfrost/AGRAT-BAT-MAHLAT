@@ -10,6 +10,7 @@ from rich.table import Table
 
 from agrat.application import get_case_service, get_runtime_status
 from agrat.domain import CaseStatus
+from agrat.storage import default_database_path
 
 app = typer.Typer(
     name="agrat",
@@ -59,6 +60,13 @@ def version() -> None:
     """Print the application version."""
 
     console.print(get_runtime_status().version)
+
+
+@case_app.command("db-path")
+def case_database_path() -> None:
+    """Print the location of the local test-beta database."""
+
+    console.print(str(default_database_path()))
 
 
 @case_app.command("create")
