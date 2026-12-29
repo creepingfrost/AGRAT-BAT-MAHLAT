@@ -9,7 +9,7 @@
 <img src="https://raw.githubusercontent.com/creepingfrost/AGRAT-BAT-MAHLAT/docs/foundation-draft/docs/assets/h5n1-research-mark.svg" alt="H5N1 Research" width="184">
 
 <p>
-<img alt="Project: Architecture phase" src="https://img.shields.io/badge/Project-Architecture_phase-172554?style=flat-square">
+<img alt="Project: Foundation build" src="https://img.shields.io/badge/Project-Foundation_build-172554?style=flat-square">
 <img alt="Documentation: Bilingual CS + EN" src="https://img.shields.io/badge/Documentation-Bilingual_CS_%2B_EN-2563eb?style=flat-square">
 <img alt="Core: Python 3.13+" src="https://img.shields.io/badge/Core-Python_3.13%2B-3776ab?style=flat-square">
 <img alt="Desktop: Windows" src="https://img.shields.io/badge/Desktop-Windows-0078d4?style=flat-square">
@@ -26,7 +26,73 @@
 ---
 
 > [!IMPORTANT]
-> **Aktuální stav:** AGRAT je ve fázi dokumentace a architektonického návrhu. Schválený technologický základ a ADR popisují návrh, nikoli hotovou aplikaci. Implementace, testy ani bezpečnostní certifikace se deklarují pouze na základě ověřitelných výsledků.
+> **Aktuální stav:** AGRAT je ve fázi FOUNDATION. Aktuální implementace obsahuje instalovatelný Python balíček a základní CLI. Grafické rozhraní, správa případů, akvizice důkazů a mobilní analýza zatím implementovány nejsou.
+
+## Spuštění z GitHubu (Windows PowerShell)
+
+### Požadavky
+
+- Windows 10/11
+- Git
+- Python 3.13 nebo novější
+- Python Launcher for Windows (`py`)
+
+### Instalace a první spuštění
+
+V PowerShellu spusť:
+
+```powershell
+git clone https://github.com/creepingfrost/AGRAT-BAT-MAHLAT.git
+Set-Location AGRAT-BAT-MAHLAT
+
+py -3.13 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+
+agrat --help
+agrat status
+agrat version
+```
+
+Pokud PowerShell blokuje aktivaci virtuálního prostředí, povol ji pouze pro aktuální relaci:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+```
+
+### Spuštění bez aktivace virtuálního prostředí
+
+Po instalaci lze CLI spustit přímo:
+
+```powershell
+.\.venv\Scripts\agrat.exe status
+.\.venv\Scripts\python.exe -m agrat status
+```
+
+### Vývojářská instalace a testy
+
+Volitelná skupina `dev` nainstaluje také Ruff, mypy a pytest. Testy lze spustit příkazem:
+
+```powershell
+pytest
+```
+
+Pro běžnou instalaci bez vývojářských nástrojů použij místo instalačního příkazu výše:
+
+```powershell
+python -m pip install -e .
+```
+
+### Co aktuálně spustíš
+
+- `agrat --help` – přehled dostupných příkazů.
+- `agrat status` – stav implementace a dostupných schopností.
+- `agrat version` – verze balíčku.
+
+**Důležité:** současné CLI je základní vývojová verze. Neprovádí analýzu zařízení, nevytváří případy a nezískává důkazy. Tyto funkce budou doplňovány v dalších etapách.
 
 ## O projektu
 
@@ -207,7 +273,7 @@ Podrobnosti a hranice jednotlivých technologií jsou uvedeny v [ADR-003](https:
 
 ## Aktuální fáze
 
-**Dokumentace a architektura.** Implementace není předmětem této fáze. ADR-005 zůstává otevřené a jeho další části se schvalují postupně.
+**Foundation.** Základní Python balíček a CLI jsou implementovány. Rozsáhlé funkce popsané v produktové vizi a ADR se budou dodávat postupně. ADR-005 zůstává otevřené a jeho další části se schvalují postupně.
 
 ---
 
