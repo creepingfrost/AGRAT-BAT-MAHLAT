@@ -224,6 +224,65 @@ High artifact integrity does not automatically mean that its interpretation is c
 - If a contradiction cannot be explained, the assessment must remain appropriately lower or explicitly unresolved.
 - The system must allow competing hypotheses to be created over the same material without modifying original evidence.
 
+
+### Multi-Source Support and Contradictory Evidence
+
+A single analytical relationship may be supported by any number of recorded items of material and may simultaneously have material associated with it that contradicts the claim. Supporting and contradictory material must be represented as separate, explicitly typed links to the analytical claim; they must not be collapsed into one undifferentiated list.
+
+#### Material Roles
+
+Each link between a claim and an item of material must identify its role at least as:
+- **Supporting (SUPPORTING):** the material supports the entire claim or a precisely scoped part of it.
+- **Contradicting (CONTRADICTING):** the material conflicts with the claim or a specific part of it.
+- **Contextual (CONTEXTUAL):** the material helps interpret the claim but does not directly confirm or refute it.
+- **Inconclusive (INCONCLUSIVE):** the material has been reviewed, but its impact on the claim is not decisive or cannot be determined.
+
+A role applies to a particular claim and its scope, not to evidence in the abstract. The same artifact may support one hypothesis, contradict another, and provide context for a third. The analyst must record which precise part of the claim the material affects.
+
+#### Separate Record for Each Item of Material
+
+Each link between material and a claim must preserve:
+- the claim UUID and material UUID;
+- the material role and a precise description of what it supports or challenges;
+- a reference to the relevant artifact section, event, byte range, record, or time interval, where available;
+- the original source, acquisition, and provenance;
+- relationships to other material, including possible duplication or shared origin;
+- analytical rationale for relevance and interpretation limits;
+- author or analysis run, time of association, and change history;
+- review state and any objections.
+
+Associating material with a claim must not modify the original evidence BLOB or its integrity metadata. The association is an analytical record and must be versioned and auditable.
+
+#### Source Independence and Dependency
+
+AGRAT must distinguish the number of items of material from the number of independent sources. If multiple records originate from one database, synchronized copies, the same device, the same logging process, or one original observation, they must not automatically be treated as independent corroboration.
+
+The system should allow the following to be recorded:
+- known common origin or derivation of one item from another;
+- probable dependency where it cannot be fully verified;
+- independent origin where it is substantiated;
+- unknown independence where available data is insufficient.
+
+Unknown independence must not be interpreted as confirmed independence. AGRAT must not mechanically add supporting items or count their quantity as an automatic trust score.
+
+#### Conflict Assessment
+
+When both supporting and contradicting material exists, the system must:
+- retain all material and its assigned role;
+- show which precise parts of the claim each item supports or challenges;
+- flag unresolved conflict and prevent it from being hidden by an aggregate score;
+- allow the analyst to record an explanation for the conflict, such as a different time period, a different identifier, duplication, parser error, or different context;
+- preserve alternative hypotheses and allow them to be compared against the same sources;
+- require a rationale for changing the assessment level when supporting or contradictory material changes materially.
+
+The presence of one contradicting item does not automatically make a relationship REFUTED. Likewise, a large number of supporting items does not automatically make it CONFIRMED. Relevance, quality, independence, scope, provenance, and the explanation of contradictions are decisive.
+
+#### Presentation and Export
+
+The relationship detail must provide separate views of supporting, contradicting, contextual, and inconclusive material. For each item, users must be able to open the original recorded artifact or an appropriately controlled excerpt and inspect its acquisition and provenance links.
+
+The graph may summarize the existence of supporting and contradicting material, but it must not conceal their content or conflict. Exports and reports must preserve material roles, references, rationale, known dependencies, and unresolved contradictions. A summary must not replace access to the individual items.
+
 ### Lifecycle and Audit
 
 - A newly created analytical relationship starts as an unverified candidate; it must never be implicitly treated as confirmed.

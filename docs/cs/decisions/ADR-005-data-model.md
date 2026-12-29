@@ -224,6 +224,65 @@ Vysoká integrita artefaktu automaticky neznamená, že jeho interpretace je spr
 - Pokud nelze rozpor vysvětlit, úroveň hodnocení musí zůstat odpovídajícím způsobem snížena nebo označena jako nevyřešená.
 - Systém musí umožnit vytvořit konkurenční hypotézy nad stejnými podklady bez změny původních důkazů.
 
+
+### Vícezdrojová podpora a rozporné důkazy
+
+Jeden analytický vztah může být podpořen libovolným počtem evidovaných podkladů a současně může mít přiřazené podklady, které mu odporují. Podpůrné a rozporné podklady jsou samostatné, explicitně typované vazby k analytickému tvrzení; nesmějí být sloučeny do jediného seznamu bez rozlišení jejich role.
+
+#### Role podkladů
+
+Každá vazba mezi tvrzením a podkladem musí určit jeho roli alespoň jako:
+- **Podpůrný (SUPPORTING):** podklad podporuje celé tvrzení nebo jeho přesně vymezenou část.
+- **Rozporný (CONTRADICTING):** podklad je v rozporu s tvrzením nebo s jeho konkrétní částí.
+- **Kontextový (CONTEXTUAL):** podklad pomáhá interpretovat tvrzení, ale sám jej přímo nepotvrzuje ani nevyvrací.
+- **Neutrální / nerozhodný (INCONCLUSIVE):** podklad byl přezkoumán, ale jeho dopad na tvrzení není rozhodující nebo jej nelze určit.
+
+Role se vztahuje k určitému tvrzení a jeho rozsahu, nikoli k důkazu obecně. Tentýž artefakt může podporovat jednu hypotézu, odporovat jiné a být pouze kontextový pro třetí. Analytik musí zaznamenat, kterou konkrétní část tvrzení podklad ovlivňuje.
+
+#### Samostatná evidence každého podkladu
+
+Každá vazba podkladu na tvrzení musí uchovávat:
+- UUID tvrzení a UUID podkladu;
+- roli podkladu a přesný popis toho, co podporuje nebo zpochybňuje;
+- odkaz na konkrétní část artefaktu, událost, rozsah bajtů, záznam nebo časový úsek, pokud je dostupný;
+- původní zdroj, akvizici a provenienci;
+- vztah k jiným podkladům, včetně informace o možné duplicitě nebo společném původu;
+- analytické zdůvodnění relevance a omezení interpretace;
+- autora nebo analytický běh, čas přidání a historii změn;
+- stav přezkumu a případné námitky.
+
+Připojení podkladu nesmí měnit původní důkazní BLOB ani jeho metadata o integritě. Vazba je analytický záznam a musí být verzovatelná a auditovatelná.
+
+#### Nezávislost a závislost zdrojů
+
+AGRAT musí rozlišovat počet podkladů od počtu nezávislých zdrojů. Pokud několik záznamů pochází z jedné databáze, synchronizované kopie, stejného zařízení, stejného logovacího procesu nebo jednoho původního pozorování, nesmějí být automaticky považovány za nezávislé potvrzení.
+
+Systém má umožnit zaznamenat:
+- známý společný původ nebo odvození jednoho podkladu z jiného;
+- pravděpodobnou závislost, pokud ji nelze plně ověřit;
+- nezávislý původ, pokud je doložen;
+- neznámou nezávislost, pokud dostupná data nestačí.
+
+Neznámá nezávislost nesmí být interpretována jako nezávislost potvrzená. AGRAT nesmí mechanicky sčítat podpůrné podklady ani počítat jejich množství jako automatické skóre důvěryhodnosti.
+
+#### Vyhodnocení konfliktu
+
+Pokud existují podpůrné i rozporné podklady, systém musí:
+- zachovat všechny podklady a jejich role;
+- zobrazit, které konkrétní části tvrzení každý podklad podporuje nebo zpochybňuje;
+- upozornit na nevyřešený rozpor a zabránit tomu, aby byl skryt souhrnným skóre;
+- umožnit analytikovi zaznamenat vysvětlení konfliktu, například rozdílné časové období, odlišný identifikátor, duplicitu, chybu parseru nebo rozdílný kontext;
+- zachovat alternativní hypotézy a umožnit jejich porovnání nad stejnými zdroji;
+- vyžadovat odůvodnění při změně úrovně hodnocení, pokud se významně změní podpůrné nebo rozporné podklady.
+
+Přítomnost jediného rozporného podkladu automaticky neznamená stav REFUTED. Stejně tak velký počet podpůrných podkladů automaticky neznamená CONFIRMED. Rozhodující je jejich relevance, kvalita, nezávislost, rozsah, provenience a vysvětlení rozporů.
+
+#### Zobrazení a export
+
+Detail vztahu musí poskytovat oddělené pohledy na podpůrné, rozporné, kontextové a nerozhodné podklady. U každého musí být možné otevřít původní evidovaný artefakt nebo jeho bezpečně zpřístupněnou část a zobrazit vazbu na akvizici a provenienci.
+
+Graf může shrnout existenci podpůrných a rozporných podkladů, ale nesmí jejich obsah ani konflikt skrýt. Export a report musí zachovat role podkladů, jejich odkazy, odůvodnění, známé závislosti a nevyřešené rozpory. Souhrn nesmí nahradit přístup k jednotlivým podkladům.
+
 ### Životní cyklus a audit
 
 - Nově vytvořený analytický vztah začíná jako neověřený kandidát; nesmí být implicitně považován za potvrzený.
