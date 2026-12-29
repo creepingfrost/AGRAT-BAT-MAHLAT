@@ -139,7 +139,7 @@ class MainWindow(QMainWindow):
 
         layout.addWidget(_label("LOCAL FORENSICS PLATFORM", "eyebrow"))
         layout.addWidget(_label("AGRAT", "brand"))
-        layout.addWidget(_label("BAT MAHLAT  ·  0.1 DEVELOPMENT", "subtitle"))
+        layout.addWidget(_label("BAT MAHLAT  ·  0.2 TEST BETA", "subtitle"))
         layout.addSpacing(18)
 
         scroll = QScrollArea()
@@ -176,7 +176,7 @@ class MainWindow(QMainWindow):
         nav_layout.addStretch(1)
         scroll.setWidget(nav_content)
         layout.addWidget(scroll, 1)
-        layout.addWidget(_label("FOUNDATION BUILD  ·  LOCAL ONLY", "footer"))
+        layout.addWidget(_label("TEST BETA  ·  SYNTHETIC DATA ONLY", "footer"))
         return sidebar
 
     def _build_topbar(self) -> QWidget:
@@ -247,10 +247,14 @@ class MainWindow(QMainWindow):
 
         metrics = QHBoxLayout()
         metrics.setSpacing(12)
+        cases = get_case_service().list_cases()
+        active_cases = sum(
+            record["status"] in {"OPEN", "SUSPENDED"} for record in cases
+        )
         for value, label in (
             ("14", "FUNKČNÍ OBLASTI"),
-            ("0", "IMPLEMENTOVANÉ MODULY"),
-            ("0", "AKTIVNÍ PŘÍPADY"),
+            ("0", "IMPLEMENTOVANÉ ANALYTICKÉ MODULY"),
+            (str(active_cases), "AKTIVNÍ PŘÍPADY"),
         ):
             metric = QFrame()
             metric.setObjectName("metric")
@@ -307,6 +311,9 @@ class MainWindow(QMainWindow):
         self.case_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         self.case_table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
         self.case_table.setAlternatingRowColors(True)
+        self.case_table.setColumnWidth(0, 270)
+        self.case_table.setColumnWidth(1, 220)
+        self.case_table.setColumnWidth(2, 100)
         self.case_table.horizontalHeader().setStretchLastSection(True)
         layout.addWidget(self.case_table, 1)
         self._refresh_cases()
