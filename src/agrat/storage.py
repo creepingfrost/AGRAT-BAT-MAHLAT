@@ -85,14 +85,14 @@ class CaseDatabase:
 
     def get(self, case_uuid: str) -> sqlite3.Row | None:
         self.initialize()
-        with self.connect() as connection:
+        with self.session() as connection:
             return connection.execute(
                 "SELECT * FROM cases WHERE case_uuid = ?", (case_uuid,)
             ).fetchone()
 
     def insert(self, values: tuple[str, ...]) -> None:
         self.initialize()
-        with self.connect() as connection:
+        with self.session() as connection:
             connection.execute(
                 """
                 INSERT INTO cases (
@@ -106,7 +106,7 @@ class CaseDatabase:
 
     def update_status(self, case_uuid: str, status: str, updated_at: str) -> bool:
         self.initialize()
-        with self.connect() as connection:
+        with self.session() as connection:
             cursor = connection.execute(
                 "UPDATE cases SET status = ?, updated_at = ? WHERE case_uuid = ?",
                 (status, updated_at, case_uuid),
