@@ -73,19 +73,6 @@ Po instalaci lze CLI spustit přímo:
 .\.venv\Scripts\python.exe -m agrat status
 ```
 
-### Vývojářská instalace a testy
-
-Volitelná skupina `dev` nainstaluje také Ruff, mypy a pytest. Testy lze spustit příkazem:
-
-```powershell
-pytest
-```
-
-Pro běžnou instalaci bez vývojářských nástrojů použij místo instalačního příkazu výše:
-
-```powershell
-python -m pip install -e .
-```
 
 ### Co aktuálně spustíš
 

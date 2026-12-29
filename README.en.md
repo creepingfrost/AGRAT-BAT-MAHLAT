@@ -72,19 +72,6 @@ After installation, the CLI can be invoked directly:
 .\.venv\Scripts\python.exe -m agrat status
 ```
 
-### Development installation and tests
-
-The optional `dev` dependency group also installs Ruff, mypy, and pytest. Run the tests with:
-
-```powershell
-pytest
-```
-
-For a regular installation without development tools, use this command instead:
-
-```powershell
-python -m pip install -e .
-```
 
 ### Available commands
 
