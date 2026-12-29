@@ -8,7 +8,7 @@
 
 <p align="center">[← Project home](../../README.en.md) · [Product scope](../product-scope.md) · [System components](../system-components.md) · [🇨🇿 Česká verze](../cs/system-components.md)
 
-**Architecture decisions:** [ADR-001](ADR-001-platform-strategy.md) · [ADR-002](ADR-002-deployment-model.md) · [ADR-003](ADR-003-technology-foundation.md) · [ADR-004](ADR-004-evidence-storage.md) · [ADR-005](ADR-005-data-model.md)</p>
+**Architecture decisions:** [ADR-001](decisions/001-platform-strategy.md) · [ADR-002](decisions/002-deployment-model.md) · [ADR-003](decisions/003-technology-foundation.md) · [ADR-004](decisions/004-evidence-storage.md) · [ADR-005](decisions/005-data-model.md)</p>
 
 ---
 
