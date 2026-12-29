@@ -1,27 +1,89 @@
+<div align="center">
+
 # AGRAT – BAT MAHLAT
 
-**Stav projektu:** dokumentační a architektonická fáze  
-**Verze dokumentace:** 0.1 (pracovní návrhy)  
-**Jazyky:** čeština a angličtina
+**Mobilní intelligence a digitální forenzní platforma**  
+*Mobile Intelligence & Digital Forensics Platform*
 
-AGRAT je navrhovaná modulární platforma pro mobilní digitální forenziku, analýzu bezpečnostních artefaktů, threat intelligence a korelaci digitálních stop.
+<img src="docs/assets/h5n1-research-mark.svg" alt="H5N1 Research" width="172">
+
+![Project: Architecture phase](https://img.shields.io/badge/Project-Architecture_phase-172554?style=flat-square) ![Documentation: Bilingual CS + EN](https://img.shields.io/badge/Documentation-Bilingual_CS_%2B_EN-2563eb?style=flat-square) ![Core: Python 3.13+](https://img.shields.io/badge/Core-Python_3.13%2B-3776ab?style=flat-square) ![Desktop: Windows](https://img.shields.io/badge/Desktop-Windows-0078d4?style=flat-square) ![Mobile targets: Android + iOS](https://img.shields.io/badge/Mobile_targets-Android_%2B_iOS-3a7d44?style=flat-square) ![Deployment: Local-first](https://img.shields.io/badge/Deployment-Local-first-0e8a70?style=flat-square) ![Database: SQLite](https://img.shields.io/badge/Database-SQLite-003b57?style=flat-square)
+
+**Česká dokumentace** · [English documentation](README.en.md)
+
+</div>
+
+---
+
+## Přehled
+
+AGRAT je navrhovaná modulární platforma pro mobilní digitální forenziku, oprávněné získávání digitálních dat, bezpečnostní výzkum, threat intelligence a korelaci digitálních stop. Cílem je vytvářet dohledatelné, reprodukovatelné a technicky podložené analytické výstupy.
+
+> [!IMPORTANT]
+> AGRAT je v dokumentační a architektonické fázi. Uvedené technologie a rozhodnutí popisují schválený návrhový základ, nikoli hotovou nebo vydanou aplikaci. Implementační úspěchy, testovací výsledky ani bezpečnostní certifikace se neprezentují bez ověřitelných důkazů.
+
+> [!TIP]
+> **Princip AGRAT:** každý nález musí být dohledatelný ke zdroji, metodě získání a analytickému postupu. Neznámý nebo nedostupný údaj není potvrzením bezpečného stavu.
 
 ## Dokumentace
 
-- Česká dokumentace: [docs/cs/](docs/cs/)
-- English documentation: [docs/en/](docs/en/)
-- Architektonická rozhodnutí: [docs/cs/decisions/](docs/cs/decisions/) and [docs/en/decisions/](docs/en/decisions/)
+| Oblast | Čeština | English |
+|---|---|---|
+| Rozsah produktu | [Rozsah produktu](docs/cs/product-scope.md) | [Product scope](docs/en/product-scope.md) |
+| Systémové komponenty | [Systémové komponenty](docs/cs/system-components.md) | [System components](docs/en/system-components.md) |
+| Architektonická rozhodnutí | [ADR index](docs/cs/decisions/) | [ADR index](docs/en/decisions/) |
 
-## Zásady práce s dokumentací
+### Architektonická rozhodnutí
 
-- Česká a anglická verze musí být obsahově rovnocenné.
+| ADR | Téma | Stav |
+|---|---|---|
+| [ADR-001](docs/cs/decisions/ADR-001-platform-strategy.md) | Cílové platformy | ![Status: Approved](https://img.shields.io/badge/Status-Approved-2ea44f?style=flat-square) |
+| [ADR-002](docs/cs/decisions/ADR-002-deployment-model.md) | Plně lokální provoz | ![Status: Approved](https://img.shields.io/badge/Status-Approved-2ea44f?style=flat-square) |
+| [ADR-003](docs/cs/decisions/ADR-003-technology-foundation.md) | Technologický základ | ![Status: Approved](https://img.shields.io/badge/Status-Approved-2ea44f?style=flat-square) |
+| [ADR-004](docs/cs/decisions/ADR-004-evidence-storage.md) | Ukládání důkazů v SQLite BLOB | ![Status: Approved](https://img.shields.io/badge/Status-Approved-2ea44f?style=flat-square) |
+| [ADR-005](docs/cs/decisions/ADR-005-data-model.md) | Datový model a graf vztahů | ![Status: Proposed](https://img.shields.io/badge/Status-Proposed-8957e5?style=flat-square) |
+
+## Schválený technologický základ
+
+| Vrstva | Technologie |
+|---|---|
+| Aplikační a analytické jádro | Python 3.13+ |
+| Windows GUI | PySide6 / Qt |
+| CLI | Typer + Rich |
+| Lokální databáze a důkazní BLOB | SQLite |
+| Validace dat | Pydantic |
+| Kryptografické operace | Cryptography |
+| Android adaptér | Kotlin |
+| iOS adaptér | Swift |
+
+Podrobnosti a hranice jednotlivých technologií jsou uvedeny v [ADR-003](docs/cs/decisions/ADR-003-technology-foundation.md).
+
+## Zásady projektu
+
+- **Lokální provoz:** běžné pracovní postupy nevyžadují cloud ani vzdálený server.
+- **Oprávněná akvizice:** data se získávají pouze zákonnými a zdokumentovanými metodami.
+- **Zero-root forenzika:** běžná analýza nevyžaduje root, jailbreak ani odemykání bootloaderu.
+- **Integrita důkazů:** originální důkazní obsah je oddělen od pracovních kopií a analytických interpretací.
+- **Provenience:** analytické vztahy a závěry musí mít dohledatelný původ.
+- **Bezpečnostní hranice:** aktivní výzkum zranitelností je oddělen od akvizice a povolen pouze v autorizované laboratoři.
+- **Nejistota se přiznává:** nedostupná data ani absence indikátoru nejsou důkazem, že ke kompromitaci nedošlo.
+
+## Pravidla dokumentace
+
+- Česká a anglická verze jsou obsahově i technicky rovnocenné.
 - Technická rozhodnutí se nejprve projednávají a evidují v ADR.
-- Návrhy nejsou automaticky schválenou implementační specifikací.
-- Každý analytický závěr musí být dohledatelný ke zdroji a metodě.
-- Akvizice dat musí být oprávněná a respektovat bezpečnostní model zařízení.
-- Aktivní výzkum zranitelností je oddělený a omezený na autorizované laboratorní prostředí.
+- Stav `PROPOSED` není schválením; implementační specifikace vzniká až po příslušném rozhodnutí.
+- Změna jedné jazykové verze vyžaduje kontrolu odpovídající verze druhé.
+- Badge a stavové údaje vyjadřují skutečný stav repozitáře; nepoužívají se neověřená tvrzení.
 
-## Aktuální stav
+## Aktuální fáze
 
-Projekt je ve fázi definování rozsahu, architektury, bezpečnostních hranic a technických rozhodnutí. Implementace zatím není předmětem tohoto repozitáře.
+**Dokumentace a architektura.** Implementace není předmětem této fáze. ADR-005 zůstává otevřené a jeho další části se schvalují postupně.
 
+---
+
+<div align="center">
+
+**AGRAT – BAT MAHLAT** · H5N1 Research Identity
+
+</div>
