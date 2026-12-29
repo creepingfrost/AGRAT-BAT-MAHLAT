@@ -9,17 +9,28 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QFont, QIcon
 from PySide6.QtWidgets import (
     QApplication,
+    QDialog,
+    QDialogButtonBox,
+    QFormLayout,
     QFrame,
     QHBoxLayout,
     QLabel,
+    QLineEdit,
     QMainWindow,
     QPushButton,
     QScrollArea,
+    QTableWidget,
+    QTableWidgetItem,
     QVBoxLayout,
     QWidget,
 )
 
-from agrat.application import RuntimeStatus, get_runtime_status
+from agrat.application import (
+    RuntimeStatus,
+    get_case_service,
+    get_runtime_status,
+)
+from agrat.domain import CaseStatus
 from agrat.product_catalog import MODULE_BY_KEY
 
 _STYLESHEET = """
@@ -220,6 +231,8 @@ class MainWindow(QMainWindow):
 
         if key == "overview":
             page_layout.addWidget(self._build_overview())
+        elif key == "cases":
+            page_layout.addWidget(self._build_cases())
         else:
             page_layout.addWidget(self._build_module_notice(module.title))
         page_layout.addStretch(1)
@@ -268,6 +281,101 @@ class MainWindow(QMainWindow):
 
         layout.addWidget(self._build_module_notice("AGRAT"))
         return container
+
+    def _build_cases(self) -> QWidget:
+        container = QWidget()
+        layout = QVBoxLayout(container)
+        layout.setContentsMargins(0, 0, 0, 0)
+        toolbar = QHBoxLayout()
+        toolbar.addWidget(_label("LOKÁLNÍ TESTOVACÍ PŘÍPADY", "sectionTitle"))
+        toolbar.addStretch(1)
+        create_button = QPushButton("Nový případ")
+        create_button.setObjectName("utilityButton")
+        create_button.clicked.connect(self._create_case)
+        refresh_button = QPushButton("Obnovit")
+        refresh_button.setObjectName("utilityButton")
+        refresh_button.clicked.connect(self._refresh_cases)
+        toolbar.addWidget(refresh_button)
+        toolbar.addWidget(create_button)
+        layout.addLayout(toolbar)
+
+        self.case_table = QTableWidget(0, 4)
+        self.case_table.setHorizontalHeaderLabels(
+            ["UUID", "Název", "Stav", "Vytvořeno (UTC)"]
+        )
+        self.case_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
+        self.case_table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
+        self.case_table.setAlternatingRowColors(True)
+        self.case_table.horizontalHeader().setStretchLastSection(True)
+        layout.addWidget(self.case_table, 1)
+        self._refresh_cases()
+        return container
+
+    def _refresh_cases(self) -> None:
+        if not hasattr(self, "case_table"):
+            return
+        records = get_case_service().list_cases()
+        self.case_table.setRowCount(len(records))
+        for row_index, record in enumerate(records):
+            values = (
+                record["case_uuid"],
+                record["title"],
+                record["status"],
+                record["created_at"],
+            )
+            for column, value in enumerate(values):
+                self.case_table.setItem(
+                    row_index, column, QTableWidgetItem(value)
+                )
+
+    def _create_case(self) -> None:
+        dialog = QDialog(self)
+        dialog.setWindowTitle("Nový testovací případ")
+        form = QFormLayout(dialog)
+        fields: dict[str, QLineEdit] = {}
+        definitions = (
+            ("title", "Název", "Testovací případ"),
+            ("purpose", "Účel", "Ověření lokální správy metadat"),
+            ("authorization_basis", "Titul oprávnění", "Vlastní testovací data"),
+            ("authorization_reference", "Reference", "TEST-AUTH-001"),
+            ("authorization_scope", "Rozsah", "Pouze syntetická testovací metadata"),
+            ("authorized_by", "Oprávnění deklaroval", "Vlastník testu"),
+            ("responsible_analyst", "Odpovědný analytik", "Testovací analytik"),
+        )
+        for key, label, placeholder in definitions:
+            field = QLineEdit()
+            field.setPlaceholderText(placeholder)
+            fields[key] = field
+            form.addRow(label, field)
+
+        buttons = QDialogButtonBox(
+            QDialogButtonBox.StandardButton.Save
+            | QDialogButtonBox.StandardButton.Cancel
+        )
+        buttons.accepted.connect(dialog.accept)
+        buttons.rejected.connect(dialog.reject)
+        form.addRow(buttons)
+        if dialog.exec() != QDialog.DialogCode.Accepted:
+            return
+
+        values = {key: field.text().strip() for key, field in fields.items()}
+        if any(not value for value in values.values()):
+            return
+        try:
+            record = get_case_service().create(**values)
+        except (ValueError, RuntimeError) as error:
+            from PySide6.QtWidgets import QMessageBox
+
+            QMessageBox.warning(self, "Případ nelze vytvořit", str(error))
+            return
+        self._refresh_cases()
+        from PySide6.QtWidgets import QMessageBox
+
+        QMessageBox.information(
+            self,
+            "Případ vytvořen",
+            f"UUID: {record.case_uuid}",
+        )
 
     def _build_module_notice(self, title: str) -> QWidget:
         notice = QFrame()
