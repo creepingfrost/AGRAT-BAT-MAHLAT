@@ -1,6 +1,6 @@
 """Case-domain contracts shared by the GUI, CLI, and persistence adapters."""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import StrEnum
 from typing import Annotated
 
@@ -83,4 +83,4 @@ class CaseRecord(BaseModel):
 def utc_now() -> datetime:
     """Return an aware UTC timestamp for an explicitly created domain record."""
 
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
