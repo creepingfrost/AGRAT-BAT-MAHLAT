@@ -20,6 +20,7 @@ def test_window_uses_runtime_status_and_branding(qt_app: QApplication) -> None:
     assert window.windowTitle() == "AGRAT – BAT MAHLAT"
     assert window.runtime_status.version == "test-version"
     assert window.minimumWidth() >= 800
+    assert not window.windowIcon().isNull()
     window.close()
 
 
