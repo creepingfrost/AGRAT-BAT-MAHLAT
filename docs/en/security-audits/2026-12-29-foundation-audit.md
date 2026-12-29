@@ -5,7 +5,7 @@
 **Scope:** current implementation foundation on the `main` branch  
 **Type:** internal bug-bounty-style security review  
 **Method:** static review of source code, configuration, tests, and CI; review of the security architecture design  
-**Status:** CI for commit `2cdfd5cf43431a6a2da95b6ca998d1475281a72c` passed; five technical findings were fixed or mitigated and verified, while four process/architecture items remain open or deferred.
+**Status:** CI for current commit `dceefbdd38b097a2bcd602d792a7d895c2f0a255` passed; five technical findings were fixed or mitigated and verified, while four process/architecture items remain open or deferred.
 
 ## 1. Executive summary
 
@@ -51,7 +51,7 @@ No remotely exploitable application vulnerability was confirmed within the curre
 - Android/iOS acquisition was not tested because it is not implemented;
 - runtime behavior on a physical device was not tested;
 - EXE signing or distribution was not tested because no release package exists;
-- CI run `52577370385` for commit `2cdfd5cf43431a6a2da95b6ca998d1475281a72c` completed with SUCCESS. Ruff format, Ruff lint, mypy, pip-audit, and pytest all passed. A total of 22 tests ran with 93.37 % coverage. pip-audit found no known vulnerabilities. This verifies the pytest and Qt system-library fixes on this CI runner. Actions were then updated to verified v7 SHAs; CI for the new commit `dceefbdd38b097a2bcd602d792a7d895c2f0a255` must be checked separately. Windows GUI runtime still requires separate visual verification.
+- CI run `52577866403` for current commit `dceefbdd38b097a2bcd602d792a7d895c2f0a255` completed with SUCCESS. Ruff format, Ruff lint, mypy, pip-audit, and pytest all passed. A total of 22 tests ran with 93.37 % coverage. pip-audit found no known vulnerabilities. The updated Actions v7, headless Qt runtime libraries, and SVG icon resource test are also verified on this runner. Windows GUI runtime still requires separate visual verification.
 
 ## 3. Findings
 

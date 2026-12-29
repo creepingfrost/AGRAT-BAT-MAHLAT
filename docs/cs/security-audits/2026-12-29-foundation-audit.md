@@ -5,7 +5,7 @@
 **Rozsah:** aktuální implementační základ na větvi `main`  
 **Typ:** interní bezpečnostní review ve stylu bug bounty  
 **Metoda:** statická kontrola zdrojového kódu, konfigurace, testů a CI; kontrola návrhového bezpečnostního modelu  
-**Stav:** CI pro commit `2cdfd5cf43431a6a2da95b6ca998d1475281a72c` úspěšné; pět technických nálezů opraveno nebo mitigováno a ověřeno, čtyři procesní/architektonické body zůstávají otevřené nebo odložené.
+**Stav:** CI pro aktuální commit `dceefbdd38b097a2bcd602d792a7d895c2f0a255` úspěšné; pět technických nálezů opraveno nebo mitigováno a ověřeno, čtyři procesní/architektonické body zůstávají otevřené nebo odložené.
 
 ## 1. Shrnutí
 
@@ -51,7 +51,7 @@ V aktuálním rozsahu nebyla potvrzena vzdáleně zneužitelná aplikační zran
 - nebyla testována akvizice Android/iOS, protože není implementována;
 - nebyla provedena analýza runtime chování na fyzickém zařízení;
 - nebyl ověřen podpis nebo distribuce EXE, protože release balíček neexistuje;
-- CI run `52577370385` pro commit `2cdfd5cf43431a6a2da95b6ca998d1475281a72c` skončilo SUCCESS. Ruff format, Ruff lint, mypy, pip-audit i pytest prošly. Bylo spuštěno 22 testů s coverage 93,37 %. pip-audit nenašel známé zranitelnosti. Tím je ověřena oprava pytest a systémových Qt knihoven pro tento CI runner. Následně byly Actions aktualizovány na ověřené v7 SHA; CI pro nový commit `dceefbdd38b097a2bcd602d792a7d895c2f0a255` je nutné ověřit zvlášť. Windows GUI runtime stále čeká na samostatné vizuální ověření.
+- CI run `52577866403` pro aktuální commit `dceefbdd38b097a2bcd602d792a7d895c2f0a255` skončilo SUCCESS. Ruff format, Ruff lint, mypy, pip-audit i pytest prošly. Bylo spuštěno 22 testů s coverage 93,37 %. pip-audit nenašel známé zranitelnosti. Ověřeny jsou také nové Actions v7, headless Qt runtime knihovny a test vykreslení SVG ikony. Windows GUI runtime stále čeká na samostatné vizuální ověření.
 
 ## 3. Nálezy
 
