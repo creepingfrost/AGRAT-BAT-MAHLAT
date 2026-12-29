@@ -66,8 +66,8 @@ Diagram představuje logické vztahy, nikoli schválený procesní protokol nebo
 | Acquisition Adapters | získat dostupná data přes povolená rozhraní | root, jailbreak, skryté sledování nebo neoprávněný přístup |
 | Evidence Management | ingest, neměnnost originálu, pracovní kopie, chain of custody | přepsat originální důkaz analytickým výstupem |
 | Artifact Analysis | parsování a normalizace artefaktů | vydávat odvozenou hodnotu za původní záznam |
-| Threat Intelligence | lokální CTI/CVE data, pravidla a indikátory | automaticky útočit na cílové zařízení |
-| Correlation Engine | vztahy, časové osy, hypotézy a provenience | zaměnit korelaci za kauzalitu nebo identitu |
+| [Intelligence Engine](intelligence-engine.md) | lokální CTI/CVE data, pravidla a indikátory | automaticky útočit na cílové zařízení |
+| [Correlation Engine](correlation-engine.md) | vztahy, časové osy, hypotézy a provenience | zaměnit korelaci za kauzalitu nebo identitu |
 | Reporting | reprodukovatelné reporty a limity analýzy | skrýt neznámé nebo nepotvrzené výsledky |
 
 ## 5. Hlavní datový tok
