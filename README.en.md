@@ -26,7 +26,7 @@
 ---
 
 > [!IMPORTANT]
-> **Current status:** AGRAT is in the FOUNDATION phase. The current implementation includes an installable Python package and a basic CLI. The graphical interface, case management, evidence acquisition, and mobile analysis have not been implemented yet.
+> **Current status:** AGRAT is in the FOUNDATION phase. The project is incrementally building a locally operated platform for mobile intelligence, digital forensics, and security research. The current distribution includes an installable Python package and a basic command-line interface.
 
 ## Run from GitHub (Windows PowerShell)
 
@@ -92,7 +92,7 @@ python -m pip install -e .
 - `agrat status` – show implementation status and available capabilities.
 - `agrat version` – show the package version.
 
-**Important:** the current CLI is an early development build. It does not analyze devices, create cases, or acquire evidence. These capabilities will be added in later stages.
+The platform is being developed in successive stages. The current commands let you verify the installation, version, and status of the application foundation.
 
 ## About the project
 
