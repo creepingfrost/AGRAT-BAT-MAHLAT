@@ -18,7 +18,9 @@ def test_version_command_returns_package_version() -> None:
     result = runner.invoke(app, ["version"])
 
     assert result.exit_code == 0
-    assert result.output.strip() == "0.1.0-dev"
+    from importlib.metadata import version as distribution_version
+
+    assert result.output.strip() == distribution_version("agrat-bat-mahlat")
 
 
 def test_help_is_available_without_running_commands() -> None:
