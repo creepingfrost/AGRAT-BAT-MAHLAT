@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from datetime import datetime
 from uuid import uuid4
 
 from agrat.domain import CaseAuthorization, CaseRecord, CaseStatus, parse_case_uuid, utc_now
