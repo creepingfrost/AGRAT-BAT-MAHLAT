@@ -66,8 +66,8 @@ The diagram describes logical relationships, not an approved process protocol or
 | Acquisition Adapters | acquire available data through permitted interfaces | use root, jailbreak, covert surveillance, or unauthorized access |
 | Evidence Management | ingest, original preservation, working copies, chain of custody | overwrite original evidence with analytical output |
 | Artifact Analysis | parse and normalize artifacts | present a derived value as an original record |
-| Threat Intelligence | local CTI/CVE data, rules, and indicators | automatically attack a target device |
-| Correlation Engine | relationships, timelines, hypotheses, and provenance | equate correlation with causation or identity |
+| [Intelligence Engine](intelligence-engine.md) | local CTI/CVE data, rules, and indicators | automatically attack a target device |
+| [Correlation Engine](correlation-engine.md) | relationships, timelines, hypotheses, and provenance | equate correlation with causation or identity |
 | Reporting | reproducible reports and analysis limitations | conceal unknown or unconfirmed results |
 
 ## 5. Primary data flow
