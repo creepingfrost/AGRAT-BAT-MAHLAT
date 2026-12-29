@@ -17,6 +17,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QLineEdit,
     QMainWindow,
+    QMessageBox,
     QPushButton,
     QScrollArea,
     QTableWidget,
@@ -360,17 +361,18 @@ class MainWindow(QMainWindow):
 
         values = {key: field.text().strip() for key, field in fields.items()}
         if any(not value for value in values.values()):
+            QMessageBox.warning(
+                self,
+                "Neúplný formulář",
+                "Vyplň všechna pole. Případ nebyl vytvořen.",
+            )
             return
         try:
             record = get_case_service().create(**values)
         except (ValueError, RuntimeError) as error:
-            from PySide6.QtWidgets import QMessageBox
-
             QMessageBox.warning(self, "Případ nelze vytvořit", str(error))
             return
         self._refresh_cases()
-        from PySide6.QtWidgets import QMessageBox
-
         QMessageBox.information(
             self,
             "Případ vytvořen",
