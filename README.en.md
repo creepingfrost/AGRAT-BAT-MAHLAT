@@ -6,7 +6,7 @@
 
 <p><em>A modular, locally operated platform for acquiring, preserving, analyzing, and correlating digital traces.</em></p>
 
-<img src="assets/branding/agrat-logo.svg" alt="AGRAT – BAT MAHLAT" width="220">
+<img src="assets/branding/agrat-icon.svg" alt="AGRAT application icon" width="144">
 
 <p>
 <img alt="Project: Foundation build" src="https://img.shields.io/badge/Project-Foundation_build-172554?style=flat-square">
