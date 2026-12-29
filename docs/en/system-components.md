@@ -2,7 +2,7 @@
 
 **Version:** 0.2  
 **Status:** DRAFT – logical design with the technology foundation approved in ADR-003  
-**Based on:** Product Scope 0.1, ADR-001, ADR-002, ADR-003
+**Based on:** Product Scope 0.2, ADR-001, ADR-002, ADR-003, ADR-004
 
 ## 1. Purpose
 
@@ -97,7 +97,13 @@ Normalizes events into a common timeline. It preserves the original timestamp, o
 
 ### 4.9 Evidence Management
 
-Manages original data, working copies, cryptographic hashes, manifests, access history, and chain of custody. Analytical modules operate on controlled working copies, not on an uncontrolled mutable original.
+Manages original data, working copies, cryptographic hashes, provenance, audit events, and chain of custody. Under ADR-004, both metadata and binary contents of original evidence and working copies are stored as records in the local SQLite database; a separate external evidence file store is not AGRAT's primary storage.
+
+Original evidence content is immutable with respect to ordinary analytical operations after ingestion. Analytical modules operate only on separate, recorded working copies. Every working copy must be traceably linked to its source evidence, with its creation method and timestamp recorded.
+
+When storing binary content, Evidence Management must coordinate BLOB data and related metadata writes within a SQLite transaction. Large files must use streamed or incremental processing; the entire content must not be loaded into memory without a justified need. An acquisition error or interruption must not create a record that appears to represent fully ingested evidence.
+
+The specific table schema, separation of original and working-copy records, BLOB API, size limits, and backup/recovery strategy remain open.
 
 ### 4.10 Reporting Engine
 
@@ -109,11 +115,11 @@ A separate environment for authorized vulnerability research. It must have its o
 
 ## 5. Data Layer
 
-SQLite is the approved local database for structured operational and analytical data. Pydantic validates data structures at module boundaries and during import/export.
+SQLite is the approved local database for structured operational and analytical data as well as binary evidence file contents. Under ADR-004, original evidence and working copies are stored as BLOBs directly in SQLite; the database is the primary case data container. Pydantic validates data structures at module boundaries and during import/export.
 
-This decision does not, by itself, specify the database schema, migrations, indexing, data directory locations, or storage method for large evidence files. These matters will be addressed separately.
+The approved choice of BLOB storage in SQLite does not mean that the specific schema has already been designed. Tables, relationships, indexing, migrations, size rules, and the lifecycle of BLOB records will be addressed separately. Large evidence files require a design for incremental reads and writes and validation of their impact on memory, performance, WAL, checkpointing, backup, and recovery.
 
-Original evidence files and working analytical data must remain logically separated. Cryptographic operations use the Cryptography library, but the specific algorithm policy and key management require a separate decision.
+Original evidence content and working copies must remain logically and access-control separated. Cryptographic operations use the Cryptography library, but the specific algorithm policy and key management require a separate decision.
 
 ## 6. Logical Workflow
 
@@ -121,7 +127,7 @@ Original evidence files and working analytical data must remain logically separa
 2. The Application Core and Policy Enforcement validate authorization and scope.
 3. Device Intelligence identifies available technical information.
 4. The Acquisition Engine evaluates supported and authorized methods.
-5. Acquired data is transferred to Evidence Management and its integrity is verified.
+5. Acquired data is transferred to Evidence Management; binary content and related metadata are stored transactionally in SQLite, and integrity is verified.
 6. Analytical modules process working copies.
 7. The Correlation Engine links relevant findings.
 8. The Timeline Engine creates a temporal reconstruction.
@@ -132,7 +138,8 @@ Original evidence files and working analytical data must remain logically separa
 
 - The GUI and CLI access functionality through a shared application interface.
 - Acquisition and analytical operations are subject to Policy Enforcement.
-- Original evidence is separated from working copies.
+- Original evidence is separated from working copies in SQLite at the data-model and access-control levels.
+- Evidence metadata and binary contents are stored in SQLite in accordance with ADR-004.
 - Every module output must be traceable and versioned.
 - An unknown or unavailable state must not automatically be treated as secure.
 - Laboratory research is separated from investigative cases.
@@ -140,7 +147,8 @@ Original evidence files and working analytical data must remain logically separa
 
 ## 8. Open Technical Decisions
 
-- Database schema, migrations, indexing, and retention.
+- Database schema, migrations, indexing, retention, and BLOB record lifecycle.
+- Incremental BLOB I/O, backup, recovery, WAL, and large-database handling strategy.
 - Internal APIs and communication model between the application core and mobile adapters.
 - Analytical module isolation and execution.
 - Encryption, key management, backup, and recovery.
@@ -150,4 +158,4 @@ Original evidence files and working analytical data must remain logically separa
 
 ## 9. Status
 
-DRAFT 0.2. The logical design is aligned with the technology foundation approved in ADR-003. Remaining implementation details are subject to separate decisions.
+DRAFT 0.3. The logical design is aligned with the technology foundation approved in ADR-003 and the evidence storage decision in ADR-004. Remaining implementation details are subject to separate decisions.
