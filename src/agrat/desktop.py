@@ -15,7 +15,6 @@ from PySide6.QtWidgets import (
     QMainWindow,
     QPushButton,
     QScrollArea,
-    QSizePolicy,
     QVBoxLayout,
     QWidget,
 )
@@ -181,6 +180,10 @@ class MainWindow(QMainWindow):
         layout.addWidget(phase)
         version = _label(f"v{self.runtime_status.version}", "muted")
         layout.addWidget(version)
+        copy_button = QPushButton("Kopírovat diagnostiku")
+        copy_button.setObjectName("utilityButton")
+        copy_button.clicked.connect(self._copy_status)
+        layout.addWidget(copy_button)
         return bar
 
     def _clear_page(self) -> None:
@@ -193,6 +196,7 @@ class MainWindow(QMainWindow):
     def _show_page(self, key: str) -> None:
         module = MODULE_BY_KEY[key]
         self._current_page = key
+        self.current_page_title = module.title
         for nav_key, button in self._navigation.items():
             button.setChecked(nav_key == key)
 
