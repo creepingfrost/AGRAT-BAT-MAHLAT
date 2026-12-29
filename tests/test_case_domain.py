@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from uuid import UUID
 
 import pytest
@@ -19,7 +19,7 @@ def valid_authorization(**overrides) -> CaseAuthorization:
         "reference": "AUTH-2026-001",
         "scope": "Analysis of the explicitly listed test device and supplied exports",
         "authorized_by": "Security owner",
-        "verified_at": datetime(2026, 12, 29, 12, 0, tzinfo=timezone.utc),
+        "verified_at": datetime(2026, 12, 29, 12, 0, tzinfo=UTC),
     }
     values.update(overrides)
     return CaseAuthorization(**values)
