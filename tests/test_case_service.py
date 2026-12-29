@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 
 from agrat.case_service import (
@@ -12,7 +14,7 @@ from agrat.storage import CaseDatabase
 
 
 @pytest.fixture
-def service(tmp_path) -> CaseService:
+def service(tmp_path: Path) -> CaseService:
     return CaseService(CaseDatabase(tmp_path / "test-cases.sqlite3"))
 
 
@@ -89,7 +91,7 @@ def test_database_schema_is_versioned(service: CaseService) -> None:
         assert connection.execute("PRAGMA user_version").fetchone()[0] == 1
 
 
-def test_database_is_created_only_under_requested_path(tmp_path) -> None:
+def test_database_is_created_only_under_requested_path(tmp_path: Path) -> None:
     path = tmp_path / "isolated" / "beta.sqlite3"
     database = CaseDatabase(path)
 
