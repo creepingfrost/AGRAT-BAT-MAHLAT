@@ -308,6 +308,48 @@ Graf může shrnout existenci podpůrných a rozporných podkladů, ale nesmí j
 
 Uživatel zvolil tuto variantu dne 2026-12-29. Tato volba schvaluje víceúrovňový přístup a výše uvedené zásady hodnocení jako návrhový směr. **Neschvaluje tím automaticky celé ADR-005, fyzické databázové schéma, konkrétní algoritmus skórování ani automatizované rozhodování.**
 
+## Barevná sémantika analytických výstupů – uživatelem schválený směr
+
+AGRAT bude používat jednotný, sémanticky konzistentní barevný systém pro rychlejší orientaci v grafu vztahů, časové ose, seznamech nálezů, detailech důkazů, CLI a exportovaných reportech. Barva je doplňkový vizuální signál; nikdy nenahrazuje textový stav, vysvětlení ani provenienci.
+
+### Úrovně hodnocení vztahů
+
+| Úroveň | Výchozí barva | Význam |
+|---|---|---|
+| `CONFIRMED` | Zelená `#16845B` | Potvrzený vztah v přesně vymezeném rozsahu |
+| `STRONGLY_SUPPORTED` | Modrá `#2878C8` | Silně podložený vztah |
+| `PROBABLE` | Oranžová `#D99A20` | Pravděpodobný, stále pracovní závěr |
+| `WEAK` | Neutrální šedá `#788493` | Slabá nebo omezená podpora |
+| `REFUTED` | Červená `#C44848` | Vyvrácené tvrzení v určeném rozsahu |
+
+Jde o výchozí sémantické barvy, nikoli o neměnné barvy konkrétního widgetu. GUI musí zvolené barvy převést na vhodné popředí, pozadí, okraje a stavy pro světlý i tmavý motiv. Kontrast textu a důležitých grafických prvků musí být ověřen proti příslušným požadavkům přístupnosti před implementačním uzavřením design systému.
+
+### Role důkazních podkladů
+
+Role podkladu vůči konkrétnímu tvrzení je samostatná dimenze a nesmí být zaměněna za úroveň hodnocení vztahu:
+
+| Role | Vizuální vodítko |
+|---|---|
+| `SUPPORTING` | Zelený symbol `+` a textový štítek |
+| `CONTRADICTING` | Červený symbol `−` a textový štítek |
+| `CONTEXTUAL` | Modrý symbol `i` a textový štítek |
+| `INCONCLUSIVE` | Neutrální symbol `?` a textový štítek |
+
+Barva role podkladu nesmí přepsat barvu ani význam úrovně vztahu. Například vztah `PROBABLE` může současně obsahovat podpůrné i rozporné podklady. Rozpor musí zůstat viditelný a nesmí být skryt souhrnným skóre.
+
+### Pravidla použití a přístupnosti
+
+- Barva nikdy nesmí být jediným prostředkem kódování. Každý stav musí mít také čitelný textový štítek a podle kontextu symbol, tvar, vzor nebo jiný nebarevný rozdíl.
+- Legenda musí být dostupná v grafu, časové ose, seznamech, detailech a reportech, kde se barevné rozlišení používá.
+- Barevné rozlišení musí zůstat srozumitelné při tisku v odstínech šedi a při běžných typech poruch barevného vidění.
+- Neznámé, nedostupné nebo nevyhodnocené údaje musí používat neutrální prezentaci a explicitní textový stav; nesmějí být vizuálně zaměněny za `WEAK`, `REFUTED` ani bezpečný výsledek.
+- Konflikt mezi podklady musí být možné rozpoznat i bez barev, například samostatným indikátorem konfliktu a počtem/typem podkladů.
+- V CLI se barvy použijí pouze tam, kde je podporuje terminál. Výstup musí respektovat režim bez barev, například `NO_COLOR`, přesměrování do souboru a neinteraktivní běh.
+- Exporty musí zachovat textové hodnoty a legendu; barva nesmí být jedinou informací přenesenou do PDF nebo jiného formátu.
+- Barvy nesmějí vyjadřovat právní závěr, míru viny ani automatickou jistotu nad rámec definované úrovně podpory tvrzení.
+
+Tento vizuální směr uživatel schválil dne 2026-12-29. Schválení se vztahuje na sémantické rozlišení a uvedenou výchozí paletu; neznamená schválení kompletního design systému, finálních kontrastních tokenů, konkrétního GUI widgetu ani implementace.
+
 ## Zásady, které musí konečný návrh zachovat
 
 - Každá událost musí být dohledatelná ke konkrétnímu zdroji a důkaznímu artefaktu, pokud existuje.

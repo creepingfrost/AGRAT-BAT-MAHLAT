@@ -308,6 +308,48 @@ The levels are an analytical mechanism for transparently expressing the degree o
 
 The user selected this option on 2026-12-29. This selection approves the multi-level approach and the assessment principles above as the design direction. **It does not automatically approve all of ADR-005, the physical database schema, a specific scoring algorithm, or automated decision-making.**
 
+## Color Semantics for Analytical Outputs – User-Approved Direction
+
+AGRAT will use a consistent semantic color system to improve orientation across the relationship graph, timeline, finding lists, evidence details, CLI, and exported reports. Color is a supplementary visual cue; it must never replace a textual state, explanation, or provenance.
+
+### Relationship Assessment Levels
+
+| Level | Default color | Meaning |
+|---|---|---|
+| `CONFIRMED` | Green `#16845B` | Confirmed relationship within a precisely defined scope |
+| `STRONGLY_SUPPORTED` | Blue `#2878C8` | Strongly supported relationship |
+| `PROBABLE` | Orange `#D99A20` | Probable, still provisional analytical conclusion |
+| `WEAK` | Neutral gray `#788493` | Weak or limited support |
+| `REFUTED` | Red `#C44848` | Refuted claim within the specified scope |
+
+These are default semantic colors, not immutable colors for a particular widget. The GUI must map them to appropriate foreground, background, border, and state treatments for both light and dark themes. Text and meaningful graphical contrast must be checked against the applicable accessibility requirements before the design system is finalized for implementation.
+
+### Evidence Material Roles
+
+The role of material in relation to a specific claim is a separate dimension and must not be confused with the relationship assessment level:
+
+| Role | Visual cue |
+|---|---|
+| `SUPPORTING` | Green `+` symbol and text label |
+| `CONTRADICTING` | Red `−` symbol and text label |
+| `CONTEXTUAL` | Blue `i` symbol and text label |
+| `INCONCLUSIVE` | Neutral `?` symbol and text label |
+
+A material-role color must not override the color or meaning of the relationship assessment level. For example, a `PROBABLE` relationship may have both supporting and contradicting material. Contradiction must remain visible and must not be hidden by an aggregate score.
+
+### Usage and Accessibility Rules
+
+- Color must never be the sole means of encoding information. Every state must also have a readable text label and, where appropriate, a symbol, shape, pattern, or other non-color distinction.
+- A legend must be available in the graph, timeline, lists, details, and reports wherever color differentiation is used.
+- Color differentiation must remain understandable in grayscale print and for common forms of color-vision deficiency.
+- Unknown, unavailable, or unevaluated data must use a neutral presentation and an explicit textual state; it must not be visually confused with `WEAK`, `REFUTED`, or a safe result.
+- Conflicts between material items must be recognizable without color, for example through a separate conflict indicator and the number/type of material items.
+- CLI colors must be used only where supported by the terminal. Output must respect no-color mode, such as `NO_COLOR`, redirection to a file, and non-interactive execution.
+- Exports must preserve textual values and the legend; color must not be the only information carried into PDF or another format.
+- Colors must not express a legal conclusion, degree of guilt, or automatic certainty beyond the defined level of support for the claim.
+
+The user approved this visual direction on 2026-12-29. Approval covers the semantic distinctions and the default palette above; it does not approve the complete design system, final contrast tokens, a specific GUI widget, or implementation.
+
 ## Principles the Final Design Must Preserve
 
 - Every event must be traceable to a specific source and evidence artifact, where one exists.
