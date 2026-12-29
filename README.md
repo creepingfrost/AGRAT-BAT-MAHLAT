@@ -10,7 +10,7 @@ AGRAT je navrhovaná modulární platforma pro mobilní digitální forenziku, a
 
 - Česká dokumentace: [docs/cs/](docs/cs/)
 - English documentation: [docs/en/](docs/en/)
-- Architektonická rozhodnutí: [docs/decisions/](docs/decisions/)
+- Architektonická rozhodnutí: [docs/cs/decisions/](docs/cs/decisions/) and [docs/en/decisions/](docs/en/decisions/)
 
 ## Zásady práce s dokumentací
 
