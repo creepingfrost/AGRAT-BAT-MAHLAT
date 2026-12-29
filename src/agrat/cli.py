@@ -134,7 +134,7 @@ def show_case(case_uuid: str) -> None:
 @case_app.command("set-status")
 def set_case_status(
     case_uuid: str,
-    status: CaseStatus = typer.Argument(...),
+    status: CaseStatus,
 ) -> None:
     """Apply a permitted case lifecycle transition."""
 
