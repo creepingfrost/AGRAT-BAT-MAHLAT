@@ -74,9 +74,7 @@ def case_database_path() -> None:
 def create_case(
     title: str = typer.Option(..., prompt=True, help="Short case title."),
     purpose: str = typer.Option(..., prompt=True, help="Purpose of the test case."),
-    authorization_basis: str = typer.Option(
-        ..., prompt=True, help="Declared authorization basis."
-    ),
+    authorization_basis: str = typer.Option(..., prompt=True, help="Declared authorization basis."),
     authorization_reference: str = typer.Option(
         ..., prompt=True, help="Reference to the authorization record."
     ),
@@ -86,9 +84,7 @@ def create_case(
     authorized_by: str = typer.Option(
         ..., prompt=True, help="Person or role declaring authorization."
     ),
-    responsible_analyst: str = typer.Option(
-        ..., prompt=True, help="Responsible analyst."
-    ),
+    responsible_analyst: str = typer.Option(..., prompt=True, help="Responsible analyst."),
 ) -> None:
     """Create a local metadata-only case."""
 
