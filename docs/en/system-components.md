@@ -12,7 +12,7 @@
 
 ---
 
-**Version:** 0.4  
+**Version:** 0.5  
 **Status:** DRAFT – logical design with the technology foundation approved in ADR-003  
 **Based on:** Product Scope 0.2, ADR-001, ADR-002, ADR-003, ADR-004, ADR-005
 
@@ -85,9 +85,11 @@ Acquisition outcomes must distinguish at least complete, partial, failed, and un
 
 Standard workflows do not assume rooting, jailbreaking, bootloader unlocking, or modification of protected system components.
 
-### 4.6 Intelligence Engines
+### 4.6 Intelligence Engine
 
-Specialized modules for:
+Processes authorized artifacts and locally imported threat-intelligence sources. It is responsible for input validation, parsing, normalization, enrichment, analytical findings, and their provenance. The detailed logical design is documented in [Intelligence Engine](intelligence-engine.md).
+
+Specialized analytical modules include:
 - Bluetooth Intelligence;
 - Location Intelligence;
 - Telecom Metadata Analysis;
@@ -95,19 +97,17 @@ Specialized modules for:
 - Vulnerability Intelligence;
 - Spyware Detection.
 
-Each module must define data inputs, outputs, supported formats, required capabilities, limitations, analytical rule version, and result reproducibility method.
+Each module must define its data inputs and outputs, supported formats, required capabilities, limitations, rule version, and result reproducibility method. CTI import is performed through controlled local packages; automatic network retrieval and uploading case data are not part of baseline operation.
 
-### 4.7 Intelligence Correlation Engine
+### 4.7 Correlation Engine
 
-Links findings from multiple sources. Every correlation must preserve references to input artifacts, the linking rule or method, confidence level, and relevant alternative explanations.
+Connects normalized events, entities, artifacts, and analytical findings from multiple sources. It is responsible for candidate relationships, temporal correlations, contradictions, deduplication, and traceable relationship explanations. The detailed logical design is documented in [Correlation Engine](correlation-engine.md).
 
-Correlation alone is not proof of a person's identity, device ownership, or physical presence at a location.
+Every derived relationship must preserve references to input artifacts, the linking rule or method, provenance, and verification state. Correlation alone is not proof of a person's identity, device ownership, or physical presence at a location.
 
-### 4.7a Graph Relationship Layer
+#### 4.7.1 Graph Relationship Layer
 
-### Graph Relationship Layer
-
-The Intelligence Correlation Engine will support a graph representation of relationships over authoritative records in SQLite. Nodes reference entities, events, evidence, and analytical findings through their stable UUIDs. Typed edges preserve relationship semantics, provenance, temporal validity, derivation method, and verification state. The graph layer is not a separate database and does not duplicate binary evidence content.
+The graph layer is a logical representation of relationships over authoritative records in SQLite. Nodes reference entities, events, evidence, and analytical findings through stable UUIDs. Typed edges preserve relationship semantics, provenance, temporal validity, derivation method, and verification state. The graph layer is not a separate database and does not duplicate binary evidence content.
 
 The GUI will provide an interactive relationship explorer inspired by Obsidian: expanding neighboring nodes, filtering, and navigation between the graph, timeline, and evidence detail. The graph is an analytical projection; visual proximity alone is not proof of causation or identity. The exact node and edge schema and rendering technology remain open.
 
