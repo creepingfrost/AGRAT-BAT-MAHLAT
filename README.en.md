@@ -1,26 +1,89 @@
+<div align="center">
+
 # AGRAT – BAT MAHLAT
 
-**Project status:** documentation and architecture phase  
-**Documentation version:** 0.1 (working drafts)  
-**Languages:** Czech and English
+**Mobile Intelligence & Digital Forensics Platform**  
+*Mobilní intelligence a digitální forenzní platforma*
 
-AGRAT is a proposed modular platform for mobile digital forensics, security artifact analysis, threat intelligence, and correlation of digital traces.
+<img src="docs/assets/h5n1-research-mark.svg" alt="H5N1 Research" width="172">
+
+![Project: Architecture phase](https://img.shields.io/badge/Project-Architecture_phase-172554?style=flat-square) ![Documentation: Bilingual CS + EN](https://img.shields.io/badge/Documentation-Bilingual_CS_%2B_EN-2563eb?style=flat-square) ![Core: Python 3.13+](https://img.shields.io/badge/Core-Python_3.13%2B-3776ab?style=flat-square) ![Desktop: Windows](https://img.shields.io/badge/Desktop-Windows-0078d4?style=flat-square) ![Mobile targets: Android + iOS](https://img.shields.io/badge/Mobile_targets-Android_%2B_iOS-3a7d44?style=flat-square) ![Deployment: Local-first](https://img.shields.io/badge/Deployment-Local-first-0e8a70?style=flat-square) ![Database: SQLite](https://img.shields.io/badge/Database-SQLite-003b57?style=flat-square)
+
+[Česká dokumentace](README.md) · **English documentation**
+
+</div>
+
+---
+
+## Overview
+
+AGRAT is a proposed modular platform for mobile digital forensics, authorized digital data acquisition, security research, threat intelligence, and correlation of digital traces. Its purpose is to produce traceable, reproducible, and technically supported analytical outputs.
+
+> [!IMPORTANT]
+> AGRAT is in its documentation and architecture phase. The technologies and decisions listed here describe the approved design foundation, not a completed or released application. Implementation achievements, test results, and security certifications must not be claimed without verifiable evidence.
+
+> [!TIP]
+> **AGRAT principle:** every finding must be traceable to its source, acquisition method, and analytical procedure. An unknown or inaccessible value is not confirmation of a secure state.
 
 ## Documentation
 
-- Czech documentation: [docs/cs/](docs/cs/)
-- English documentation: [docs/en/](docs/en/)
-- Architecture decisions: [docs/cs/decisions/](docs/cs/decisions/) and [docs/en/decisions/](docs/en/decisions/)
+| Area | Czech | English |
+|---|---|---|
+| Product scope | [Rozsah produktu](docs/cs/product-scope.md) | [Product scope](docs/en/product-scope.md) |
+| System components | [Systémové komponenty](docs/cs/system-components.md) | [System components](docs/en/system-components.md) |
+| Architecture decisions | [ADR index](docs/cs/decisions/) | [ADR index](docs/en/decisions/) |
 
-## Documentation principles
+### Architecture decisions
+
+| ADR | Topic | Status |
+|---|---|---|
+| [ADR-001](docs/en/decisions/ADR-001-platform-strategy.md) | Target platforms | ![Status: Approved](https://img.shields.io/badge/Status-Approved-2ea44f?style=flat-square) |
+| [ADR-002](docs/en/decisions/ADR-002-deployment-model.md) | Fully local operation | ![Status: Approved](https://img.shields.io/badge/Status-Approved-2ea44f?style=flat-square) |
+| [ADR-003](docs/en/decisions/ADR-003-technology-foundation.md) | Technology foundation | ![Status: Approved](https://img.shields.io/badge/Status-Approved-2ea44f?style=flat-square) |
+| [ADR-004](docs/en/decisions/ADR-004-evidence-storage.md) | Evidence storage in SQLite BLOBs | ![Status: Approved](https://img.shields.io/badge/Status-Approved-2ea44f?style=flat-square) |
+| [ADR-005](docs/en/decisions/ADR-005-data-model.md) | Data model and relationship graph | ![Status: Proposed](https://img.shields.io/badge/Status-Proposed-8957e5?style=flat-square) |
+
+## Approved technology foundation
+
+| Layer | Technology |
+|---|---|
+| Application and analytical core | Python 3.13+ |
+| Windows GUI | PySide6 / Qt |
+| CLI | Typer + Rich |
+| Local database and evidence BLOBs | SQLite |
+| Data validation | Pydantic |
+| Cryptographic operations | Cryptography |
+| Android adapter | Kotlin |
+| iOS adapter | Swift |
+
+See [ADR-003](docs/en/decisions/ADR-003-technology-foundation.md) for technology responsibilities and boundaries.
+
+## Project principles
+
+- **Local operation:** normal workflows do not require a cloud service or remote server.
+- **Authorized acquisition:** data is acquired only through lawful and documented methods.
+- **Zero-root forensics:** normal analysis does not require root, jailbreak, or bootloader unlocking.
+- **Evidence integrity:** original evidence is separated from working copies and analytical interpretations.
+- **Provenance:** analytical relationships and conclusions must have traceable origins.
+- **Security boundaries:** active vulnerability research is isolated from acquisition and permitted only in an authorized laboratory.
+- **Explicit uncertainty:** inaccessible data and the absence of an indicator do not prove that compromise did not occur.
+
+## Documentation rules
 
 - Czech and English versions must be equivalent in scope and technical detail.
-- Technical decisions must be discussed before approval and recorded as ADRs.
-- Drafts are not automatically approved implementation specifications.
-- Every analytical conclusion must be traceable to its source and method.
-- Data acquisition must be authorized and respect the device security model.
-- Active vulnerability research is isolated and restricted to authorized laboratory environments.
+- Technical decisions are discussed first and recorded in ADRs.
+- A `PROPOSED` status is not approval; implementation specifications require the relevant decision.
+- Changes to one language version require review of its counterpart.
+- Badges and status indicators must reflect the actual repository state; unsupported claims are not allowed.
 
-## Current status
+## Current phase
 
-The project is defining its scope, architecture, security boundaries, and technical decisions. Implementation is not part of this repository phase.
+**Documentation and architecture.** Implementation is outside the scope of this phase. ADR-005 remains open, with its remaining topics subject to staged review and approval.
+
+---
+
+<div align="center">
+
+**AGRAT – BAT MAHLAT** · H5N1 Research Identity
+
+</div>
