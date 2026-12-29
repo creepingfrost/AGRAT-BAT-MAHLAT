@@ -1,5 +1,6 @@
 """Local SQLite storage for test-beta case metadata only."""
 
+# ruff: noqa: I001
 from __future__ import annotations
 
 import os
