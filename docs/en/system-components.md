@@ -1,8 +1,8 @@
 # AGRAT – System Components
 
-**Version:** 0.3  
+**Version:** 0.4  
 **Status:** DRAFT – logical design with the technology foundation approved in ADR-003  
-**Based on:** Product Scope 0.2, ADR-001, ADR-002, ADR-003, ADR-004
+**Based on:** Product Scope 0.2, ADR-001, ADR-002, ADR-003, ADR-004, ADR-005
 
 ## 1. Purpose
 
