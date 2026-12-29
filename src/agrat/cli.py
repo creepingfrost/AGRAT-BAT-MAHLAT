@@ -16,22 +16,38 @@ app = typer.Typer(
 console = Console()
 
 
+def _capability_label(available: bool) -> str:
+    """Render a capability flag consistently in the status command."""
+
+    return "available" if available else "not implemented"
+
+
 @app.command()
 def status() -> None:
     """Display the current implementation capabilities."""
 
-    status = get_runtime_status()
+    runtime_status = get_runtime_status()
     details = Table.grid(padding=(0, 2))
     details.add_column(style="bold")
     details.add_column()
-    details.add_row("Version", status.version)
-    details.add_row("Phase", status.phase)
-    details.add_row("Case storage", "not implemented")
-    details.add_row("Evidence acquisition", "not implemented")
+    details.add_row("Version", runtime_status.version)
+    details.add_row("Phase", runtime_status.phase)
+    details.add_row(
+        "Implementation",
+        _capability_label(runtime_status.implementation_ready),
+    )
+    details.add_row(
+        "Case storage",
+        _capability_label(runtime_status.case_storage_available),
+    )
+    details.add_row(
+        "Evidence acquisition",
+        _capability_label(runtime_status.evidence_acquisition_available),
+    )
     console.print(
         Panel(
             details,
-            title=f"[bold cyan]{status.application}[/bold cyan]",
+            title=f"[bold cyan]{runtime_status.application}[/bold cyan]",
             subtitle="Foundation build · no device access · no case data",
             border_style="blue",
         )
