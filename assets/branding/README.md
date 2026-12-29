@@ -16,7 +16,6 @@ AGRAT používá vlastní geometrický monogram „A“ doplněný motivem digit
 ### Soubory
 - `agrat-logo.svg` – škálovatelná vektorová značka pro dokumentaci a web.
 - `agrat-icon.svg` – samostatný symbol aplikace.
-- `agrat-logo.jpg` – schválená detailní obrazová varianta logotypu.
 - Windows ICO a rastrové exporty se připravují jako distribuční výstupy; nejsou zdrojem pravdy pro vektorovou podobu.
 
 ### Pravidla použití
@@ -42,7 +41,6 @@ AGRAT uses a custom geometric “A” monogram combined with a digital-globe mot
 ### Files
 - `agrat-logo.svg` – scalable vector identity for documentation and web use.
 - `agrat-icon.svg` – standalone application symbol.
-- `agrat-logo.jpg` – approved detailed raster wordmark artwork.
 - Windows ICO and raster exports are distribution outputs; they are not the source of truth for the vector identity.
 
 ### Usage rules
