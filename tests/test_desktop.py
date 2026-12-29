@@ -37,6 +37,7 @@ def test_copy_status_action_writes_real_diagnostics(qt_app: QApplication) -> Non
     assert "Case storage: DOSTUPNÉ" in copied
     window.close()
 
+
 def test_brand_icon_is_included_as_a_package_resource() -> None:
     from importlib.resources import files
 
