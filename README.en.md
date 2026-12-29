@@ -72,11 +72,11 @@ flowchart LR
 
 The Czech and English documentation are equivalent in scope and technical detail. The design documentation describes the target architecture, security model, and approved technical decisions.
 
-- [Product scope](docs/en/product-scope.md)
-- [System architecture](docs/en/architecture.md)
-- [Security model](docs/en/security.md)
-- [Data model](docs/en/data-model.md)
-- [Architecture decisions](docs/en/decisions/)
+- [Product scope](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/en/product-scope.md)
+- [System architecture](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/en/architecture.md)
+- [Security model](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/en/security.md)
+- [Data model](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/en/data-model.md)
+- [Architecture decisions](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/en/decisions/)
 
 ---
 

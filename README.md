@@ -72,11 +72,11 @@ flowchart LR
 
 Česká a anglická dokumentace jsou obsahově i technicky rovnocenné. Návrhová dokumentace popisuje cílovou architekturu, bezpečnostní model a schválená technická rozhodnutí.
 
-- [Rozsah produktu](docs/cs/product-scope.md)
-- [Architektura systému](docs/cs/architecture.md)
-- [Bezpečnostní model](docs/cs/security.md)
-- [Datový model](docs/cs/data-model.md)
-- [Architektonická rozhodnutí](docs/cs/decisions/)
+- [Rozsah produktu](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/product-scope.md)
+- [Architektura systému](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/architecture.md)
+- [Bezpečnostní model](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/security.md)
+- [Datový model](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/data-model.md)
+- [Architektonická rozhodnutí](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/blob/docs/foundation-draft/docs/cs/decisions/)
 
 ---
 
