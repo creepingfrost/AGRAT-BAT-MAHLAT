@@ -26,7 +26,7 @@
 ---
 
 > [!IMPORTANT]
-> **Aktuální stav:** AGRAT je ve fázi FOUNDATION. Aktuální implementace obsahuje instalovatelný Python balíček a základní CLI. Grafické rozhraní, správa případů, akvizice důkazů a mobilní analýza zatím implementovány nejsou.
+> **Aktuální stav:** AGRAT je ve fázi FOUNDATION. Projekt postupně buduje lokálně provozovanou platformu pro mobilní inteligenci, digitální forenziku a bezpečnostní výzkum. Aktuální distribuce obsahuje instalovatelný Python balíček a základní příkazové rozhraní.
 
 ## Spuštění z GitHubu (Windows PowerShell)
 
@@ -92,7 +92,7 @@ python -m pip install -e .
 - `agrat status` – stav implementace a dostupných schopností.
 - `agrat version` – verze balíčku.
 
-**Důležité:** současné CLI je základní vývojová verze. Neprovádí analýzu zařízení, nevytváří případy a nezískává důkazy. Tyto funkce budou doplňovány v dalších etapách.
+Platforma se rozvíjí po navazujících etapách. Aktuální příkazy umožňují ověřit instalaci, verzi a stav aplikačního základu.
 
 ## O projektu
 
