@@ -32,6 +32,8 @@ AGRAT je navrhovaná modulární platforma pro mobilní digitální forenziku, o
 | Rozsah produktu | [Rozsah produktu](docs/cs/product-scope.md) | [Product scope](docs/en/product-scope.md) |
 | Architektura | [Architektura](docs/cs/architecture.md) | [Architecture](docs/en/architecture.md) |
 | Bezpečnostní model | [Bezpečnost](docs/cs/security.md) | [Security](docs/en/security.md) |
+| Intelligence Engine | [Intelligence Engine](docs/cs/intelligence-engine.md) | [Intelligence Engine](docs/en/intelligence-engine.md) |
+| Correlation Engine | [Korelační engine](docs/cs/correlation-engine.md) | [Correlation Engine](docs/en/correlation-engine.md) |
 | Akviziční engine | [Akvizice](docs/cs/acquisition-engine.md) | [Acquisition engine](docs/en/acquisition-engine.md) |
 | Správa důkazů | [Správa důkazů](docs/cs/evidence-management.md) | [Evidence management](docs/en/evidence-management.md) |
 | Systémové komponenty | [Systémové komponenty](docs/cs/system-components.md) | [System components](docs/en/system-components.md) |
