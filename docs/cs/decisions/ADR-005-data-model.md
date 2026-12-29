@@ -93,6 +93,22 @@ JSON atributy mohou obsahovat například vlastnosti Bluetooth zařízení, GPS 
 
 Tento směr byl uživatelem vybrán při projednání ADR-005 dne 2026-12-29. **Neznamená však schválení celého hybridního databázového modelu ani konečného schématu.**
 
+## Identifikace záznamů – uživatelem zvolený směr
+
+Pro identifikaci databázových záznamů byl zvolen **hybridní model: interní číselné ID a externí UUID**.
+
+- SQLite bude používat interní celočíselný primární klíč pro efektivní lokální vazby a indexování.
+- Záznamy, které musí být jednoznačně odkazovatelné mimo konkrétní databázi, budou mít navíc UUID.
+- Externí reference, exporty, importy a výměna dat mezi nástroji budou používat UUID, nikoli interní číselné ID.
+- UUID musí být vytvořeno při vzniku záznamu a zůstat stabilní po celou dobu jeho životního cyklu.
+- Databázové unikátní omezení musí zabránit duplicitě UUID.
+- Import musí zachovat existující UUID a bezpečně řešit kolize; nesmí automaticky přepisovat již existující záznam.
+- Interní ID se nesmí považovat za globálně unikátní identifikátor ani používat jako trvalá externí reference.
+
+Tento přístup se má vztahovat na hlavní doménové a analytické záznamy, u nichž je potřeba stabilní externí identita. Konkrétní rozsah entit, UUID formát a pravidla importu/exportu budou upřesněny při návrhu schématu.
+
+Uživatel zvolil tuto variantu dne 2026-12-29. Jde o schválený směr identifikace, nikoli o schválení celého databázového schématu nebo ADR-005 jako celku.
+
 ## Zásady, které musí konečný návrh zachovat
 
 - Každá událost musí být dohledatelná ke konkrétnímu zdroji a důkaznímu artefaktu, pokud existuje.
