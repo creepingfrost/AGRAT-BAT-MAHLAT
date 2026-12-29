@@ -1,7 +1,7 @@
 # AGRAT – Architektura systému
 <p align="center"><img src="../assets/h5n1-research-mark.svg" alt="H5N1 Research" width="172"></p>
 
-<p align="center">![AGRAT: BAT MAHLAT](https://img.shields.io/badge/AGRAT-BAT_MAHLAT-172554?style=flat-square) ![Document: Draft](https://img.shields.io/badge/Document-Draft-d97706?style=flat-square) ![Docs: CS + EN](https://img.shields.io/badge/Docs-CS_%2B_EN-2563eb?style=flat-square) ![Core: Python 3.13+](https://img.shields.io/badge/Core-Python_3.13%2B-3776ab?style=flat-square) ![Database: SQLite](https://img.shields.io/badge/Database-SQLite-003b57?style=flat-square) ![Desktop: Windows](https://img.shields.io/badge/Desktop-Windows-0078d4?style=flat-square) ![Mobile: Android + iOS](https://img.shields.io/badge/Mobile-Android_%2B_iOS-3a7d44?style=flat-square)</p>
+<p align="center"><img alt="AGRAT: BAT MAHLAT" src="https://img.shields.io/badge/AGRAT-BAT_MAHLAT-172554?style=flat-square"> <img alt="Document: Draft" src="https://img.shields.io/badge/Document-Draft-d97706?style=flat-square"> <img alt="Docs: CS + EN" src="https://img.shields.io/badge/Docs-CS_%2B_EN-2563eb?style=flat-square"> <img alt="Core: Python 3.13+" src="https://img.shields.io/badge/Core-Python_3.13%2B-3776ab?style=flat-square"> <img alt="Database: SQLite" src="https://img.shields.io/badge/Database-SQLite-003b57?style=flat-square"> <img alt="Desktop: Windows" src="https://img.shields.io/badge/Desktop-Windows-0078d4?style=flat-square"> <img alt="Mobile: Android + iOS" src="https://img.shields.io/badge/Mobile-Android_%2B_iOS-3a7d44?style=flat-square"></p>
 
 <p align="center">[← Domů](../../README.md) · [Rozsah produktu](product-scope.md) · [Komponenty](system-components.md) · [🇬🇧 English](../en/architecture.md)</p>
 
