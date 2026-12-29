@@ -58,12 +58,22 @@ class CaseService:
             created_at=now,
         )
         timestamp = now.isoformat()
-        self.database.insert((
-            str(record.case_uuid), record.title, record.purpose, record.status.value,
-            authorization.basis, authorization.reference, authorization.scope,
-            authorization.authorized_by, authorization.verified_at.isoformat(),
-            record.responsible_analyst, timestamp, timestamp,
-        ))
+        self.database.insert(
+            (
+                str(record.case_uuid),
+                record.title,
+                record.purpose,
+                record.status.value,
+                authorization.basis,
+                authorization.reference,
+                authorization.scope,
+                authorization.authorized_by,
+                authorization.verified_at.isoformat(),
+                record.responsible_analyst,
+                timestamp,
+                timestamp,
+            )
+        )
         return record
 
     def list_cases(self) -> list[dict[str, str]]:
