@@ -5,7 +5,7 @@
 **Scope:** current implementation foundation on the `main` branch  
 **Type:** internal bug-bounty-style security review  
 **Method:** static review of source code, configuration, tests, and CI; review of the security architecture design  
-**Status:** partial fixes published; final CI run for commit `2cdfd5cf43431a6a2da95b6ca998d1475281a72c` is pending verification.
+**Status:** CI for commit `2cdfd5cf43431a6a2da95b6ca998d1475281a72c` passed; five technical findings were fixed or mitigated and verified, while four process/architecture items remain open or deferred.
 
 ## 1. Executive summary
 
@@ -51,7 +51,7 @@ No remotely exploitable application vulnerability was confirmed within the curre
 - Android/iOS acquisition was not tested because it is not implemented;
 - runtime behavior on a physical device was not tested;
 - EXE signing or distribution was not tested because no release package exists;
-- CI for commit `2cdfd5cf43431a6a2da95b6ca998d1475281a72c` must be evaluated separately. Previous runs established: strict mypy passed after its fix; pip-audit found pytest 8.4.2; GUI test collection stopped because `libEGL.so.1` was missing. The pytest and system-library fixes have been published, but their effectiveness is not yet confirmed.
+- CI run `52577370385` for commit `2cdfd5cf43431a6a2da95b6ca998d1475281a72c` completed with SUCCESS. Ruff format, Ruff lint, mypy, pip-audit, and pytest all passed. A total of 22 tests ran with 93.37 % coverage. pip-audit found no known vulnerabilities. This verifies the pytest and Qt system-library fixes on this CI runner; Windows GUI runtime still requires separate visual verification.
 
 ## 3. Findings
 
@@ -162,7 +162,7 @@ pip-audit compares installed versions with known advisories. It does not prove t
 
 **Severity:** LOW / build environment  
 **Category:** test environment reliability  
-**Status:** FIXED IN CI CONFIGURATION; pending final verification.
+**Status:** FIXED AND CI-VERIFIED.
 
 **Description**
 

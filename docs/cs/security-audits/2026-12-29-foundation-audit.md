@@ -5,7 +5,7 @@
 **Rozsah:** aktuální implementační základ na větvi `main`  
 **Typ:** interní bezpečnostní review ve stylu bug bounty  
 **Metoda:** statická kontrola zdrojového kódu, konfigurace, testů a CI; kontrola návrhového bezpečnostního modelu  
-**Stav:** dílčí opravy publikovány; finální CI běh pro commit `2cdfd5cf43431a6a2da95b6ca998d1475281a72c` probíhá / čeká na ověření.
+**Stav:** CI pro commit `2cdfd5cf43431a6a2da95b6ca998d1475281a72c` úspěšné; pět technických nálezů opraveno nebo mitigováno a ověřeno, čtyři procesní/architektonické body zůstávají otevřené nebo odložené.
 
 ## 1. Shrnutí
 
@@ -51,7 +51,7 @@ V aktuálním rozsahu nebyla potvrzena vzdáleně zneužitelná aplikační zran
 - nebyla testována akvizice Android/iOS, protože není implementována;
 - nebyla provedena analýza runtime chování na fyzickém zařízení;
 - nebyl ověřen podpis nebo distribuce EXE, protože release balíček neexistuje;
-- CI pro commit `2cdfd5cf43431a6a2da95b6ca998d1475281a72c` musí být vyhodnoceno samostatně. Předchozí běhy prokázaly: strict mypy po opravě prošlo; pip-audit našel pytest 8.4.2; GUI testy se zastavily na chybějící `libEGL.so.1`. Opravy verze pytest a systémových knihoven byly publikovány, ale jejich účinnost zatím není potvrzena.
+- CI run `52577370385` pro commit `2cdfd5cf43431a6a2da95b6ca998d1475281a72c` skončilo SUCCESS. Ruff format, Ruff lint, mypy, pip-audit i pytest prošly. Bylo spuštěno 22 testů s coverage 93,37 %. pip-audit nenašel známé zranitelnosti. Tím je ověřena oprava pytest a systémových Qt knihoven pro tento CI runner; Windows GUI runtime stále čeká na samostatné vizuální ověření.
 
 ## 3. Nálezy
 
@@ -162,7 +162,7 @@ pip-audit porovnává známé advisories s nainstalovanými verzemi. Neprokazuje
 
 **Závažnost:** LOW / build environment  
 **Kategorie:** test environment reliability  
-**Stav:** OPRAVENO V CI KONFIGURACI; čeká na finální ověření.
+**Stav:** OPRAVENO A OVĚŘENO CI.
 
 **Popis**
 

@@ -168,9 +168,9 @@ Před zápisem se načítá HEAD a SHA souborů. Změny se publikují přes oče
 
 Commit `fd4b1e21dd6bbe5de09e321364ae500e7b0ce349` přinesl opravu QApplication, PySide6-Essentials, připnutí Actions a pip-audit. Commit `5b20f7154db6c8db00826a974222c46cd52a51b4` přidal Dependabot a test package ikony. Následně byl upraven formát testu. CI následně odhalilo zranitelnost pytest 8.4.2 a chybějící systémovou knihovnu EGL v headless Ubuntu. Commit `2cdfd5cf43431a6a2da95b6ca998d1475281a72c` zvýšil minimální verzi pytest na 9.0.3, aktualizoval rozsahy pytest-cov/mypy/Rich, přidal Qt runtime knihovny a přeskočil vlastní editable balíček v pip-audit.
 
-Aktuální implementační HEAD při poslední aktualizaci poznámek: `2cdfd5cf43431a6a2da95b6ca998d1475281a72c`.
+Aktuální implementační HEAD při poslední aktualizaci poznámek: `2cdfd5cf43431a6a2da95b6ca998d1475281a72c`. CI run `52577370385`: SUCCESS; 22 tests passed; 93.37 % coverage; pip-audit reported no known vulnerabilities.
 
-CI pro tento commit musí být ověřeno samostatně. Do té doby nelze tvrdit, že dependency audit nebo GUI testy prošly. GUI nebylo v této práci vizuálně ověřeno na Windows.
+CI pro commit `2cdfd5cf43431a6a2da95b6ca998d1475281a72c` úspěšně doběhlo (run `52577370385`). Prošly Ruff format, Ruff lint, mypy, pip-audit i pytest. Bylo spuštěno 22 testů; coverage dosáhlo 93,37 % (požadavek 80 %). pip-audit v tomto běhu nenašel známé zranitelnosti. Instalace Qt runtime knihoven a headless GUI testy také prošly. GUI však nebylo vizuálně ověřeno na Windows.
 
 ## 8. Další doporučené kroky
 
