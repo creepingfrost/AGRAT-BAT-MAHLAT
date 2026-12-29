@@ -48,6 +48,7 @@ AGRAT is a proposed modular platform for mobile digital forensics, authorized di
 | Build and distribution | [Release engineering](docs/cs/release-engineering.md) | [Release engineering](docs/en/release-engineering.md) |
 | Implementation plan | [Roadmapa](docs/cs/implementation-roadmap.md) | [Implementation roadmap](docs/en/implementation-roadmap.md) |
 | Architecture decisions | [ADR index](docs/cs/decisions/) | [ADR index](docs/en/decisions/) |
+| Open technical decisions | [Registr rozhodnutí](docs/cs/decision-backlog.md) | [Open decision register](docs/en/decision-backlog.md) |
 
 ### Architecture decisions
 
