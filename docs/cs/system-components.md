@@ -8,7 +8,7 @@
 
 <p align="center">[← Domů projektu](../../README.md) · [Rozsah produktu](../product-scope.md) · [Systémové komponenty](../system-components.md) · [🇬🇧 English](../en/system-components.md)
 
-**Architektonická rozhodnutí:** [ADR-001](ADR-001-platform-strategy.md) · [ADR-002](ADR-002-deployment-model.md) · [ADR-003](ADR-003-technology-foundation.md) · [ADR-004](ADR-004-evidence-storage.md) · [ADR-005](ADR-005-data-model.md)</p>
+**Architektonická rozhodnutí:** [ADR-001](decisions/001-platform-strategy.md) · [ADR-002](decisions/002-deployment-model.md) · [ADR-003](decisions/003-technology-foundation.md) · [ADR-004](decisions/004-evidence-storage.md) · [ADR-005](decisions/005-data-model.md)</p>
 
 ---
 
