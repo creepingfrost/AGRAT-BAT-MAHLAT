@@ -111,7 +111,7 @@ A separate environment for authorized vulnerability research. It must have its o
 
 ## 6. Open Technical Decisions
 
-- Local, server-based, or hybrid operation.
+- Specific local storage, database, and data management design.
 - Programming language and technology stack.
 - Database, indexing, and evidence storage.
 - Communication interfaces and internal API model.
