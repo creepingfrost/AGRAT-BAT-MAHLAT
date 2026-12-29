@@ -35,7 +35,7 @@ class CaseAuthorization(BaseModel):
 
     @field_validator("basis", "reference", "scope", "authorized_by", mode="before")
     @classmethod
-    def normalize_text(cls, value: str) -> str:
+    def normalize_text(cls, value: object) -> object:
         if isinstance(value, str):
             return value.strip()
         return value
@@ -67,7 +67,7 @@ class CaseRecord(BaseModel):
 
     @field_validator("title", "purpose", "responsible_analyst", mode="before")
     @classmethod
-    def normalize_text(cls, value: str) -> str:
+    def normalize_text(cls, value: object) -> object:
         if isinstance(value, str):
             return value.strip()
         return value
