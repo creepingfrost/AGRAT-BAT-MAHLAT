@@ -1,6 +1,6 @@
 # AGRAT – Rozsah produktu
 
-**Verze:** 0.1  
+**Verze:** 0.2  
 **Stav:** DRAFT – k projednání a schválení  
 **Jazyk:** Čeština  
 **Požadavek:** R-007 – plnohodnotná česká a anglická dokumentace
@@ -29,11 +29,11 @@ Platforma má sjednocovat data z mobilních zařízení a dalších oprávněně
 
 Primární desktopovou platformou je Windows. AGRAT bude poskytován jako desktopová aplikace s grafickým uživatelským rozhraním (GUI) a příkazovým rozhraním (CLI).
 
-GUI a CLI budou používat společné aplikační a analytické jádro. Konkrétní framework, jazyk, způsob balení a distribuce zůstávají otevřenými technickými rozhodnutími.
+GUI a CLI budou používat společné aplikační a analytické jádro. Schválený technologický základ je Python 3.13+; Windows GUI používá PySide6 / Qt a CLI používá Typer + Rich. Další schválené technologie a hranice mobilních adaptérů jsou uvedeny v ADR-003. Způsob balení, podepisování a distribuce zůstává otevřeným technickým rozhodnutím.
 
 ### 3.2 Analyzované mobilní platformy
 
-Cílovými mobilními platformami jsou Android a iOS. Jejich podpora bude realizována platformově specifickými adaptéry.
+Cílovými mobilními platformami jsou Android a iOS. Jejich podpora bude realizována platformově specifickými adaptéry v Kotlinu pro Android a Swiftu pro iOS, a to pouze tam, kde potřebná nativní API nebo oprávnění nejsou dostupné z Pythonu.
 
 Podpora obou platforem neznamená shodné akviziční možnosti. Dostupnost dat závisí na verzi OS, výrobci, konfiguraci zařízení, oprávněních, dostupných rozhraních a právním titulu k získání dat.
 
@@ -94,11 +94,12 @@ Následující činnosti jsou mimo přípustný rozsah AGRAT:
 
 ## 9. Otevřené otázky
 
-- Lokální, serverový nebo hybridní provoz.
-- Podporované verze Androidu a iOS.
-- Rozsah podporovaných akvizičních metod pro jednotlivé platformy.
+- Přesné podporované verze Androidu a iOS.
+- Rozsah podporovaných a oprávněných akvizičních metod pro jednotlivé platformy.
 - Priorita modulů a jejich pořadí ve vývojových etapách.
-- Technologický stack a způsob distribuce.
+- Datové schéma, migrace a způsob ukládání originálních důkazních souborů.
+- Šifrování, správa klíčů, zálohování a obnova.
+- Balení, podepisování, aktualizace a distribuce aplikace.
 
 Každé zásadní technické rozhodnutí bude projednáno a evidováno v ADR.
 
