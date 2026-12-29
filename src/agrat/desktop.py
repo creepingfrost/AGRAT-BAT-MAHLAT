@@ -141,7 +141,10 @@ class MainWindow(QMainWindow):
         groups = (
             ("WORKSPACE", ("overview", "cases")),
             ("DEVICE", ("device", "acquisition")),
-            (\n                "INTELLIGENCE",\n                ("bluetooth", "location", "telecom", "artifacts", "vulnerability", "spyware"),\n            ),
+            (
+                "INTELLIGENCE",
+                ("bluetooth", "location", "telecom", "artifacts", "vulnerability", "spyware"),
+            ),
             ("ANALYSIS", ("correlation", "timeline")),
             ("EVIDENCE & OUTPUT", ("evidence", "reporting")),
             ("GOVERNANCE", ("policy", "laboratory")),
@@ -201,7 +204,8 @@ class MainWindow(QMainWindow):
 
         header = QHBoxLayout()
         heading_block = QVBoxLayout()
-        eyebrow_text = "PRODUCT MODULE" if key != "overview" else "SYSTEM OVERVIEW"\n        heading_block.addWidget(_label(eyebrow_text, "eyebrow"))
+        eyebrow_text = "PRODUCT MODULE" if key != "overview" else "SYSTEM OVERVIEW"
+        heading_block.addWidget(_label(eyebrow_text, "eyebrow"))
         heading_block.addWidget(_label(module.title, "pageTitle"))
         header.addLayout(heading_block, 1)
         state = QLabel("FOUNDATION" if key == "overview" else module.status)
@@ -253,7 +257,8 @@ class MainWindow(QMainWindow):
             row = QHBoxLayout()
             row.addWidget(_label(name, "body"))
             row.addStretch(1)
-            state_name = "statusReady" if available else "status"\n            row.addWidget(_label(_capability_text(available), state_name))
+            state_name = "statusReady" if available else "status"
+            row.addWidget(_label(_capability_text(available), state_name))
             cap_layout.addLayout(row)
         layout.addWidget(capabilities)
 
