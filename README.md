@@ -1,27 +1,20 @@
 # AGRAT – BAT MAHLAT
 
 **Stav projektu:** dokumentační a architektonická fáze  
-**Verze dokumentace:** 0.1 (pracovní návrhy)  
+**Aktivní pracovní větev dokumentace:** `docs/foundation-draft`  
 **Jazyky:** čeština a angličtina
 
 AGRAT je navrhovaná modulární platforma pro mobilní digitální forenziku, analýzu bezpečnostních artefaktů, threat intelligence a korelaci digitálních stop.
 
-## Dokumentace
+## Pracovní dokumentace
 
-- Česká dokumentace: [docs/cs/](docs/cs/)
-- English documentation: [docs/en/](docs/en/)
-- Architektonická rozhodnutí: [docs/decisions/](docs/decisions/)
+Dokumentace se připravuje ve větvi [`docs/foundation-draft`](https://github.com/creepingfrost/AGRAT-BAT-MAHLAT/tree/docs/foundation-draft). Obsahuje českou i anglickou verzi produktového rozsahu, systémových komponent a ADR-001.
 
-## Zásady práce s dokumentací
+## Zásady projektu
 
-- Česká a anglická verze musí být obsahově rovnocenné.
+- Česká a anglická dokumentace musí být obsahově rovnocenné.
 - Technická rozhodnutí se nejprve projednávají a evidují v ADR.
 - Návrhy nejsou automaticky schválenou implementační specifikací.
 - Každý analytický závěr musí být dohledatelný ke zdroji a metodě.
 - Akvizice dat musí být oprávněná a respektovat bezpečnostní model zařízení.
 - Aktivní výzkum zranitelností je oddělený a omezený na autorizované laboratorní prostředí.
-
-## Aktuální stav
-
-Projekt je ve fázi definování rozsahu, architektury, bezpečnostních hranic a technických rozhodnutí. Implementace zatím není předmětem tohoto repozitáře.
-
