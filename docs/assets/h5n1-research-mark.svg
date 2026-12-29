@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="172" height="32" viewBox="0 0 172 32" role="img" aria-labelledby="title desc">
+  <title id="title">H5N1 Research</title>
+  <desc id="desc">H5N1 research identity mark for the AGRAT documentation ecosystem</desc>
+  <rect x="0.5" y="0.5" width="171" height="31" rx="6" fill="#101820" stroke="#31515d"/>
+  <path d="M17 5.5 26.5 11v10L17 26.5 7.5 21V11z" fill="none" stroke="#67e8f9" stroke-width="1.5"/>
+  <circle cx="17" cy="16" r="3.2" fill="#67e8f9"/>
+  <path d="M17 7v5m0 8v5M8.7 11.5l4.3 2.4m8 4.2 4.3 2.4m0-9-4.3 2.4m-8 4.2-4.3 2.4" stroke="#67e8f9" stroke-width="1" opacity=".8"/>
+  <text x="35" y="20.5" fill="#e5f7fb" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" letter-spacing=".6">H5N1 RESEARCH</text>
+</svg>
