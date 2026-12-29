@@ -1,5 +1,5 @@
 import unittest
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from pydantic import ValidationError
 
@@ -35,7 +35,7 @@ class CaseDraftApplicationTests(unittest.TestCase):
             reference="AUTH-001",
             scope="Supplied diagnostics for one test device",
             authorized_by="Security owner",
-            verified_at=datetime(2026, 12, 29, 12, 0, tzinfo=timezone.utc),
+            verified_at=datetime(2026, 12, 29, 12, 0, tzinfo=UTC),
         )
         return CaseRecord(
             case_uuid=parse_case_uuid("d4a9a54c-b0e6-4ff7-9e83-0fa3a8b34e12"),
