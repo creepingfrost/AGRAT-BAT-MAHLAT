@@ -48,6 +48,7 @@ AGRAT je navrhovaná modulární platforma pro mobilní digitální forenziku, o
 | Build a distribuce | [Release engineering](docs/cs/release-engineering.md) | [Release engineering](docs/en/release-engineering.md) |
 | Implementační plán | [Roadmapa](docs/cs/implementation-roadmap.md) | [Implementation roadmap](docs/en/implementation-roadmap.md) |
 | Architektonická rozhodnutí | [ADR index](docs/cs/decisions/) | [ADR index](docs/en/decisions/) |
+| Otevřená technická rozhodnutí | [Registr rozhodnutí](docs/cs/decision-backlog.md) | [Open decision register](docs/en/decision-backlog.md) |
 
 ### Architektonická rozhodnutí
 
