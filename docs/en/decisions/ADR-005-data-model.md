@@ -93,6 +93,22 @@ JSON attributes may contain, for example, Bluetooth device properties, GPS coord
 
 The user selected this direction during the ADR-005 discussion on 2026-12-29. **This does not constitute approval of the entire hybrid database model or the final schema.**
 
+## Record Identification – User-Selected Direction
+
+The user selected a **hybrid identification model: internal integer IDs and external UUIDs**.
+
+- SQLite will use an internal integer primary key for efficient local relationships and indexing.
+- Records that need to be uniquely referenceable outside a specific database will also have a UUID.
+- External references, exports, imports, and data exchange between tools will use UUIDs rather than internal integer IDs.
+- A UUID must be created when a record is created and remain stable throughout its lifecycle.
+- A database uniqueness constraint must prevent duplicate UUIDs.
+- Imports must preserve existing UUIDs and handle collisions safely; they must not automatically overwrite an existing record.
+- Internal IDs must not be treated as globally unique identifiers or used as permanent external references.
+
+This approach is intended for core domain and analytical records that require stable external identity. The specific entity coverage, UUID format, and import/export rules will be refined during schema design.
+
+The user selected this option on 2026-12-29. This establishes the selected identification direction; it does not approve the complete database schema or ADR-005 as a whole.
+
 ## Principles the Final Design Must Preserve
 
 - Every event must be traceable to a specific source and evidence artifact, where one exists.
