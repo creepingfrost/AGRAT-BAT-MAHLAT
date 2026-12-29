@@ -21,7 +21,7 @@
 ---
 
 > [!IMPORTANT]
-> **Aktuální stav:** AGRAT je ve fázi FOUNDATION. Probíhá vývoj desktopového prostředí a základních služeb platformy. Veřejná instalace pro koncové uživatele bude zpřístupněna prostřednictvím oficiální distribuce po dokončení a ověření instalačního balíčku.
+> **Aktuální stav:** AGRAT 0.2.0-beta.1 je testovací beta. Funkční je lokální správa metadat případů v SQLite, desktopový přehled a CLI. Akvizice zařízení, správa důkazních binárních dat a analytické moduly nejsou implementovány. Používej výhradně syntetická testovací data; databáze není šifrovaná a beta není určena pro skutečné vyšetřovací materiály.
 
 ## O projektu
 
