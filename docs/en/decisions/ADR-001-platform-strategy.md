@@ -27,7 +27,7 @@ The user selected a **Windows desktop application with GUI and CLI**.
 - The GUI will provide the primary working environment.
 - The CLI will be part of the product and provide automation and scriptable operation.
 - Both interfaces will use a shared application and analytical core.
-- The specific UI framework, language, and distribution method are not decided by this ADR.
+- The specific UI framework, language, and distribution method were not decided by this ADR. The language and desktop GUI framework were subsequently approved in ADR-003; the distribution method remains open.
 
 ## Consequences
 
@@ -35,7 +35,7 @@ The user selected a **Windows desktop application with GUI and CLI**.
 - Different Android and iOS security models and limitations must be considered.
 - The GUI and CLI must not duplicate analytical logic.
 - Platform support does not guarantee access to all data.
-- The technology stack and implementation sequence remain open decisions.
+- The technology stack was subsequently approved in ADR-003. The implementation sequence and distribution method remain open decisions.
 
 ## Approval Status
 
