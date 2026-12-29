@@ -12,7 +12,7 @@
 
 ---
 
-**Verze:** 0.5  
+**Verze:** 0.6  
 **Stav:** DRAFT – logický návrh s technologickým základem schváleným v ADR-003  
 **Navazuje na:** Product Scope 0.2, ADR-001, ADR-002, ADR-003, ADR-004, ADR-005
 
@@ -107,9 +107,9 @@ Každý odvozený vztah musí uchovávat odkazy na vstupní artefakty, pravidlo 
 
 #### 4.7.1 Grafová vrstva vztahů
 
-Grafová vrstva je logickou reprezentací vztahů nad autoritativními záznamy v SQLite. Uzly odkazují na entity, události, důkazy a analytické nálezy pomocí stabilních UUID. Typované hrany uchovávají význam vztahu, provenienci, časovou platnost, metodu odvození a stav ověření. Grafová vrstva není samostatnou databází a neduplikuje binární důkazní obsah.
+Grafová vrstva je logickou reprezentací vztahů nad autoritativními záznamy v SQLite. Uzly odkazují na entity, události, důkazy a analytické nálezy pomocí stabilních UUID. Typované hrany uchovávají význam vztahu, provenienci, časovou platnost a metodu odvození. Každá analytická hrana nese víceúrovňové hodnocení: potvrzený, silně podložený, pravděpodobný, slabý nebo vyvrácený vztah. Hodnocení musí být podloženo vysvětlením, zdroji, rozpory a historií přezkumu; automatický modul nesmí sám označit vztah jako potvrzený.
 
-GUI nabídne interaktivní průzkumník vztahů inspirovaný Obsidianem: rozbalování sousedních uzlů, filtrování a navigaci mezi grafem, časovou osou a detailem důkazu. Graf je analytickou projekcí; samotná vizuální blízkost uzlů není důkazem příčinnosti ani identity. Přesné schéma uzlů a hran i technologie vykreslení zůstávají otevřené.
+GUI nabídne interaktivní průzkumník vztahů inspirovaný Obsidianem: rozbalování sousedních uzlů, filtrování podle typu a úrovně hodnocení a navigaci mezi grafem, časovou osou a detailem důkazu. Úrovně musí být rozlišitelné i jinak než barvou. Vyvrácené vztahy zůstávají zachovány pro audit. Graf je analytickou projekcí; vizuální blízkost, počet sousedních uzlů ani délka cesty nejsou důkazem příčinnosti, identity nebo vlastnictví. Podrobná pravidla hodnocení jsou v [ADR-005](decisions/ADR-005-data-model.md).
 
 ### 4.8 Timeline Engine
 

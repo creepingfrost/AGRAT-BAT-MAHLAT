@@ -151,6 +151,104 @@ The graph is an analytical projection over recorded data, not independent eviden
 
 The user selected this option on 2026-12-29. This establishes the architectural direction; the specific database schema, graph traversal algorithms, and visualization technology remain open.
 
+
+## Multi-Level Assessment of Uncertain Relationships – User-Selected Direction
+
+The user selected **option 3 – multi-level relationship assessment**. Every analytically derived edge must have an explicit assessment level, rationale, and traceable provenance. The assessment expresses the strength of current support for a precisely scoped claim; it is not a mathematical probability, legal conclusion, or automatic proof of fact.
+
+### Assessment Levels
+
+1. **Confirmed (CONFIRMED)**
+   - Available material directly and sufficiently supports the precisely defined claim.
+   - The provenance, integrity, context, and relevant temporal information of the supporting material have been reviewed.
+   - Material alternative interpretations and known contradictions have been considered.
+   - Confirmation must be limited to what the material actually establishes. For example, confirmation of co-occurrence does not by itself establish ownership, identity, or causation.
+   - The record must identify who, or which approved analytical process, confirmed the relationship and which supporting material was considered.
+
+2. **Strongly supported (STRONGLY_SUPPORTED)**
+   - Multiple relevant items of material, or one exceptionally direct and verifiable trace, provide strong support for the claim.
+   - The material is consistent and its provenance is sufficiently understood.
+   - A material limitation, unverified assumption, or alternative explanation remains and prevents the relationship from being marked CONFIRMED.
+   - The record must state precisely what is still missing for confirmation.
+
+3. **Probable (PROBABLE)**
+   - Available material supports the claim more strongly than competing explanations, but the support is not decisive.
+   - Gaps in coverage, attribution, temporal placement, or source independence remain.
+   - The conclusion must be presented as a working analytical interpretation, not an established fact.
+   - The most important alternative hypotheses and ways to test them must be documented.
+
+4. **Weak (WEAK)**
+   - Only limited, indirect, incomplete, or ambiguous indications are available.
+   - The material may justify an investigative question or further verification, but it is insufficient on its own for a firm conclusion.
+   - A weak relationship must not be reported as fact or used as the sole basis for a consequential claim.
+   - The rationale for proposing the relationship and the missing information must be explicit.
+
+5. **Refuted (REFUTED)**
+   - Available verifiable material contradicts or disproves the precisely formulated claim within a defined scope and time period.
+   - The record is not deleted. It remains available together with its original rationale, refuting material, author or analysis run, and change timestamp.
+   - Refuting a relationship for one time interval or interpretation does not automatically refute a broader or differently scoped relationship.
+   - If later material changes the conclusion, a new versioned revision is created; the history of the previous refutation remains traceable.
+
+### Required Assessment Record
+
+Every relationship must carry at least:
+- a uniquely identifiable, precisely worded claim and relationship type;
+- identifiers of both endpoint nodes and relationship direction where semantically relevant;
+- the current assessment level and review state;
+- an explanation for the assigned level, including claim scope and limitations;
+- references to supporting and contradictory evidence artifacts, events, and sources;
+- provenance for each item of material and whether it is an original observation, extracted value, or analytically derived value;
+- the method, rule, parser or analytical-module version, and analysis-run identifier used;
+- creation and last-review timestamps, author, or responsible process;
+- known alternative hypotheses, unresolved contradictions, and recommended further verification.
+
+A numeric confidence value alone is insufficient. If a numeric score is introduced later, its methodology, calibration, limitations, and version must be documented separately. It must not automatically replace human review or be presented as a statistical probability without a validated model.
+
+### Separation of Different Kinds of Certainty
+
+AGRAT must not collapse the following distinct questions into one score:
+- **Claim support:** how strongly the material supports the specific relationship.
+- **Material quality and integrity:** whether an artifact is readable, complete, authentic, and properly acquired.
+- **Source independence:** whether multiple sources represent genuinely independent observations or copies of the same original information.
+- **Temporal certainty:** how precisely the relationship's period of validity can be established and what time deviation applies.
+- **Attribution certainty:** whether a source, account, device, or person can be attributed to a specific subject.
+- **Human review state:** whether the result is awaiting review, has been reviewed, or has been challenged.
+
+High artifact integrity does not automatically mean that its interpretation is correct. Multiple records derived from one source must not be counted as multiple independent confirmations.
+
+### Contradictions and Alternative Explanations
+
+- Supporting and contradictory material must both be retained and presented; the system must not select only information that supports the current hypothesis.
+- A contradiction must not be resolved automatically by record count, module score, or import order.
+- The analyst must record whether a contradiction may arise from different time scopes, identity attribution, source quality, duplication, parser error, or an unknown cause.
+- If a contradiction cannot be explained, the assessment must remain appropriately lower or explicitly unresolved.
+- The system must allow competing hypotheses to be created over the same material without modifying original evidence.
+
+### Lifecycle and Audit
+
+- A newly created analytical relationship starts as an unverified candidate; it must never be implicitly treated as confirmed.
+- Every change to the assessment level, claim wording, supporting material, or rationale creates an auditable revision.
+- Previous revisions must not be overwritten or deleted.
+- Automated modules may propose an assessment level and rationale, but their output must be marked as machine-proposed.
+- Transition to CONFIRMED requires an explicit approved review. An automated calculation must not perform this transition on its own.
+- Refuted relationships remain available for audit and must not be reactivated without a new revision and new supporting material.
+- A change to an analytical rule or parser must not silently overwrite an earlier result; a new run creates a new output linked to the earlier one.
+
+### Graph and Report Presentation
+
+- The graph must distinguish assessment levels using more than color alone, such as text labels or another accessible visual indicator.
+- Filters must allow individual levels and unresolved contradictions to be shown or hidden.
+- Selecting an edge must expose its claim, rationale, material, contradictions, provenance, temporal validity, and revision history.
+- Refuted relationships should be visually subdued in the default view, not removed from the record.
+- Exports and reports must preserve the textual assessment level, its meaning, and its limitations; color or graph position alone is insufficient.
+- Visual proximity, the number of neighboring nodes, and graph path length must never increase an assessment level by themselves.
+
+### Interpretation Limits
+
+The levels are an analytical mechanism for transparently expressing the degree of support. They are not legal categories, automatic determinations of guilt, identity, or ownership, and they are not universally calibrated probabilities. Every claim must be assessed within its specific context, scope, time period, and the limitations of available data.
+
+The user selected this option on 2026-12-29. This selection approves the multi-level approach and the assessment principles above as the design direction. **It does not automatically approve all of ADR-005, the physical database schema, a specific scoring algorithm, or automated decision-making.**
+
 ## Principles the Final Design Must Preserve
 
 - Every event must be traceable to a specific source and evidence artifact, where one exists.

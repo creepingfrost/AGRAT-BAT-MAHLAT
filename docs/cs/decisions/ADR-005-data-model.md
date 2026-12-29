@@ -151,6 +151,104 @@ Graf je analytickou projekcí nad evidovanými daty, nikoli samostatným důkaze
 
 Tuto variantu uživatel zvolil dne 2026-12-29. Jde o zvolený architektonický směr; konkrétní databázové schéma, algoritmy průchodu grafem a technologie vizualizace zůstávají otevřené.
 
+
+## Víceúrovňové hodnocení nejistých vztahů – uživatelem zvolený směr
+
+Uživatel zvolil **variantu 3 – víceúrovňové hodnocení vztahů**. Každá analyticky odvozená hrana musí mít explicitní stav hodnocení, odůvodnění a dohledatelnou provenienci. Hodnocení vyjadřuje sílu aktuální podpory konkrétního tvrzení, nikoli matematickou pravděpodobnost, právní závěr ani automatický důkaz skutečnosti.
+
+### Úrovně hodnocení
+
+1. **Potvrzený vztah (CONFIRMED)**
+   - Dostupné podklady přímo a dostatečně podporují přesně vymezené tvrzení.
+   - Původ, integrita, kontext a relevantní časové údaje podkladů byly přezkoumány.
+   - Byly zváženy významné alternativní interpretace a známé rozpory.
+   - Potvrzení musí být omezeno na rozsah toho, co podklady skutečně prokazují. Potvrzení společného výskytu například samo o sobě nepotvrzuje vlastnictví, identitu ani příčinnou souvislost.
+   - Stav musí uvádět, kdo nebo jaký schválený analytický postup jej potvrdil a na základě kterých podkladů.
+
+2. **Silně podložený vztah (STRONGLY_SUPPORTED)**
+   - Více relevantních podkladů nebo jedna mimořádně přímá a ověřitelná stopa poskytuje silnou podporu tvrzení.
+   - Podklady jsou konzistentní a jejich provenience je dostatečně známá.
+   - Zůstává však významné omezení, neověřený předpoklad nebo alternativní vysvětlení, které brání označení CONFIRMED.
+   - Musí být přesně popsáno, co ještě chybí k potvrzení.
+
+3. **Pravděpodobný vztah (PROBABLE)**
+   - Dostupné podklady podporují tvrzení více než konkurenční vysvětlení, ale podpora není rozhodující.
+   - Existují mezery v pokrytí, nejistota v atribuci, časovém zařazení nebo nezávislosti zdrojů.
+   - Závěr musí být prezentován jako pracovní analytická interpretace, nikoli jako zjištěný fakt.
+   - Musí být uvedeny nejdůležitější alternativní hypotézy a způsob, jak by je bylo možné ověřit.
+
+4. **Slabý vztah (WEAK)**
+   - Existuje pouze omezená, nepřímá, neúplná nebo nejednoznačná indicie.
+   - Podklad může sloužit k vytvoření vyšetřovací otázky nebo k návrhu dalšího ověření, ale sám o sobě nestačí k pevnému závěru.
+   - Slabý vztah nesmí být v reportu formulován jako fakt ani použit jako jediný podklad pro závažné tvrzení.
+   - Musí být zřejmé, proč byl vztah vůbec navržen a jaké informace chybí.
+
+5. **Vyvrácený vztah (REFUTED)**
+   - Dostupné ověřitelné podklady jsou v rozporu s přesně formulovaným tvrzením nebo jej vyvracejí v určeném rozsahu a čase.
+   - Záznam se nemaže. Zůstává zachován včetně původního odůvodnění, vyvracejících podkladů, autora či analytického běhu a času změny.
+   - Vyvrácení jednoho časového úseku nebo jedné interpretace automaticky nevyvrací širší či odlišně formulovaný vztah.
+   - Pokud pozdější podklady změní závěr, vznikne nová verzovaná revize; historie předchozího vyvrácení zůstane dohledatelná.
+
+### Co musí hodnocení obsahovat
+
+Každý vztah musí nést alespoň:
+- jednoznačně formulované tvrzení a typ vztahu;
+- identifikátory obou koncových uzlů a směr vztahu, pokud je významově důležitý;
+- aktuální úroveň hodnocení a stav přezkumu;
+- vysvětlení, proč byla úroveň přidělena, včetně rozsahu a omezení tvrzení;
+- odkazy na podpůrné i rozporné důkazní artefakty, události a zdroje;
+- provenienci každého podkladu a informaci, zda jde o původní pozorování, extrahovanou hodnotu nebo analyticky odvozený údaj;
+- použitou metodu, pravidlo, verzi parseru či analytického modulu a identifikátor analytického běhu;
+- čas vytvoření a posledního přezkumu, autora nebo odpovědný proces;
+- známé alternativní hypotézy, nevyřešené rozpory a doporučené další ověření.
+
+Samotná číselná hodnota confidence není dostačující. Pokud bude později zavedeno numerické skóre, musí mít samostatně dokumentovanou metodiku, kalibraci, limity a verzi. Nesmí automaticky nahrazovat lidské přezkoumání ani být prezentováno jako statistická pravděpodobnost bez validovaného modelu.
+
+### Oddělení různých druhů jistoty
+
+AGRAT nesmí sloučit do jednoho skóre následující odlišné otázky:
+- **Síla podpory tvrzení:** jak dobře podklady podporují konkrétní vztah.
+- **Kvalita a integrita podkladu:** zda je artefakt čitelný, úplný, autentický a správně získaný.
+- **Nezávislost zdrojů:** zda více zdrojů skutečně představuje nezávislá pozorování, nebo kopie téhož původního údaje.
+- **Časová jistota:** jak přesně lze určit čas platnosti vztahu a jaká je časová odchylka.
+- **Atribuční jistota:** zda lze zdroj, účet, zařízení nebo osobu přiřadit ke konkrétnímu subjektu.
+- **Stav lidského přezkumu:** zda výsledek čeká na přezkum, byl přezkoumán, nebo byl zpochybněn.
+
+Vysoká integrita artefaktu automaticky neznamená, že jeho interpretace je správná. Více záznamů odvozených z jednoho zdroje nesmí být započítáno jako více nezávislých potvrzení.
+
+### Pravidla pro rozpory a alternativní vysvětlení
+
+- Podpůrné i rozporné podklady musí být zachovány a zobrazeny; systém nesmí vybírat pouze informace podporující aktuální hypotézu.
+- Rozpor nesmí být automaticky vyřešen podle počtu záznamů, skóre modulu nebo pořadí jejich importu.
+- Analytik musí zaznamenat, zda rozpor vzniká odlišným časovým rozsahem, identitou, kvalitou zdroje, duplicitou, chybou parseru nebo neznámou příčinou.
+- Pokud nelze rozpor vysvětlit, úroveň hodnocení musí zůstat odpovídajícím způsobem snížena nebo označena jako nevyřešená.
+- Systém musí umožnit vytvořit konkurenční hypotézy nad stejnými podklady bez změny původních důkazů.
+
+### Životní cyklus a audit
+
+- Nově vytvořený analytický vztah začíná jako neověřený kandidát; nesmí být implicitně považován za potvrzený.
+- Každá změna úrovně, formulace tvrzení, podkladů nebo odůvodnění vytvoří auditovatelnou revizi.
+- Předchozí revize se nepřepisují ani nemažou.
+- Automatické moduly mohou navrhovat úroveň a vysvětlení, ale jejich výstup musí být označen jako strojově navržený.
+- Přechod do CONFIRMED musí vyžadovat explicitní schválený přezkum. Automatický výpočet jej nesmí sám provést.
+- Vyvrácené vztahy zůstávají dostupné pro audit a nesmějí být znovu aktivovány bez nové revize a nových podkladů.
+- Změna analytického pravidla nebo parseru nesmí potichu přepsat starší výsledek; nový běh vytvoří nový výstup s vazbou na původní.
+
+### Zobrazení v grafu a reportech
+
+- Graf musí úrovně rozlišovat nejen barvou, ale také textovým štítkem nebo jiným přístupným vizuálním označením.
+- Filtry musí umožnit zobrazit nebo skrýt jednotlivé úrovně a nevyřešené rozpory.
+- Výběr hrany musí zpřístupnit tvrzení, odůvodnění, podklady, rozpory, provenienci, časovou platnost a historii revizí.
+- Vyvrácené vztahy musí být ve výchozím pohledu vizuálně utlumené, nikoli odstraněné z evidence.
+- Export a report musí zachovat slovní úroveň, její význam a omezení; samotná barva nebo grafická pozice nestačí.
+- Vizuální blízkost, počet sousedních uzlů ani délka grafové cesty nesmí samy zvyšovat úroveň hodnocení.
+
+### Omezení interpretace
+
+Úrovně jsou analytickým nástrojem pro transparentní vyjádření míry podpory. Nejsou právními kategoriemi, automatickým určením viny, identifikace nebo vlastnictví a nepředstavují univerzálně kalibrované pravděpodobnosti. Každé tvrzení musí být hodnoceno v konkrétním kontextu, rozsahu, čase a s ohledem na limity dostupných dat.
+
+Uživatel zvolil tuto variantu dne 2026-12-29. Tato volba schvaluje víceúrovňový přístup a výše uvedené zásady hodnocení jako návrhový směr. **Neschvaluje tím automaticky celé ADR-005, fyzické databázové schéma, konkrétní algoritmus skórování ani automatizované rozhodování.**
+
 ## Zásady, které musí konečný návrh zachovat
 
 - Každá událost musí být dohledatelná ke konkrétnímu zdroji a důkaznímu artefaktu, pokud existuje.

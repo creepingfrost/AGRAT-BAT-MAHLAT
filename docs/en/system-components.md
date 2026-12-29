@@ -12,7 +12,7 @@
 
 ---
 
-**Version:** 0.5  
+**Version:** 0.6  
 **Status:** DRAFT – logical design with the technology foundation approved in ADR-003  
 **Based on:** Product Scope 0.2, ADR-001, ADR-002, ADR-003, ADR-004, ADR-005
 
@@ -107,9 +107,9 @@ Every derived relationship must preserve references to input artifacts, the link
 
 #### 4.7.1 Graph Relationship Layer
 
-The graph layer is a logical representation of relationships over authoritative records in SQLite. Nodes reference entities, events, evidence, and analytical findings through stable UUIDs. Typed edges preserve relationship semantics, provenance, temporal validity, derivation method, and verification state. The graph layer is not a separate database and does not duplicate binary evidence content.
+The graph layer is a logical representation of relationships over authoritative records in SQLite. Nodes reference entities, events, evidence, and analytical findings through stable UUIDs. Typed edges preserve relationship semantics, provenance, temporal validity, and derivation method. Every analytical edge carries a multi-level assessment: confirmed, strongly supported, probable, weak, or refuted. An assessment must be supported by rationale, sources, contradictions, and review history; an automated module must not mark a relationship as confirmed by itself.
 
-The GUI will provide an interactive relationship explorer inspired by Obsidian: expanding neighboring nodes, filtering, and navigation between the graph, timeline, and evidence detail. The graph is an analytical projection; visual proximity alone is not proof of causation or identity. The exact node and edge schema and rendering technology remain open.
+The GUI will provide an interactive relationship explorer inspired by Obsidian: expanding neighboring nodes, filtering by relationship type and assessment level, and navigation between the graph, timeline, and evidence detail. Levels must be distinguishable by more than color alone. Refuted relationships remain preserved for audit. The graph is an analytical projection; visual proximity, the number of neighboring nodes, and path length are not proof of causation, identity, or ownership. Detailed assessment rules are defined in [ADR-005](decisions/ADR-005-data-model.md).
 
 ### 4.8 Timeline Engine
 
@@ -178,4 +178,4 @@ Original evidence content and working copies must remain logically and access-co
 
 ## 9. Status
 
-DRAFT 0.4. The logical design is aligned with the technology foundation approved in ADR-003 and the evidence storage decision in ADR-004. Remaining implementation details are subject to separate decisions.
+DRAFT 0.6. The logical design is aligned with the technology foundation approved in ADR-003 and the evidence storage decision in ADR-004. Remaining implementation details are subject to separate decisions.
