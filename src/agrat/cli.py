@@ -3,8 +3,6 @@
 from __future__ import annotations
 
 import json
-from enum import StrEnum
-
 import typer
 from rich.console import Console
 from rich.panel import Panel
