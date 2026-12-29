@@ -6,7 +6,8 @@
 
 <p><em>Modulární, lokálně provozovaná platforma pro získávání, uchovávání, analýzu a korelaci digitálních stop.</em></p>
 
-<img src="assets/branding/agrat-icon.svg" alt="AGRAT application icon" width="144">
+<img width="1254" height="1254" alt="Kybernetický emblém AGRAT s orbitou" src="https://github.com/user-attachments/assets/e423cce2-305c-483b-b2be-f06bebcf2652" />
+
 
 <p>
 <img alt="Project: Foundation build" src="https://img.shields.io/badge/Project-Foundation_build-172554?style=flat-square">
