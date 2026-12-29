@@ -181,7 +181,7 @@ class MainWindow(QMainWindow):
 
 def main() -> int:
     """Launch the AGRAT desktop application."""
-    app = QApplication.instance() or QApplication(sys.argv)
+    app = QApplication(sys.argv)
     app.setApplicationName("AGRAT – BAT MAHLAT")
     app.setOrganizationName("AGRAT")
     app.setStyle("Fusion")
