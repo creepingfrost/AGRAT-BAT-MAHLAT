@@ -1,5 +1,6 @@
 """Use cases for local case metadata in the test beta."""
 
+# ruff: noqa: I001
 from __future__ import annotations
 
 from uuid import uuid4
