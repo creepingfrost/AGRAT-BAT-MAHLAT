@@ -27,7 +27,7 @@ Uživatel zvolil **Windows desktopovou aplikaci s GUI a CLI**.
 - GUI poskytne hlavní pracovní prostředí.
 - CLI bude součástí produktu a poskytne automatizaci a skriptovatelné ovládání.
 - Obě rozhraní budou používat společné aplikační a analytické jádro.
-- Konkrétní UI framework, jazyk a způsob distribuce nejsou tímto ADR rozhodnuty.
+- Konkrétní UI framework, jazyk a způsob distribuce nebyly rozhodnuty tímto ADR. Jazyk a desktopový GUI framework byly následně schváleny v ADR-003; způsob distribuce zůstává otevřený.
 
 ## Důsledky
 
@@ -35,7 +35,7 @@ Uživatel zvolil **Windows desktopovou aplikaci s GUI a CLI**.
 - Je nutné počítat s rozdílnými bezpečnostními modely a omezeními Androidu a iOS.
 - GUI a CLI nesmějí duplikovat analytickou logiku.
 - Podpora platformy neznamená záruku dostupnosti všech dat.
-- Technologický stack a pořadí implementace zůstávají otevřenými rozhodnutími.
+- Technologický stack byl následně schválen v ADR-003. Pořadí implementace a distribuce zůstávají otevřenými rozhodnutími.
 
 ## Stav schválení
 
