@@ -38,7 +38,7 @@ def test_unimplemented_module_is_explicitly_non_operational(qt_app: QApplication
     notice = " ".join(
         label.text() for label in window.findChildren(QLabel, "sectionTitle")
     )
-    assert title == "Správa případů"
+    assert window.current_page_title == "Správa případů"
     assert "ZATÍM NENÍ IMPLEMENTOVÁNA" in notice
     assert window._current_page == "cases"
     window.close()
