@@ -25,9 +25,10 @@ def test_record_uuid_accepts_uuid_object_and_string() -> None:
 
 
 @pytest.mark.parametrize("parser", [parse_case_uuid, parse_record_uuid])
-def test_uuid_parser_rejects_malformed_input(parser) -> None:
+@pytest.mark.parametrize("value", ["not-a-uuid", "", None, 123, b"not-a-uuid"])
+def test_uuid_parser_rejects_invalid_input(parser, value) -> None:
     with pytest.raises(ValueError, match="Invalid UUID value"):
-        parser("not-a-uuid")
+        parser(value)
 
 
 def test_parser_does_not_force_a_uuid_version() -> None:

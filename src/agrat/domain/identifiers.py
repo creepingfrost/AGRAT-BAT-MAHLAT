@@ -15,6 +15,8 @@ InternalRecordId = NewType("InternalRecordId", int)
 def _parse_uuid(value: str | UUID) -> UUID:
     if isinstance(value, UUID):
         return value
+    if not isinstance(value, str):
+        raise ValueError("Invalid UUID value.")
     try:
         return UUID(value)
     except ValueError as exc:
