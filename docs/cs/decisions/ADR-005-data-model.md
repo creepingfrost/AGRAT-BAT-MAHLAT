@@ -57,7 +57,7 @@ Relační část spravuje stabilní doménové entity a jejich integritu. Událo
 
 ## Předběžné doporučení
 
-Doporučenou variantou k projednání je **C – hybridní relačně-událostní model**.
+Relačně-událostní základ zůstává předmětem projednání. Uživatel navíc zvolil grafovou vrstvu vztahů nad SQLite jako směr pro mapování vztahů.
 
 Předběžné logické oblasti:
 - správa případů a jejich rozsahu;
@@ -109,6 +109,36 @@ Tento přístup se má vztahovat na hlavní doménové a analytické záznamy, u
 
 Uživatel zvolil tuto variantu dne 2026-12-29. Jde o schválený směr identifikace, nikoli o schválení celého databázového schématu nebo ADR-005 jako celku.
 
+## Grafový model vztahů – uživatelem zvolený směr
+
+Pro mapování vztahů mezi entitami, událostmi, důkazy a analytickými nálezy byla zvolena **varianta 3 – grafový model nad SQLite**.
+
+Graf bude první třídou logickou vrstvou AGRAT, ale nebude vyžadovat samostatnou grafovou databázi. SQLite zůstává jediným primárním datovým kontejnerem podle ADR-002 a ADR-004. Relační entity a události zůstávají autoritativními záznamy; grafová vrstva nad nimi reprezentuje a zpřístupňuje vztahy.
+
+### Logický princip
+
+- **Uzly (nodes):** odkazují na existující entity a záznamy, například osoby, zařízení, účty, lokality, události, důkazy, zdroje, akvizice a analytické nálezy.
+- **Hrany (edges):** vyjadřují typovaný vztah mezi dvěma uzly, například „pozorováno společně“, „odvozeno z“, „časově souvisí“, „používá zařízení“ nebo „je podloženo důkazem“.
+- **Vlastnosti vztahu:** mohou nést časovou platnost, směr, zdroj, metodu odvození, míru jistoty, stav ověření a odkaz na důkazní podklad.
+- **Provenience:** každá analyticky vytvořená hrana musí být dohledatelná k podkladovým artefaktům, pravidlu nebo analytickému běhu, který ji vytvořil.
+- **Identita:** uzly odkazují na stabilní UUID příslušných záznamů; interní číselná ID zůstávají lokální implementační identifikátory.
+
+Konkrétní fyzické tabulky a normalizace uzlů a hran zatím nejsou schváleny. Grafová vrstva nesmí vytvářet druhou, nekontrolovanou kopii důkazních dat ani nahrazovat relační integritu klíčových entit.
+
+### Analytická a vizualizační vrstva
+
+GUI má nabídnout interaktivní průzkumník vztahů inspirovaný způsobem mapování v aplikaci Obsidian:
+
+- uzly a hrany budou vizuálně odlišeny podle typu;
+- uživatel bude moci vybrat uzel a rozbalit jeho přímé nebo vícestupňové sousedy;
+- graf bude možné filtrovat podle typu vztahu, zdroje, času, případu a stavu ověření;
+- výběr uzlu zobrazí jeho původ, související důkazy a analytické vysvětlení;
+- uživatel bude moci přecházet mezi grafem, časovou osou a detailem důkazu.
+
+Graf je analytickou projekcí nad evidovanými daty, nikoli samostatným důkazem. Vizuální blízkost uzlů nesmí být interpretována jako důkaz příčinnosti, totožnosti, vlastnictví nebo fyzické přítomnosti. Hypotézy a nepotvrzené vztahy musí být odlišitelné od potvrzených faktických vazeb.
+
+Tuto variantu uživatel zvolil dne 2026-12-29. Jde o zvolený architektonický směr; konkrétní databázové schéma, algoritmy průchodu grafem a technologie vizualizace zůstávají otevřené.
+
 ## Zásady, které musí konečný návrh zachovat
 
 - Každá událost musí být dohledatelná ke konkrétnímu zdroji a důkaznímu artefaktu, pokud existuje.
@@ -132,4 +162,4 @@ Tento návrh zatím neurčuje:
 
 ## Stav
 
-**PROPOSED** – hybridní relačně-událostní model je doporučen k projednání. Uživatel zvolil hybridní reprezentaci atributů událostí, ale celkový datový model a konečné schéma zatím nejsou schváleny.
+**PROPOSED** – hybridní relačně-událostní model je doporučen k projednání. Uživatel zvolil hybridní reprezentaci atributů událostí, hybridní identifikaci interním ID a externím UUID a grafovou vrstvu vztahů nad SQLite. Celkový datový model a konečné schéma zatím nejsou schváleny.
