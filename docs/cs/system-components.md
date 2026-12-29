@@ -12,7 +12,7 @@
 
 ---
 
-**Verze:** 0.4  
+**Verze:** 0.5  
 **Stav:** DRAFT – logický návrh s technologickým základem schváleným v ADR-003  
 **Navazuje na:** Product Scope 0.2, ADR-001, ADR-002, ADR-003, ADR-004, ADR-005
 
@@ -85,9 +85,11 @@ Výsledek akvizice musí rozlišovat alespoň úplné, částečné, neúspěšn
 
 Standardní workflow nepředpokládá root, jailbreak, odemčení bootloaderu ani modifikaci chráněných systémových komponent.
 
-### 4.6 Intelligence Engines
+### 4.6 Intelligence Engine
 
-Specializované moduly pro:
+Zpracovává oprávněně získané artefakty a lokálně importované threat-intelligence zdroje. Odpovídá za validaci vstupů, parsování, normalizaci, obohacení, tvorbu analytických nálezů a jejich provenienci. Podrobný logický návrh je v [Intelligence Engine](intelligence-engine.md).
+
+Specializované analytické moduly zahrnují:
 - Bluetooth Intelligence;
 - Location Intelligence;
 - Telecom Metadata Analysis;
@@ -95,21 +97,19 @@ Specializované moduly pro:
 - Vulnerability Intelligence;
 - Spyware Detection.
 
-Každý modul musí definovat datové vstupy, výstupy, podporované formáty, požadované schopnosti, limity, verzi analytických pravidel a způsob reprodukce výsledku.
+Každý modul musí definovat datové vstupy a výstupy, podporované formáty, požadované schopnosti, limity, verzi pravidel a způsob reprodukce výsledku. Import CTI probíhá řízeně z lokálních balíčků; automatické síťové stahování ani odesílání dat případu není součástí základního provozu.
 
-### 4.7 Intelligence Correlation Engine
+### 4.7 Correlation Engine
 
-Propojuje nálezy z více zdrojů. Každá korelace musí uchovávat odkazy na vstupní artefakty, pravidlo nebo metodu propojení, míru jistoty a relevantní alternativní vysvětlení.
+Propojuje normalizované události, entity, artefakty a analytické nálezy z více zdrojů. Odpovídá za kandidátní vztahy, časové korelace, rozpory, deduplikaci a dohledatelné vysvětlení vztahů. Podrobný logický návrh je v [Correlation Engine](correlation-engine.md).
 
-Korelace sama o sobě není důkazem totožnosti osoby, vlastnictví zařízení ani fyzické přítomnosti na místě.
+Každý odvozený vztah musí uchovávat odkazy na vstupní artefakty, pravidlo nebo metodu propojení, provenienci a stav ověření. Korelace sama o sobě není důkazem totožnosti osoby, vlastnictví zařízení ani fyzické přítomnosti na místě.
 
-### 4.7a Grafová vrstva vztahů
+#### 4.7.1 Grafová vrstva vztahů
 
-### Grafová vrstva vztahů
+Grafová vrstva je logickou reprezentací vztahů nad autoritativními záznamy v SQLite. Uzly odkazují na entity, události, důkazy a analytické nálezy pomocí stabilních UUID. Typované hrany uchovávají význam vztahu, provenienci, časovou platnost, metodu odvození a stav ověření. Grafová vrstva není samostatnou databází a neduplikuje binární důkazní obsah.
 
-Intelligence Correlation Engine bude podporovat grafovou reprezentaci vztahů nad autoritativními záznamy v SQLite. Uzly odkazují na entity, události, důkazy a analytické nálezy pomocí jejich stabilních UUID. Typované hrany uchovávají význam vztahu, provenienci, časovou platnost, metodu odvození a stav ověření. Grafová vrstva nepředstavuje samostatnou databázi a neduplikuje binární důkazní obsah.
-
-GUI nabídne interaktivní průzkumník vztahů inspirovaný Obsidianem: rozbalování sousedních uzlů, filtrování, navigaci mezi grafem, časovou osou a detailem důkazu. Graf je analytickou projekcí; samotná vizuální blízkost uzlů není důkazem příčinnosti ani identity. Přesné schéma uzlů a hran i technologie vykreslení zůstávají otevřené.
+GUI nabídne interaktivní průzkumník vztahů inspirovaný Obsidianem: rozbalování sousedních uzlů, filtrování a navigaci mezi grafem, časovou osou a detailem důkazu. Graf je analytickou projekcí; samotná vizuální blízkost uzlů není důkazem příčinnosti ani identity. Přesné schéma uzlů a hran i technologie vykreslení zůstávají otevřené.
 
 ### 4.8 Timeline Engine
 
