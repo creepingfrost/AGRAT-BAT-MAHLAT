@@ -51,7 +51,7 @@ V aktuálním rozsahu nebyla potvrzena vzdáleně zneužitelná aplikační zran
 - nebyla testována akvizice Android/iOS, protože není implementována;
 - nebyla provedena analýza runtime chování na fyzickém zařízení;
 - nebyl ověřen podpis nebo distribuce EXE, protože release balíček neexistuje;
-- CI run `52577370385` pro commit `2cdfd5cf43431a6a2da95b6ca998d1475281a72c` skončilo SUCCESS. Ruff format, Ruff lint, mypy, pip-audit i pytest prošly. Bylo spuštěno 22 testů s coverage 93,37 %. pip-audit nenašel známé zranitelnosti. Tím je ověřena oprava pytest a systémových Qt knihoven pro tento CI runner; Windows GUI runtime stále čeká na samostatné vizuální ověření.
+- CI run `52577370385` pro commit `2cdfd5cf43431a6a2da95b6ca998d1475281a72c` skončilo SUCCESS. Ruff format, Ruff lint, mypy, pip-audit i pytest prošly. Bylo spuštěno 22 testů s coverage 93,37 %. pip-audit nenašel známé zranitelnosti. Tím je ověřena oprava pytest a systémových Qt knihoven pro tento CI runner. Následně byly Actions aktualizovány na ověřené v7 SHA; CI pro nový commit `dceefbdd38b097a2bcd602d792a7d895c2f0a255` je nutné ověřit zvlášť. Windows GUI runtime stále čeká na samostatné vizuální ověření.
 
 ## 3. Nálezy
 
@@ -123,8 +123,10 @@ Změna cíle tagu nebo kompromitace upstream repozitáře může změnit kód vy
 
 Akce jsou připnuty na ověřené commit SHA:
 
-- checkout v5: `fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09`;
-- setup-python v6: `ece7cb06caefa5fff74198d8649806c4678c61a1`.
+- checkout v7.0.1: `3d3c42e5aac5ba805825da76410c181273ba90b1`;
+- setup-python v7.1.0: `6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`.
+
+Oba commity pocházejí z oficiálních upstream tagů a GitHub u nich uvádí ověřený podpis. Obě akce používají Node 24.
 
 Komentář uvádí odpovídající verzi. Při aktualizaci musí být ověřeno, že SHA patří oficiálnímu upstream repozitáři a očekávanému tagu.
 

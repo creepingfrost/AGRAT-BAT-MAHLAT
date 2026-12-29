@@ -168,7 +168,7 @@ Before writes, branch HEAD and file SHAs are fetched. Changes are published with
 
 Commit `fd4b1e21dd6bbe5de09e321364ae500e7b0ce349` introduced the QApplication fix, PySide6-Essentials, pinned Actions, and pip-audit. Commit `5b20f7154db6c8db00826a974222c46cd52a51b4` added Dependabot and an icon package-resource test. The test formatting was then corrected. CI subsequently detected a vulnerability in pytest 8.4.2 and a missing EGL system library on headless Ubuntu. Commit `2cdfd5cf43431a6a2da95b6ca998d1475281a72c` raised the minimum pytest version to 9.0.3, updated pytest-cov/mypy/Rich ranges, installed Qt runtime libraries, and excluded the local editable package from pip-audit.
 
-Implementation HEAD at the latest notes update: `2cdfd5cf43431a6a2da95b6ca998d1475281a72c`. CI run `52577370385`: SUCCESS; 22 tests passed; 93.37 % coverage; pip-audit reported no known vulnerabilities.
+Implementation HEAD at the latest notes update: `dceefbdd38b097a2bcd602d792a7d895c2f0a255`. Previous CI run `52577370385` for the preceding commit `2cdfd5cf43431a6a2da95b6ca998d1475281a72c`: SUCCESS; 22 tests passed; 93.37 % coverage; pip-audit reported no known vulnerabilities. The new verified Actions v7 are in a separate CI run whose result must be checked.
 
 CI for commit `2cdfd5cf43431a6a2da95b6ca998d1475281a72c` completed successfully (run `52577370385`). Ruff format, Ruff lint, mypy, pip-audit, and pytest all passed. A total of 22 tests ran; coverage reached 93.37 % (80 % required). Qt runtime library installation and headless GUI tests also passed. The GUI has not, however, been visually verified on Windows.
 

@@ -51,7 +51,7 @@ No remotely exploitable application vulnerability was confirmed within the curre
 - Android/iOS acquisition was not tested because it is not implemented;
 - runtime behavior on a physical device was not tested;
 - EXE signing or distribution was not tested because no release package exists;
-- CI run `52577370385` for commit `2cdfd5cf43431a6a2da95b6ca998d1475281a72c` completed with SUCCESS. Ruff format, Ruff lint, mypy, pip-audit, and pytest all passed. A total of 22 tests ran with 93.37 % coverage. pip-audit found no known vulnerabilities. This verifies the pytest and Qt system-library fixes on this CI runner; Windows GUI runtime still requires separate visual verification.
+- CI run `52577370385` for commit `2cdfd5cf43431a6a2da95b6ca998d1475281a72c` completed with SUCCESS. Ruff format, Ruff lint, mypy, pip-audit, and pytest all passed. A total of 22 tests ran with 93.37 % coverage. pip-audit found no known vulnerabilities. This verifies the pytest and Qt system-library fixes on this CI runner. Actions were then updated to verified v7 SHAs; CI for the new commit `dceefbdd38b097a2bcd602d792a7d895c2f0a255` must be checked separately. Windows GUI runtime still requires separate visual verification.
 
 ## 3. Findings
 
@@ -123,8 +123,10 @@ A tag retargeting or upstream repository compromise could change code executed i
 
 Actions are pinned to verified commit SHAs:
 
-- checkout v5: `fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09`;
-- setup-python v6: `ece7cb06caefa5fff74198d8649806c4678c61a1`.
+- checkout v7.0.1: `3d3c42e5aac5ba805825da76410c181273ba90b1`;
+- setup-python v7.1.0: `6d4fd22b20465ccc0f7354476588e8df7c9ca0e0`.
+
+Both commits originate from official upstream tags and have GitHub verified signatures. Both actions use Node 24.
 
 Comments identify the corresponding versions. Updates must verify that the SHA belongs to the official upstream repository and expected tag.
 
