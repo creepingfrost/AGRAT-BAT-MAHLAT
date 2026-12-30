@@ -526,15 +526,19 @@ class MainWindow(QMainWindow):
         layout.setContentsMargins(20, 18, 20, 18)
         layout.setSpacing(9)
         layout.addWidget(_label("TATO OBLAST ZATÍM NENÍ IMPLEMENTOVÁNA", "sectionTitle"))
-        layout.addWidget(_label(
-            f"Oblast „{title}“ je součástí produktové struktury AGRAT, ale v této verzi "
-            "neprovádí žádné operace a nezobrazuje žádná simulovaná data.",
-            "body",
-        ))
-        layout.addWidget(_label(
-            "Stav: PLANNED · Žádná akvizice, analýza ani zápis do případů zde nejsou aktivní.",
-            "muted",
-        ))
+        layout.addWidget(
+            _label(
+                f"Oblast „{title}“ je součástí produktové struktury AGRAT, ale v této verzi "
+                "neprovádí žádné operace a nezobrazuje žádná simulovaná data.",
+                "body",
+            )
+        )
+        layout.addWidget(
+            _label(
+                "Stav: PLANNED · Žádná akvizice, analýza ani zápis do případů zde nejsou aktivní.",
+                "muted",
+            )
+        )
         return notice
 
     def _copy_status(self) -> None:
