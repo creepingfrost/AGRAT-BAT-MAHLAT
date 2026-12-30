@@ -430,6 +430,22 @@ class MainWindow(QMainWindow):
             return
         self._refresh_cases()
 
+    def _refresh_cases(self) -> None:
+        """Reload persisted case metadata into the desktop table."""
+        if not hasattr(self, "case_table"):
+            return
+        records = get_case_service().list_cases()
+        self.case_table.setRowCount(len(records))
+        for row_index, record in enumerate(records):
+            values = (
+                record["case_uuid"],
+                record["title"],
+                record["status"],
+                record["created_at"],
+            )
+            for column, value in enumerate(values):
+                self.case_table.setItem(row_index, column, QTableWidgetItem(value))
+
     def _create_case(self) -> None:
         dialog = QDialog(self)
         dialog.setWindowTitle("Nový testovací případ")
