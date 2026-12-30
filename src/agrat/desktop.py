@@ -1,4 +1,4 @@
-"""Windows desktop entry point for AGRAT."""
+"""Windows desktop shell for AGRAT – BAT MAHLAT."""
 
 from __future__ import annotations
 
@@ -9,35 +9,61 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QFont, QIcon
 from PySide6.QtWidgets import (
     QApplication,
+    QDialog,
+    QDialogButtonBox,
+    QFormLayout,
     QFrame,
     QHBoxLayout,
     QLabel,
+    QLineEdit,
     QMainWindow,
+    QMessageBox,
     QPushButton,
+    QScrollArea,
+    QTableWidget,
+    QTableWidgetItem,
     QVBoxLayout,
     QWidget,
 )
 
-from agrat.application import RuntimeStatus, get_runtime_status
+from agrat.application import (
+    RuntimeStatus,
+    get_case_service,
+    get_runtime_status,
+)
+from agrat.product_catalog import MODULE_BY_KEY
 
 _STYLESHEET = """
-QMainWindow, QWidget#root { background: #080c12; color: #e6edf5; }
+QMainWindow, QWidget#root { background: #080d13; color: #e6edf5; }
 QWidget { font-family: "Segoe UI"; font-size: 10pt; }
-QFrame#topbar { background: #0d141e; border-bottom: 1px solid #263342; }
-QFrame#surface { background: #101923; border: 1px solid #263747; border-radius: 12px; }
-QLabel#eyebrow { color: #7e9ab3; font-size: 8pt; font-weight: 700; letter-spacing: 2px; }
-QLabel#brand { color: #f0f4f8; font-size: 22pt; font-weight: 700; }
-QLabel#subtitle { color: #9aabba; font-size: 9pt; }
-QLabel#section { color: #dce6ef; font-size: 12pt; font-weight: 650; }
-QLabel#value { color: #f4f7fa; font-size: 11pt; font-weight: 600; }
-QLabel#muted { color: #91a2b3; }
-QLabel#status { color: #ff6a73; background: #32171d; border: 1px solid #71313a;
- border-radius: 7px; padding: 5px 10px; font-weight: 700; }
-QPushButton { background: #172433; color: #e6edf5; border: 1px solid #34495c;
- border-radius: 7px; padding: 9px 14px; }
-QPushButton:hover { background: #203449; border-color: #55a9d8; }
-QPushButton:pressed { background: #101923; }
+QFrame#sidebar { background: #0b121a; border-right: 1px solid #263442; }
+QFrame#topbar { background: #0d151f; border-bottom: 1px solid #263442; }
+QFrame#content { background: #0d151f; border: 1px solid #263442; border-radius: 12px; }
+QLabel#eyebrow { color: #7e9ab3; font-size: 8pt; font-weight: 700; letter-spacing: 1px; }
+QLabel#brand { color: #f0f4f8; font-size: 19pt; font-weight: 750; }
+QLabel#subtitle { color: #91a4b7; font-size: 9pt; }
+QLabel#pageTitle { color: #f1f5f9; font-size: 21pt; font-weight: 700; }
+QLabel#sectionTitle { color: #dce6ef; font-size: 11pt; font-weight: 700; }
+QLabel#body { color: #b7c5d2; }
+QLabel#muted { color: #8295a8; }
+QLabel#status { color: #f3c779; background: #302719; border: 1px solid #6e542b;
+ border-radius: 6px; padding: 4px 8px; font-size: 8pt; font-weight: 700; }
+QLabel#statusReady { color: #8ed5b0; background: #142a22; border: 1px solid #285a45;
+ border-radius: 6px; padding: 4px 8px; font-size: 8pt; font-weight: 700; }
+QPushButton#navButton { text-align: left; color: #aebdca; background: transparent;
+ border: 1px solid transparent; border-radius: 7px; padding: 9px 11px; }
+QPushButton#navButton:hover { color: #f1f5f9; background: #142130; }
+QPushButton#navButton:checked { color: #f4f8fc; background: #182b3c;
+ border: 1px solid #31516b; }
+QPushButton#utilityButton { color: #dce6ef; background: #172433; border: 1px solid #34495c;
+ border-radius: 7px; padding: 9px 13px; }
+QPushButton#utilityButton:hover { background: #203449; border-color: #55a9d8; }
+QFrame#notice { background: #171d25; border: 1px solid #394654; border-radius: 9px; }
+QFrame#metric { background: #111d28; border: 1px solid #293d4e; border-radius: 9px; }
+QLabel#metricValue { color: #f4f7fa; font-size: 17pt; font-weight: 700; }
+QLabel#metricLabel { color: #8fa3b6; font-size: 8pt; }
 QLabel#footer { color: #718396; font-size: 8pt; }
+QScrollArea { border: none; background: transparent; }
 """
 
 _RESOURCE_DIR = Path(__file__).parent / "resources"
@@ -47,29 +73,24 @@ def _capability_text(available: bool) -> str:
     return "DOSTUPNÉ" if available else "PŘIPRAVUJE SE"
 
 
-def _capability_row(label: str, available: bool) -> QWidget:
-    row = QWidget()
-    layout = QHBoxLayout(row)
-    layout.setContentsMargins(0, 7, 0, 7)
-    name = QLabel(label)
-    name.setObjectName("value")
-    state = QLabel(_capability_text(available))
-    state.setObjectName("status" if not available else "muted")
-    layout.addWidget(name)
-    layout.addStretch(1)
-    layout.addWidget(state)
-    return row
+def _label(text: str, object_name: str) -> QLabel:
+    label = QLabel(text)
+    label.setObjectName(object_name)
+    label.setWordWrap(True)
+    return label
 
 
 class MainWindow(QMainWindow):
-    """Read-only overview of capabilities exposed by the application service."""
+    """Navigation shell; unfinished product capabilities are never simulated."""
 
     def __init__(self, status: RuntimeStatus | None = None) -> None:
         super().__init__()
         self.runtime_status = status or get_runtime_status()
+        self._navigation: dict[str, QPushButton] = {}
+        self._current_page = "overview"
         self.setWindowTitle("AGRAT – BAT MAHLAT")
-        self.setMinimumSize(820, 620)
-        self.resize(1040, 720)
+        self.setMinimumSize(980, 680)
+        self.resize(1240, 820)
 
         icon_path = _RESOURCE_DIR / "agrat-icon.svg"
         if icon_path.is_file():
@@ -77,94 +98,318 @@ class MainWindow(QMainWindow):
 
         root = QWidget()
         root.setObjectName("root")
-        outer = QVBoxLayout(root)
-        outer.setContentsMargins(34, 28, 34, 20)
-        outer.setSpacing(18)
+        root_layout = QHBoxLayout(root)
+        root_layout.setContentsMargins(0, 0, 0, 0)
+        root_layout.setSpacing(0)
+        root_layout.addWidget(self._build_sidebar())
 
-        header = QFrame()
-        header.setObjectName("topbar")
-        header_layout = QHBoxLayout(header)
-        header_layout.setContentsMargins(0, 0, 0, 18)
-        brand_block = QVBoxLayout()
-        eyebrow = QLabel("MOBILE INTELLIGENCE  /  DIGITAL FORENSICS")
-        eyebrow.setObjectName("eyebrow")
-        brand = QLabel("AGRAT")
-        brand.setObjectName("brand")
-        subtitle = QLabel("BAT MAHLAT  ·  Lokální bezpečnostní a forenzní platforma")
-        subtitle.setObjectName("subtitle")
-        brand_block.addWidget(eyebrow)
-        brand_block.addWidget(brand)
-        brand_block.addWidget(subtitle)
-        header_layout.addLayout(brand_block)
-        header_layout.addStretch(1)
-        version = QLabel(f"VERZE  {self.runtime_status.version}")
-        version.setObjectName("muted")
-        header_layout.addWidget(version, alignment=Qt.AlignmentFlag.AlignTop)
-        outer.addWidget(header)
+        workspace = QWidget()
+        workspace_layout = QVBoxLayout(workspace)
+        workspace_layout.setContentsMargins(24, 18, 24, 18)
+        workspace_layout.setSpacing(18)
+        workspace_layout.addWidget(self._build_topbar())
 
-        phase_card = QFrame()
-        phase_card.setObjectName("surface")
-        phase_layout = QVBoxLayout(phase_card)
-        phase_layout.setContentsMargins(22, 20, 22, 20)
-        phase_layout.setSpacing(10)
-        phase_title = QLabel("Stav platformy")
-        phase_title.setObjectName("section")
-        phase_layout.addWidget(phase_title)
-        phase_line = QHBoxLayout()
-        phase_name = QLabel(self.runtime_status.phase)
-        phase_name.setObjectName("value")
-        phase_line.addWidget(phase_name)
-        phase_line.addStretch(1)
-        phase_badge = QLabel("FOUNDATION")
-        phase_badge.setObjectName("status")
-        phase_line.addWidget(phase_badge)
-        phase_layout.addLayout(phase_line)
-        phase_description = QLabel(
-            "Základ aplikačního jádra je připraven. Jednotlivé moduly budou "
-            "zpřístupňovány po implementaci a ověření."
+        self.page_host = QWidget()
+        self.page_host.setObjectName("pageHost")
+        self.page_layout = QVBoxLayout(self.page_host)
+        self.page_layout.setContentsMargins(0, 0, 0, 0)
+        self.page_layout.setSpacing(0)
+        workspace_layout.addWidget(self.page_host, 1)
+
+        footer = _label(
+            "AGRAT – BAT MAHLAT  ·  Lokální provoz  ·  Bez automatického odesílání dat",
+            "footer",
         )
-        phase_description.setObjectName("muted")
-        phase_description.setWordWrap(True)
-        phase_layout.addWidget(phase_description)
-        outer.addWidget(phase_card)
-
-        capability_card = QFrame()
-        capability_card.setObjectName("surface")
-        capability_layout = QVBoxLayout(capability_card)
-        capability_layout.setContentsMargins(22, 20, 22, 20)
-        capability_layout.setSpacing(8)
-        capability_title = QLabel("Moduly a schopnosti")
-        capability_title.setObjectName("section")
-        capability_layout.addWidget(capability_title)
-        capability_layout.addWidget(
-            _capability_row("Aplikační jádro", self.runtime_status.implementation_ready)
-        )
-        capability_layout.addWidget(
-            _capability_row("Lokální správa případů", self.runtime_status.case_storage_available)
-        )
-        capability_layout.addWidget(
-            _capability_row(
-                "Akvizice digitálních důkazů",
-                self.runtime_status.evidence_acquisition_available,
-            )
-        )
-        outer.addWidget(capability_card)
-
-        actions = QHBoxLayout()
-        actions.addStretch(1)
-        copy_button = QPushButton("Kopírovat diagnostický stav")
-        copy_button.clicked.connect(self._copy_status)
-        actions.addWidget(copy_button)
-        outer.addLayout(actions)
-
-        outer.addStretch(1)
-        footer = QLabel("AGRAT – BAT MAHLAT  ·  Lokální provoz  ·  Bez automatického odesílání dat")
-        footer.setObjectName("footer")
         footer.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        outer.addWidget(footer)
+        workspace_layout.addWidget(footer)
+        root_layout.addWidget(workspace, 1)
 
         self.setCentralWidget(root)
         self.setStyleSheet(_STYLESHEET)
+        self._show_page("overview")
+
+    def _build_sidebar(self) -> QWidget:
+        sidebar = QFrame()
+        sidebar.setObjectName("sidebar")
+        sidebar.setFixedWidth(252)
+        layout = QVBoxLayout(sidebar)
+        layout.setContentsMargins(16, 22, 16, 16)
+        layout.setSpacing(8)
+
+        layout.addWidget(_label("LOCAL FORENSICS PLATFORM", "eyebrow"))
+        layout.addWidget(_label("AGRAT", "brand"))
+        layout.addWidget(_label("BAT MAHLAT  ·  0.2 TEST BETA", "subtitle"))
+        layout.addSpacing(18)
+
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        nav_content = QWidget()
+        nav_layout = QVBoxLayout(nav_content)
+        nav_layout.setContentsMargins(0, 0, 0, 0)
+        nav_layout.setSpacing(4)
+
+        groups = (
+            ("WORKSPACE", ("overview", "cases")),
+            ("DEVICE", ("device", "acquisition")),
+            (
+                "INTELLIGENCE",
+                ("bluetooth", "location", "telecom", "artifacts", "vulnerability", "spyware"),
+            ),
+            ("ANALYSIS", ("correlation", "timeline")),
+            ("EVIDENCE & OUTPUT", ("evidence", "reporting")),
+            ("GOVERNANCE", ("policy", "laboratory")),
+        )
+        for heading, keys in groups:
+            nav_layout.addWidget(_label(heading, "eyebrow"))
+            for key in keys:
+                module = MODULE_BY_KEY[key]
+                button = QPushButton(module.title)
+                button.setObjectName("navButton")
+                button.setCheckable(True)
+                button.setAutoExclusive(False)
+                button.clicked.connect(lambda checked=False, page=key: self._show_page(page))
+                self._navigation[key] = button
+                nav_layout.addWidget(button)
+            nav_layout.addSpacing(9)
+
+        nav_layout.addStretch(1)
+        scroll.setWidget(nav_content)
+        layout.addWidget(scroll, 1)
+        layout.addWidget(_label("TEST BETA  ·  SYNTHETIC DATA ONLY", "footer"))
+        return sidebar
+
+    def _build_topbar(self) -> QWidget:
+        bar = QFrame()
+        bar.setObjectName("topbar")
+        layout = QHBoxLayout(bar)
+        layout.setContentsMargins(0, 0, 0, 14)
+        title = _label("AGRAT / BAT MAHLAT", "eyebrow")
+        layout.addWidget(title)
+        layout.addStretch(1)
+        phase = QLabel(self.runtime_status.phase)
+        phase.setObjectName("statusReady")
+        layout.addWidget(phase)
+        version = _label(f"v{self.runtime_status.version}", "muted")
+        layout.addWidget(version)
+        copy_button = QPushButton("Kopírovat diagnostiku")
+        copy_button.setObjectName("utilityButton")
+        copy_button.clicked.connect(self._copy_status)
+        layout.addWidget(copy_button)
+        return bar
+
+    def _clear_page(self) -> None:
+        while self.page_layout.count():
+            item = self.page_layout.takeAt(0)
+            widget = item.widget()
+            if widget is not None:
+                widget.deleteLater()
+
+    def _show_page(self, key: str) -> None:
+        module = MODULE_BY_KEY[key]
+        self._current_page = key
+        self.current_page_title = module.title
+        for nav_key, button in self._navigation.items():
+            button.setChecked(nav_key == key)
+
+        self._clear_page()
+        page = QWidget()
+        page_layout = QVBoxLayout(page)
+        page_layout.setContentsMargins(0, 4, 0, 0)
+        page_layout.setSpacing(18)
+
+        header = QHBoxLayout()
+        heading_block = QVBoxLayout()
+        eyebrow_text = "PRODUCT MODULE" if key != "overview" else "SYSTEM OVERVIEW"
+        heading_block.addWidget(_label(eyebrow_text, "eyebrow"))
+        heading_block.addWidget(_label(module.title, "pageTitle"))
+        header.addLayout(heading_block, 1)
+        state = QLabel("FOUNDATION" if key == "overview" else module.status)
+        state.setObjectName("statusReady" if key == "overview" else "status")
+        header.addWidget(state, alignment=Qt.AlignmentFlag.AlignTop)
+        page_layout.addLayout(header)
+        page_layout.addWidget(_label(module.description, "body"))
+
+        if key == "overview":
+            page_layout.addWidget(self._build_overview())
+        elif key == "cases":
+            page_layout.addWidget(self._build_cases())
+        else:
+            page_layout.addWidget(self._build_module_notice(module.title))
+        page_layout.addStretch(1)
+        self.page_layout.addWidget(page)
+
+    def _build_overview(self) -> QWidget:
+        container = QWidget()
+        layout = QVBoxLayout(container)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(16)
+
+        metrics = QHBoxLayout()
+        metrics.setSpacing(12)
+        cases = get_case_service().list_cases()
+        active_cases = sum(record["status"] in {"OPEN", "SUSPENDED"} for record in cases)
+        for value, label in (
+            ("14", "FUNKČNÍ OBLASTI"),
+            ("0", "IMPLEMENTOVANÉ ANALYTICKÉ MODULY"),
+            (str(active_cases), "AKTIVNÍ PŘÍPADY"),
+        ):
+            metric = QFrame()
+            metric.setObjectName("metric")
+            metric_layout = QVBoxLayout(metric)
+            metric_layout.setContentsMargins(16, 14, 16, 14)
+            metric_layout.addWidget(_label(value, "metricValue"))
+            metric_layout.addWidget(_label(label, "metricLabel"))
+            metrics.addWidget(metric)
+        layout.addLayout(metrics)
+
+        capabilities = QFrame()
+        capabilities.setObjectName("content")
+        cap_layout = QVBoxLayout(capabilities)
+        cap_layout.setContentsMargins(20, 18, 20, 18)
+        cap_layout.setSpacing(10)
+        cap_layout.addWidget(_label("ZÁKLADNÍ SCHOPNOSTI", "sectionTitle"))
+        for name, available in (
+            ("Aplikační jádro", self.runtime_status.implementation_ready),
+            ("Lokální správa případů", self.runtime_status.case_storage_available),
+            ("Akvizice digitálních důkazů", self.runtime_status.evidence_acquisition_available),
+        ):
+            row = QHBoxLayout()
+            row.addWidget(_label(name, "body"))
+            row.addStretch(1)
+            state_name = "statusReady" if available else "status"
+            row.addWidget(_label(_capability_text(available), state_name))
+            cap_layout.addLayout(row)
+        layout.addWidget(capabilities)
+
+        layout.addWidget(self._build_module_notice("AGRAT"))
+        return container
+
+    def _build_cases(self) -> QWidget:
+        container = QWidget()
+        layout = QVBoxLayout(container)
+        layout.setContentsMargins(0, 0, 0, 0)
+        toolbar = QHBoxLayout()
+        toolbar.addWidget(_label("LOKÁLNÍ TESTOVACÍ PŘÍPADY", "sectionTitle"))
+        toolbar.addStretch(1)
+        create_button = QPushButton("Nový případ")
+        create_button.setObjectName("utilityButton")
+        create_button.clicked.connect(self._create_case)
+        refresh_button = QPushButton("Obnovit")
+        refresh_button.setObjectName("utilityButton")
+        refresh_button.clicked.connect(self._refresh_cases)
+        toolbar.addWidget(refresh_button)
+        toolbar.addWidget(create_button)
+        layout.addWidget(
+            _label(
+                "TESTOVACÍ BETA: ukládají se pouze metadata. Databáze není šifrovaná. "
+                "Nepoužívej skutečné osobní údaje ani ostré důkazní materiály.",
+                "muted",
+            )
+        )
+        layout.addLayout(toolbar)
+
+        self.case_table = QTableWidget(0, 4)
+        self.case_table.setHorizontalHeaderLabels(["UUID", "Název", "Stav", "Vytvořeno (UTC)"])
+        self.case_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
+        self.case_table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
+        self.case_table.setAlternatingRowColors(True)
+        self.case_table.setColumnWidth(0, 270)
+        self.case_table.setColumnWidth(1, 220)
+        self.case_table.setColumnWidth(2, 100)
+        self.case_table.horizontalHeader().setStretchLastSection(True)
+        layout.addWidget(self.case_table, 1)
+        self._refresh_cases()
+        return container
+
+    def _refresh_cases(self) -> None:
+        if not hasattr(self, "case_table"):
+            return
+        records = get_case_service().list_cases()
+        self.case_table.setRowCount(len(records))
+        for row_index, record in enumerate(records):
+            values = (
+                record["case_uuid"],
+                record["title"],
+                record["status"],
+                record["created_at"],
+            )
+            for column, value in enumerate(values):
+                self.case_table.setItem(row_index, column, QTableWidgetItem(value))
+
+    def _create_case(self) -> None:
+        dialog = QDialog(self)
+        dialog.setWindowTitle("Nový testovací případ")
+        form = QFormLayout(dialog)
+        fields: dict[str, QLineEdit] = {}
+        definitions = (
+            ("title", "Název", "Testovací případ"),
+            ("purpose", "Účel", "Ověření lokální správy metadat"),
+            ("authorization_basis", "Titul oprávnění", "Vlastní testovací data"),
+            ("authorization_reference", "Reference", "TEST-AUTH-001"),
+            ("authorization_scope", "Rozsah", "Pouze syntetická testovací metadata"),
+            ("authorized_by", "Oprávnění deklaroval", "Vlastník testu"),
+            ("responsible_analyst", "Odpovědný analytik", "Testovací analytik"),
+        )
+        for key, label, placeholder in definitions:
+            field = QLineEdit()
+            field.setPlaceholderText(placeholder)
+            fields[key] = field
+            form.addRow(label, field)
+
+        buttons = QDialogButtonBox(
+            QDialogButtonBox.StandardButton.Save | QDialogButtonBox.StandardButton.Cancel
+        )
+        buttons.accepted.connect(dialog.accept)
+        buttons.rejected.connect(dialog.reject)
+        form.addRow(buttons)
+        if dialog.exec() != QDialog.DialogCode.Accepted:
+            return
+
+        values = {key: field.text().strip() for key, field in fields.items()}
+        if any(not value for value in values.values()):
+            QMessageBox.warning(
+                self,
+                "Neúplný formulář",
+                "Vyplň všechna pole. Případ nebyl vytvořen.",
+            )
+            return
+        try:
+            record = get_case_service().create(
+                title=values["title"],
+                purpose=values["purpose"],
+                authorization_basis=values["authorization_basis"],
+                authorization_reference=values["authorization_reference"],
+                authorization_scope=values["authorization_scope"],
+                authorized_by=values["authorized_by"],
+                responsible_analyst=values["responsible_analyst"],
+            )
+        except (ValueError, RuntimeError) as error:
+            QMessageBox.warning(self, "Případ nelze vytvořit", str(error))
+            return
+        self._refresh_cases()
+        QMessageBox.information(
+            self,
+            "Případ vytvořen",
+            f"UUID: {record.case_uuid}",
+        )
+
+    def _build_module_notice(self, title: str) -> QWidget:
+        notice = QFrame()
+        notice.setObjectName("notice")
+        layout = QVBoxLayout(notice)
+        layout.setContentsMargins(20, 18, 20, 18)
+        layout.setSpacing(9)
+        layout.addWidget(_label("TATO OBLAST ZATÍM NENÍ IMPLEMENTOVÁNA", "sectionTitle"))
+        layout.addWidget(_label(
+            f"Oblast „{title}“ je součástí produktové struktury AGRAT, ale v této verzi "
+            "neprovádí žádné operace a nezobrazuje žádná simulovaná data.",
+            "body",
+        ))
+        layout.addWidget(_label(
+            "Stav: PLANNED · Žádná akvizice, analýza ani zápis do případů zde nejsou aktivní.",
+            "muted",
+        ))
+        return notice
 
     def _copy_status(self) -> None:
         status = self.runtime_status
@@ -175,6 +420,7 @@ class MainWindow(QMainWindow):
             f"Application core: {_capability_text(status.implementation_ready)}",
             f"Case storage: {_capability_text(status.case_storage_available)}",
             f"Evidence acquisition: {_capability_text(status.evidence_acquisition_available)}",
+            f"Current page: {self._current_page}",
         ]
         QApplication.clipboard().setText("\n".join(lines))
 

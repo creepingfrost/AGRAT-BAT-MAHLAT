@@ -1,0 +1,70 @@
+name: AGRAT beta validation and Windows build
+
+on:
+  push:
+    branches:
+      - beta/0.2.0-test
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install project and development tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Run Ruff
+        run: ruff check .
+      - name: Run mypy
+        run: mypy src/agrat
+
+  windows-build:
+    needs: quality
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install application and freezer
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install .
+          python -m pip install pyinstaller
+      - name: Build desktop executable
+        run: >-
+          pyinstaller --noconfirm --clean --windowed --name AGRAT
+          --paths src --collect-all PySide6 --collect-all shiboken6
+          --add-data "src/agrat/resources;agrat/resources"
+          packaging/windows_launcher.py
+      - name: Build CLI executable
+        run: >-
+          pyinstaller --noconfirm --clean --console --name agrat-cli
+          --paths src packaging/windows_cli_launcher.py
+      - name: Upload beta binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: AGRAT-0.2.0-beta1-Windows
+          path: |
+            dist/AGRAT/
+            dist/agrat-cli/
+          if-no-files-found: error
+          retention-days: 30

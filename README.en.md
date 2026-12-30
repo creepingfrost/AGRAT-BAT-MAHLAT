@@ -21,7 +21,7 @@
 ---
 
 > [!IMPORTANT]
-> **Current status:** AGRAT is in the FOUNDATION phase. The desktop environment and core platform services are under development. End-user installation will be provided through an official distribution after the installer package has been completed and verified.
+> **Current status:** AGRAT 0.2.0-beta.1 is a test beta. Local SQLite case metadata management, the desktop workspace, and CLI are functional. Device acquisition, binary evidence storage, and analysis modules are not implemented. Use synthetic test data only; the database is not encrypted and this beta must not be used for real investigative material.
 
 ## About the project
 
