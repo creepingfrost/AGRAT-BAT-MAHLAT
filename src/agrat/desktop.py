@@ -16,6 +16,7 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QLineEdit,
+    QInputDialog,
     QMainWindow,
     QMessageBox,
     QPushButton,
@@ -317,24 +318,117 @@ class MainWindow(QMainWindow):
         self.case_table.setColumnWidth(1, 220)
         self.case_table.setColumnWidth(2, 100)
         self.case_table.horizontalHeader().setStretchLastSection(True)
+        self.case_table.setSelectionMode(QTableWidget.SelectionMode.SingleSelection)
+        self.case_table.itemDoubleClicked.connect(lambda _item: self._show_selected_case())
+        actions = QHBoxLayout()
+        details_button = QPushButton("Detail případu")
+        details_button.setObjectName("utilityButton")
+        details_button.clicked.connect(self._show_selected_case)
+        transition_button = QPushButton("Změnit stav")
+        transition_button.setObjectName("utilityButton")
+        transition_button.clicked.connect(self._change_selected_case_status)
+        actions.addStretch(1)
+        actions.addWidget(details_button)
+        actions.addWidget(transition_button)
         layout.addWidget(self.case_table, 1)
+        layout.addLayout(actions)
         self._refresh_cases()
         return container
 
-    def _refresh_cases(self) -> None:
-        if not hasattr(self, "case_table"):
+    def _selected_case_uuid(self) -> str | None:
+        row = self.case_table.currentRow()
+        if row < 0:
+            return None
+        item = self.case_table.item(row, 0)
+        return item.text() if item is not None else None
+
+    def _show_selected_case(self) -> None:
+        case_uuid = self._selected_case_uuid()
+        if case_uuid is None:
+            QMessageBox.information(self, "Vyber případ", "Nejprve vyber případ ze seznamu.")
             return
-        records = get_case_service().list_cases()
-        self.case_table.setRowCount(len(records))
-        for row_index, record in enumerate(records):
-            values = (
-                record["case_uuid"],
-                record["title"],
-                record["status"],
-                record["created_at"],
+        try:
+            record = get_case_service().get(case_uuid)
+        except (ValueError, LookupError, RuntimeError) as error:
+            QMessageBox.warning(self, "Detail případu není dostupný", str(error))
+            self._refresh_cases()
+            return
+
+        dialog = QDialog(self)
+        dialog.setWindowTitle("Detail testovacího případu")
+        dialog.setMinimumWidth(560)
+        form = QFormLayout(dialog)
+        labels = (
+            ("case_uuid", "UUID"),
+            ("title", "Název"),
+            ("purpose", "Účel"),
+            ("status", "Stav"),
+            ("authorization_basis", "Titul oprávnění"),
+            ("authorization_reference", "Reference oprávnění"),
+            ("authorization_scope", "Rozsah oprávnění"),
+            ("authorized_by", "Oprávnění deklaroval"),
+            ("authorization_verified_at", "Ověřeno (UTC)"),
+            ("responsible_analyst", "Odpovědný analytik"),
+            ("created_at", "Vytvořeno (UTC)"),
+            ("updated_at", "Aktualizováno (UTC)"),
+        )
+        for key, label in labels:
+            value = QLabel(record.get(key, ""))
+            value.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+            value.setWordWrap(True)
+            form.addRow(label, value)
+        close_button = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
+        close_button.rejected.connect(dialog.reject)
+        form.addRow(close_button)
+        dialog.exec()
+
+    def _change_selected_case_status(self) -> None:
+        case_uuid = self._selected_case_uuid()
+        if case_uuid is None:
+            QMessageBox.information(self, "Vyber případ", "Nejprve vyber případ ze seznamu.")
+            return
+        try:
+            record = get_case_service().get(case_uuid)
+        except (ValueError, LookupError, RuntimeError) as error:
+            QMessageBox.warning(self, "Případ není dostupný", str(error))
+            self._refresh_cases()
+            return
+
+        current = record["status"]
+        transitions = {
+            "DRAFT": ("OPEN", "CLOSED"),
+            "OPEN": ("SUSPENDED", "CLOSED"),
+            "SUSPENDED": ("OPEN", "CLOSED"),
+            "CLOSED": (),
+        }
+        allowed = transitions.get(current, ())
+        if not allowed:
+            QMessageBox.information(
+                self,
+                "Případ je uzavřen",
+                "Uzavřený případ již nelze znovu otevřít.",
             )
-            for column, value in enumerate(values):
-                self.case_table.setItem(row_index, column, QTableWidgetItem(value))
+            return
+
+        from agrat.domain import CaseStatus
+
+        selected, accepted = QInputDialog.getItem(
+            self,
+            "Změna stavu případu",
+            f"Aktuální stav: {current}. Vyber povolený následující stav:",
+            list(allowed),
+            0,
+            False,
+        )
+        if not accepted:
+            return
+        try:
+            get_case_service().set_status(case_uuid, CaseStatus(selected))
+        except (ValueError, LookupError, RuntimeError) as error:
+            QMessageBox.warning(self, "Stav nebyl změněn", str(error))
+            self._refresh_cases()
+            return
+        self._refresh_cases()
 
     def _create_case(self) -> None:
         dialog = QDialog(self)
