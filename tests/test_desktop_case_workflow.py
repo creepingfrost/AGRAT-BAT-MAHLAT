@@ -56,10 +56,10 @@ def test_case_workspace_exposes_detail_and_lifecycle_actions(qt_app: QApplicatio
 
 
 def test_case_status_action_uses_selected_case_and_persists(qt_app, monkeypatch, tmp_path) -> None:
+    import agrat.desktop as desktop
     from agrat.case_service import CaseService
     from agrat.domain import CaseStatus
     from agrat.storage import CaseDatabase
-    import agrat.desktop as desktop
 
     service = CaseService(CaseDatabase(tmp_path / "desktop-test.sqlite3"))
     created = service.create(
