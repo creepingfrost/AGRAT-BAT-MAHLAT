@@ -36,7 +36,7 @@ def test_unimplemented_product_module_is_explicitly_non_operational(
     button = next(
         item
         for item in window.findChildren(QPushButton, "navButton")
-      if item.text() == "Spyware Detection"
+        if item.text() == "Spyware Detection"
     )
 
     button.click()
@@ -64,7 +64,7 @@ def test_copy_status_action_contains_current_page(qt_app: QApplication) -> None:
     next(
         button
         for button in window.findChildren(QPushButton, "navButton")
-      if button.text() == "Forensic Reporting"
+        if button.text() == "Forensic Reporting"
     ).click()
 
     window._copy_status()
