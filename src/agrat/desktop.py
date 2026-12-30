@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sqlite3
 import sys
 from pathlib import Path
 
@@ -14,15 +15,14 @@ from PySide6.QtWidgets import (
     QFormLayout,
     QFrame,
     QHBoxLayout,
-    QLabel,
     QInputDialog,
+    QLabel,
     QLineEdit,
     QMainWindow,
     QMessageBox,
     QPushButton,
     QScrollArea,
     QTableWidget,
-    QTableWidgetItem,
     QVBoxLayout,
     QWidget,
 )
@@ -334,6 +334,32 @@ class MainWindow(QMainWindow):
         layout.addLayout(actions)
         self._refresh_cases()
         return container
+
+    def _refresh_cases(self) -> None:
+        """Reload persisted case metadata into the workspace table."""
+        if not hasattr(self, "case_table"):
+            return
+
+        try:
+            records = get_case_service().list_cases()
+        except (OSError, RuntimeError, sqlite3.Error) as error:
+            QMessageBox.warning(
+                self,
+                "Případy nelze načíst",
+                f"Lokální úložiště případů není dostupné: {error}",
+            )
+            return
+
+        self.case_table.setRowCount(len(records))
+        for row_index, record in enumerate(records):
+            values = (
+                record["case_uuid"],
+                record["title"],
+                record["status"],
+                record["created_at"],
+            )
+            for column, value in enumerate(values):
+                self.case_table.setItem(row_index, column, QTableWidgetItem(value))
 
     def _selected_case_uuid(self) -> str | None:
         row = self.case_table.currentRow()
